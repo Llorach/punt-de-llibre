@@ -1,9 +1,16 @@
-// Genera maqueta/index.html a partir de maqueta/codi/index.html perquè funcioni en mòbils antics.
-// Ús: npm i @babel/core@7 @babel/preset-env@7 core-js@3 esbuild && node build.js
+// La maqueta té dues versions, fetes des del mateix codi (proves/codi/index.html), preparades per a mòbils antics:
+//   node build.js         -> proves/index.html, la versió de treball de la Laura
+//   node build.js nuria   -> maqueta/index.html, la versió de la Núria. Només quan la Laura ho demani.
+// Abans: npm i @babel/core@7 @babel/preset-env@7 core-js@3 esbuild
 const fs=require('fs'),path=require('path'),os=require('os');
 const from=process.env.DEPS?require('module').createRequire(process.env.DEPS+'/'):require;
 const babel=from('@babel/core'),esbuild=from('esbuild');
-let h=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const nuria=process.argv[2]==='nuria',src=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+let h=src;
+if(!nuria)for(const [a,b] of [["KEY='punt-de-llibre-1'","KEY='punt-de-llibre-proves'"],['<span class="tag">Prototip</span>','<span class="tag">Proves</span>'],['<title>Punt de llibre</title>','<title>Punt de llibre (proves)</title>']]){
+ if(h.split(a).length!==2)throw Error('No trobo: '+a);
+ h=h.replace(a,()=>b); // dades a part, perquè una versió no toqui les de l'altra
+}
 
 // CSS: davant de cada valor amb var() n'hi posa un de fix, amb els colors clars
 const css=h.match(/<style>([\s\S]*?)<\/style>/)[1],vars={};
@@ -18,6 +25,8 @@ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'maqueta-')),f=path.join(tmp,'a.j
 fs.writeFileSync(f,out);
 const b=esbuild.buildSync({entryPoints:[f],bundle:true,format:'iife',target:'es5',minify:true,charset:'utf8',write:false,nodePaths:[path.join(process.env.DEPS||__dirname,'node_modules')]}).outputFiles[0].text;
 h=h.replace(js,()=>b.replace(/<\/script/gi,'<\\/script'));
-h=h.replace('<html','<!-- Fitxer generat. Edita maqueta/codi/index.html i executa maqueta/codi/build.js -->\n<html');
-fs.writeFileSync(path.join(__dirname,'..','index.html'),h);
-console.log('index.html',h.length);
+h=h.replace('<html','<!-- Fitxer generat. Edita proves/codi/index.html i executa proves/codi/build.js -->\n<html');
+const out2=path.join(__dirname,'..','..',nuria?'maqueta':'proves');
+fs.writeFileSync(path.join(out2,'index.html'),h);
+if(nuria)fs.writeFileSync(path.join(out2,'codi','index.html'),src); // còpia del codi que té la Núria
+console.log(path.basename(out2)+'/index.html',h.length);

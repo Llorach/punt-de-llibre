@@ -3,5 +3,11 @@
 Un web en català per a clubs de lectura.
 
 - `index.html`: el llibre de presentació
-- `maqueta/`: la maqueta navegable
-- `maqueta/codi/`: el codi que s'edita. `node build.js` en genera `maqueta/index.html`, preparat per a mòbils antics
+- `maqueta/`: la maqueta que té la Núria. **No es toca** si la Laura no ho demana.
+- `proves/`: la versió de treball de la Laura. Aquí van tots els canvis.
+
+Com es treballa:
+
+1. S'edita `proves/codi/index.html`.
+2. `node proves/codi/build.js` actualitza la versió de proves.
+3. Quan la Laura ho demana, `node proves/codi/build.js nuria` passa els canvis a `maqueta/`.
