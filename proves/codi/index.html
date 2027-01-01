@@ -404,11 +404,11 @@ function results(){const Q=q.trim(),l=Object.keys(B).filter(b=>(gen=='Tots'||B[b
  const tag=b=>S.st[b]?`<br><small><b>${{ara:'Llegint',vull:'Vull llegir',fet:'Llegit'}[S.st[b]]}</b></small>`:'';
  const loc=l.length?`<div class="list">${l.map(b=>pk?`<div class="row">${cov(b)}<span class="grow"><h3>${B[b].t}</h3><small>${by(b)}</small></span><button class="btn l" data-act="tria" data-v="${b}" aria-label="Tria ${B[b].t}">Tria</button></div>`:line(b,tag(b))).join('')}</div>`:Q?'':'<p>Aquí no hi ha cap llibre.</p>';
  const hand='<a class="btn l w" href="#afegeix" style="margin-top:14px">Afegeix-lo a mà</a>';
- if(Q.length<2)return loc+'<p class="s" style="margin-top:18px">Comença a escriure i et suggerirem llibres. El text s’envia a Open Library, un catàleg obert.</p>'+hand;
+ if(Q.length<2)return loc+'<p class="s" style="margin-top:18px">Comença a escriure i et suggerirem llibres. Si no són a la nostra llista, el text s’envia a Open Library, un catàleg obert.</p>'+hand;
  const all=`<button class="btn w" style="margin-top:14px" data-act="ol">Busca «${esc(Q)}» a tot el catàleg</button>`;
  const rows=()=>`<div class="list">${os.l.map((w,i)=>`<button class="olr" data-act="obra" data-v="${i}"><span class="row">${olcov(w)}<span class="grow"><b>${esc(w.t)}</b><br><small>${esc([w.a,w.y].filter(Boolean).join(', '))}${w.cat?'<br><b>Hi ha edició en català</b>':''}</small></span></span></button>`).join('')}</div>`;
  let o;
- if(os.q!=Q||os.st=='load')o=`<p role="status" class="s" style="margin-bottom:12px">${Q.length<3&&os.st!='load'?'Escriu una mica més…':'S’estan buscant llibres…'}</p>`+(os.l&&os.l.length?rows():'');
+ if(os.q!=Q||os.st=='load'||!os.st)o=`<p role="status" class="s" style="margin-bottom:12px">${!os.st?'Escriu una mica més…':os.l&&os.l.length?'S’estan buscant més llibres…':'S’estan buscant llibres…'}</p>`+(os.l&&os.l.length?rows():'');
  else if(os.st=='err')o='<p role="status">Open Library no respon ara mateix.</p><button class="btn w" style="margin:12px 0 0" data-act="ol">Torna-ho a provar</button>'+hand;
  else if(!os.l.length)o=`<p role="status">${/^[\d\s-]+$/.test(Q)?'No hi surt amb aquest ISBN. Prova-ho amb el títol.':'No hi surt. Passa sovint amb les novetats en català.'}</p>`+(os.auto?all:'')+hand;
  else o=rows()+`<p class="s" style="margin-top:14px">No és cap d’aquests?</p>${os.auto?all:''}${hand}${CREDIT}`;
@@ -434,19 +434,29 @@ const words=t=>norm(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const fits=(w,Q)=>{const all=words(w.t+' '+w.a);return words(Q).every(x=>all.some(y=>y.startsWith(x)))};
 const rank=(l,Q)=>{const f=words(Q).join(' '),sc=w=>(words(w.t).join(' ').startsWith(f)?4:0)+(fits(w,Q)?2:0)+(w.cat?1:0);
  const o=l.map((w,i)=>[sc(w),i,w]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]),good=o.filter(x=>x[0]>=2);return(good.length?good:o).slice(0,6).map(x=>x[2])};
+// Llista pròpia (cataleg.js): llibres en català d'Open Library, del més llegit al menys. Respon a l'instant i sense enviar res.
+let CAT=null;
+const loadCat=()=>{if(CAT)return;CAT=[];const e=document.createElement('script');e.src='cataleg.js';e.onload=()=>{CAT=String(window.CATALEG||'').split('\n').map(x=>{const[k,t,a,y,cv]=x.split('\t');return{k:'/works/OL'+k+'W',t,a,y,cat:1,cv:+cv||0,n:' '+words(t+' '+a).join(' '),s:words(t).join(' ')}});if(route()[0]=='cerca'&&q.trim())suggest()};document.head.appendChild(e)};
+const local=Q=>{const w=words(Q),f=w.join(' '),a=[],b=[];if(f.length<2)return a;for(const x of CAT||[]){if(w.every(y=>x.n.includes(' '+y)))(x.s.startsWith(f)?a:b).push(x);if(a.length>5)break}return a.concat(b).slice(0,6)};
+const join=(l,m)=>{const id=w=>words(w.t+' '+w.a).join(' ');return l.concat(m.filter(a=>!l.some(b=>b.k==a.k||id(a)==id(b))))};
 // auto: mentre s'escriu. Primer només edicions catalanes; si n'hi ha poques, també a tot arreu, perquè moltes no diuen la llengua.
-const search=auto=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st=='load'&&(auto||!os.auto))return;
+const search=auto=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st=='load'&&!os.wait&&(auto||!os.auto))return;
  const d=Q.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(d);if(auto&&!isbn&&/^\d+$/.test(d))return;
- const me=os={q:Q,st:'load',l:auto&&os.l||[],auto:!!auto&&!isbn};lastQ=Date.now();redo();
+ const own=auto&&!isbn?local(Q):[],me=os={q:Q,st:'load',l:auto?own.length?own:os.l||[]:[],auto:!!auto&&!isbn};lastQ=Date.now();redo();
  const clean=Q.replace(/[^\p{L}\p{N}\s·'’]/gu,' ').replace(/\s+/g,' ').trim(),end=l=>{if(os==me){os={q:Q,st:'ok',l,auto:me.auto};redo()}};
  let go;
  if(isbn)go=ask2('isbn:'+d,12);
  else if(!auto)go=ask2(clean,12);
- else{const w=clean.split(/[\s'’]+/).filter(Boolean),z=w.filter(x=>x.length>2),x=(z.length?z:w).join(' ')+(w[w.length-1].length>2||!z.length?'*':'');go=ask1(x+' AND language:cat').then(l=>os!=me||l.filter(w=>fits(w,Q)).length>2?l:(lastQ+=2000,ask1(x).then(m=>l.concat(m.filter(a=>!l.some(b=>b.k==a.k)))))).then(l=>rank(l,Q))}
- go.then(end,()=>{if(os==me){os={q:Q,st:'err',l:[],auto:me.auto};redo()}})};
-// Espera que la persona faci una pausa i deixa dos segons entre cerques: Open Library demana una consulta per segon
+ else{const w=clean.split(/[\s'’]+/).filter(Boolean),z=w.filter(x=>x.length>2),x=(z.length?z:w).join(' ')+(w[w.length-1].length>2||!z.length?'*':''),mix=l=>{const m=rank(l,Q);return own.length?join(own,m.filter(a=>fits(a,Q))).slice(0,6):m};
+  go=ask1(x+' AND language:cat').then(l=>{const m=mix(l);if(os!=me||m.filter(w=>fits(w,Q)).length>2)return m;if(m.length){me.l=m;redo()}lastQ=Date.now();return ask1(x).then(n=>mix(join(l,n)),()=>{if(m.length)return m;throw 0})})}
+ go.then(end,()=>{if(own.length)end(own);else if(os==me){os={q:Q,st:'err',l:[],auto:me.auto};redo()}})};
+// La llista pròpia surt a cada lletra. Només si hi ha poca cosa es demana a fora, quan la persona fa una pausa i, com a molt, un cop per segon.
 let typing=0,lastQ=0;
-const suggest=()=>{clearTimeout(typing);if(q.trim().length>2&&os.q!=q.trim())typing=setTimeout(()=>{if(route()[0]=='cerca')search(true)},Math.max(400,2000-(Date.now()-lastQ)))};
+const suggest=()=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st!='load')return redo();
+ const l=local(Q),f=words(Q).join(' '),num=/^[\d\s-]+$/.test(Q)&&!/^(\d{13}|\d{9}[\dXx])$/.test(Q.replace(/[\s-]/g,'')),far=Q.length>2&&!num&&l.length<4&&!(f.length>7&&l.some(w=>w.s.startsWith(f)));
+ if(l.length||!far)os={q:Q,st:far?'load':l.length?'ok':'',l,auto:true,wait:far};
+ else os={q:Q,st:'load',l:(os.l||[]).filter(w=>fits(w,Q)),auto:true,wait:1};
+ redo();if(far)typing=setTimeout(()=>{if(route()[0]=='cerca')search(true)},Math.max(300,1000-(Date.now()-lastQ)))};
 const choose=(id,k)=>{if(k){S.bk[id]=k;addB(id,k)}const p=pk;q='';os={};gen='Tots';
  if(p?.c&&club(p.c)){S.cb[p.c]=id;pk=null;save();location.hash='club-'+p.c;toast('Lectura canviada')}
  else if(p){S.dr['cr-b']=id;pk=null;save();location.hash='crea';toast('Llibre triat')}
@@ -473,6 +483,7 @@ let last='';
 function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location.hash!='#entra')pend={back:'clubs',why:WHY[location.hash.slice(1)]||'Entra per continuar.',jo:''};
  const m=$('#main'),y=m.scrollTop,key=r+x+(lg?.s||''),f=document.activeElement?.id,moved=last&&key!=last;
  if(!['cerca','edicions','afegeix'].includes(r))pk=null;if(r!='trams')ed=null;if(r!='perfil')un=null;m.innerHTML=r=='club'?P.club(x):r=='agenda'||r=='vota'?P.club(x,r):P[r](x);
+ if(r=='cerca')loadCat();
  if(desk.matches)cols(m,r);
  $('#nav').innerHTML=`<a class="brand" href="#inici">${mark}Punt de llibre</a>`+Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')+TAG();
  m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true}
@@ -546,7 +557,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.tram){document.getElementById('lt-'+t.dataset.tram).textContent=twhere(trams(t.dataset.tram),+t.value);return}
  if('name' in t.dataset){const er=document.getElementById(t.id+'-e');if(er){er.parentNode.removeChild(er);t.removeAttribute('aria-invalid')}const a=document.getElementById('pv-n');if(a){a.textContent=clean(t.value)||'El teu nom';$('#pv-a').innerHTML=av(clean(t.value)||'?')}return}
  if(t.dataset.ed){ed.l[t.dataset.i][t.dataset.ed]=t.value;return}
- if(t.id=='q'){q=t.value;redo();suggest();return}
+ if(t.id=='q'){q=t.value;suggest();return}
  if(t.matches('textarea,input:not([type=checkbox])')&&t.id){if(!/^(e[dn]-|af-f)/.test(t.id)){S.dr[t.id]=t.value;save()}}});
 document.addEventListener('change',e=>{const c=e.target.dataset.tram,b=c?bookOf(c):e.target.dataset.prog;if(!b)return;const n=+e.target.value,v=c?(n?trams(c)[n-1].p:0):n,was=prog(b);S.pr[b]=v;
  if(v==unit(b))S.st[b]='fet';else if(S.st[b]!='ara')S.st[b]='ara';upd(v==unit(b)&&was!=v?'Llibre acabat!':'')});
