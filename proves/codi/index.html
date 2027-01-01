@@ -87,7 +87,11 @@ textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textar
 #toast{position:absolute;left:16px;right:16px;bottom:84px;background:#2a0a17;color:#fff;border:1px solid rgba(255,255,255,.25);padding:13px 16px 11px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 /* tauleta: com al mòbil, amb el contingut centrat */
+#mes:empty{display:none}#mes .gl{margin-left:0}.gbr{border-bottom:1px solid var(--line)}.gbr .olr{border:0;padding-bottom:2px}.gl{display:inline-block;margin-left:78px;font-size:15px}
 @media(min-width:680px){.top,.sec{padding-left:calc((100% - 640px)/2);padding-right:calc((100% - 640px)/2)}#toast{left:calc((100% - 420px)/2);right:calc((100% - 420px)/2)}}
+@media(max-width:350px){.tiles a{padding-left:9px;padding-right:6px}.tiles small{font-size:12.5px}}
+/* mòbil en horitzontal: menú i capçalera més baixos, perquè hi càpiga el contingut */
+@media(max-width:959px) and (max-height:480px){nav{padding:0 6px}nav a{flex-direction:row;min-height:44px;padding:4px 0 2px}nav svg{width:20px;height:20px;margin:0 7px 2px 0}.top{padding-top:6px;padding-bottom:14px}.bar{margin-bottom:2px}.hero{align-items:center}.hero .cov{width:84px}#toast{bottom:56px}}
 /* ordinador: menú a dalt i dues columnes */
 @media(min-width:960px){
 .desk{display:block}
@@ -106,6 +110,8 @@ h1{font-size:44px}h2{font-size:24px}.top h1{font-size:44px!important}.top>p,.top
 .wide>.a .list>p{width:100%;border:0!important}
 .shelf a{width:calc(16.66% - 18px)}.ppl li{width:33.33%}
 #toast{bottom:28px}}
+/* monitors grans */
+@media(min-width:1800px){.top,.body{padding-left:calc((100% - 1400px)/2);padding-right:calc((100% - 1400px)/2)}nav{padding-left:calc((100% - 1400px)/2);padding-right:calc((100% - 1400px)/2)}.body>.b{width:440px;margin-left:88px}.body.one>.a{max-width:720px}.a form,.a>.sec>p{max-width:720px}body{font-size:18px}small,.s{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 /* mòbils que encara no entenen light-dark() */
 @supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--bg:#fff;--ink:#2a0a17;--soft:#6d4a57;--wine:#6b1030;--pink:#fadce0;--line:#ecccd3;--link:#8a1540;--desk:#f3b9c3}}
@@ -197,11 +203,13 @@ let lg=null,pend=null; // lg: passos de l'entrada; pend: què volia fer qui no t
 const CORE=Object.keys(B),PAL=[['#243b6b','#fff'],['#0f5b63','#fff'],['#8f3a1b','#fff'],['#f2b6c1','#4b1026'],['#3f2a56','#fff'],['#ffd34f','#2b2140'],['#b3202c','#fff'],['#b5d7e8','#17324a']];
 const wrap=t=>{const o=[];for(const w of t.split(/\s+/)){const l=o[o.length-1];if(o.length&&(l+' '+w).length<=13)o[o.length-1]=l+' '+w;else o.push(w)}return o.slice(0,5).map((l,i,a)=>(l.length>14?l.slice(0,13)+'…':l)+(i==4&&o.length>5?'…':''))};
 const addB=(id,k)=>{const P=PAL[[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%PAL.length],t=String(k.t),a=String(k.a||'');
- B[id]={t:esc(t),a:esc(a),y:esc(k.y||''),g:'Afegits',pub:esc(k.pub||''),isbn:esc(k.isbn||''),c:wrap(t).map(esc),ca:esc(a.length>24?a.slice(0,23)+'…':a),d:'',bg:P[0],fg:P[1],raw:{t,a},mine:1,ol:/^OL\d+M$/.test(k.ol)?k.ol:'',cv:+k.cv||0,im:/^data:image\/jpeg;base64,[\w+/=]+$/.test(k.im)?k.im:'',
+ B[id]={t:esc(t),a:esc(a),y:esc(k.y||''),g:'Afegits',pub:esc(k.pub||''),isbn:esc(k.isbn||''),c:wrap(t).map(esc),ca:esc(a.length>24?a.slice(0,23)+'…':a),d:'',bg:P[0],fg:P[1],raw:{t,a},mine:1,ol:/^OL\d+M$/.test(k.ol)?k.ol:'',cv:+k.cv||0,gb:/^[\w-]{6,24}$/.test(k.gb)?k.gb:'',im:/^data:image\/jpeg;base64,[\w+/=]+$/.test(k.im)?k.im:'',
   art:`<path d="M24 118q18-12 36 0 18-12 36 0v44q-18-12-36 0-18-12-36 0z" fill="${P[1]}" opacity=".9"/><path d="M60 118v44" stroke="${P[0]}" stroke-width="2"/>`};
  const u=Math.round(+k.u);if(u>0&&u<=300)B[id].u=u};
-const syncB=()=>{Object.keys(B).forEach(k=>{if(!CORE.includes(k))delete B[k]});Object.entries(S.bk).forEach(([k,v])=>/^(ol|ma)\w+$/.test(k)&&v&&v.t&&addB(k,v))};
+const syncB=()=>{Object.keys(B).forEach(k=>{if(!CORE.includes(k))delete B[k]});Object.entries(S.bk).forEach(([k,v])=>/^((ol|ma)\w+|gb[\w-]+)$/.test(k)&&v&&v.t&&addB(k,v))};
 const raw=b=>B[b].raw||B[b],by=b=>[B[b].a,B[b].y].filter(Boolean).join(', ');
+const GV={}; // fitxes de Google Books d'aquesta visita; no es desen
+let gs={};
 let pk=null,os={},ew=null; // pk: per a què es tria el llibre; os: resultats d'Open Library; ew: obra de la qual es mira l'edició
 let q='',gen='Tots',shelf='ara',ed=null; // ed: trams que s'estan editant
 
@@ -233,7 +241,8 @@ const unit=b=>B[b].u||100,at=(b,n)=>B[b].u?`capítol ${n}`:`${n} %`,prog=b=>S.st
 const where=(b,n)=>!n?'Encara no has començat':B[b].u?`Capítol ${n} de ${B[b].u}`:`${n} % del llibre`;
 const plural=(n,a,b)=>`${n} ${n==1?a:b}`;
 const cvUrl=n=>`https://covers.openlibrary.org/b/id/${+n}-M.jpg?default=false`;
-const cov=b=>{const x=B[b];return`<span class="cov"><svg viewBox="0 0 120 180" role="img" aria-label="Coberta il·lustrada: ${x.t}"><path fill="${x.bg}" d="M0 0h120v180H0z"/>${x.art}<g fill="${x.fg}" font-family="Epilogue,sans-serif"><text font-size="${x.c.length>2?13.5:16}" font-weight="800">${x.c.map((l,i)=>`<tspan x="10" y="${23+i*(x.c.length>2?15:18)}">${l}</tspan>`).join('')}</text><text x="10" y="${x.c.length>2?21+x.c.length*15:x.c.length>1?56:39}" font-size="8.5" font-weight="600">${x.ca??x.a}</text></g><path d="M0 0h4v180H0z" fill="#000" opacity=".18"/></svg>${x.im||x.cv?`<img alt="Coberta: ${x.t}" loading="lazy" src="${x.im||cvUrl(x.cv)}" onerror="this.parentNode.removeChild(this)">`:''}</span>`};
+const gImg=b=>B[b].gb&&GV['gb'+B[b].gb]&&GV['gb'+B[b].gb].img||'';
+const cov=b=>{const x=B[b];return`<span class="cov"><svg viewBox="0 0 120 180" role="img" aria-label="Coberta il·lustrada: ${x.t}"><path fill="${x.bg}" d="M0 0h120v180H0z"/>${x.art}<g fill="${x.fg}" font-family="Epilogue,sans-serif"><text font-size="${x.c.length>2?13.5:16}" font-weight="800">${x.c.map((l,i)=>`<tspan x="10" y="${23+i*(x.c.length>2?15:18)}">${l}</tspan>`).join('')}</text><text x="10" y="${x.c.length>2?21+x.c.length*15:x.c.length>1?56:39}" font-size="8.5" font-weight="600">${x.ca??x.a}</text></g><path d="M0 0h4v180H0z" fill="#000" opacity=".18"/></svg>${x.im||x.cv||gImg(b)?`<img alt="Coberta: ${x.t}" loading="lazy" src="${x.im||gImg(b)||cvUrl(x.cv)}" onerror="this.parentNode.removeChild(this)">`:''}</span>`};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.800-5.400 4.900 1.500 7.100L12 17.800 5.700 21.400l1.500-7.100L1.800 9.400 9 8.600z"/></svg>';
 const st=n=>`<span class="st" role="img" aria-label="${n} de 5 estrelles">${[1,2,3,4,5].map(i=>`<span class="${i>n?'off':''}">${STAR}</span>`).join('')}</span>`;
 const av=n=>`<span class="av" aria-hidden="true">${esc([...n][0]||'?')}</span>`;
@@ -301,7 +310,7 @@ afegeix(){return top('Afegeix un llibre','<p style="margin-top:6px">Per a les no
 llibre(b){
  const s=S.st[b],mine=S.rv.filter(r=>r.b==b),inC=Object.keys(clubs()).filter(i=>bookOf(i)==b);
  return top('',`<div class="hero">${cov(b)}<div class="grow"><h1 tabindex="-1" style="font-size:${B[b].t.length>18?25:31}px">${B[b].t}</h1><p style="margin-top:8px">${B[b].a}</p><small>${[B[b].mine?B[b].pub:B[b].g,B[b].y].filter(Boolean).join(', ')}</small></div></div>`,['cerca','Cerca'])
- +`<section class="sec stack"><div class="seg" role="group" aria-label="Prestatge">${[['vull','Vull llegir'],['ara','Llegint'],['fet','Llegit']].map(([k,n])=>`<button data-act="st" data-b="${b}" data-v="${k}" aria-pressed="${s==k}">${n}</button>`).join('')}</div>${s=='ara'?`<div class="pane">${slider(b)}</div>`:''}${B[b].mine?`<p class="s">${B[b].ol?`Dades d’<a href="https://openlibrary.org/books/${B[b].ol}" target="_blank" rel="noopener" style="color:var(--link)">Open Library</a>`:'Afegit a mà'}${B[b].isbn?' · ISBN '+B[b].isbn:''}</p>${inC.length||Object.keys(S.cb).some(i=>S.cb[i]==b)?'':`<button class="txt" data-act="delb" data-v="${b}">Treu-lo de la maqueta</button>`}`:`<p>${B[b].d}</p>`}</section>`
+ +`<section class="sec stack"><div class="seg" role="group" aria-label="Prestatge">${[['vull','Vull llegir'],['ara','Llegint'],['fet','Llegit']].map(([k,n])=>`<button data-act="st" data-b="${b}" data-v="${k}" aria-pressed="${s==k}">${n}</button>`).join('')}</div>${s=='ara'?`<div class="pane">${slider(b)}</div>`:''}${B[b].mine?`<p class="s">${B[b].gb?'Trobat a Google Books':B[b].ol?`Dades d’<a href="https://openlibrary.org/books/${B[b].ol}" target="_blank" rel="noopener" style="color:var(--link)">Open Library</a>`:'Afegit a mà'}${B[b].isbn?' · ISBN '+B[b].isbn:''}</p>${inC.length||Object.keys(S.cb).some(i=>S.cb[i]==b)?'':`<button class="txt" data-act="delb" data-v="${b}">Treu-lo de la maqueta</button>`}`:`<p>${B[b].d}</p>`}</section><section class="sec" id="mes">${mes(b)}</section>`
  +(inC.length?`<section class="side sec"><h2>El llegeixen en un club</h2><div class="list">${inC.map(clubRow).join('')}</div></section>`:'')
  +`<section class="side sec"><h2>On trobar-lo</h2><div class="list"><div class="row"><span class="grow"><b>${esc(S.ms||S.shop)}</b><br><small>Recollida a la botiga</small></span><a class="btn l" href="#encarrec-${b}">Reserva</a></div><div class="row"><span class="grow"><b>${esc(S.ml||S.lib)}</b><br><small>Disponibilitat i reserva a Aladí, amb el carnet</small></span><a class="btn l" href="${aladi(b)}" target="_blank" rel="noopener">Busca’l a Aladí</a></div></div><a class="txt" style="display:inline-block;text-decoration:none" href="#espais-${b}">${S.ms||S.ml?'Canvia la llibreria o la biblioteca':'Tria la teva llibreria i biblioteca'}</a></section>`
  +`<section class="sec"><h2>La teva valoració</h2><div class="stars">${[1,2,3,4,5].map(i=>`<button data-act="ra" data-b="${b}" data-v="${i}" class="${i<=(S.ra[b]||0)?'on':''}" aria-pressed="${i==S.ra[b]}" aria-label="${plural(i,'estrella','estrelles')}">${STAR}</button>`).join('')}</div>
@@ -386,7 +395,7 @@ perfil(){const f=Object.values(S.st).filter(x=>x=='fet').length;
  +`<section class="sec"><form data-form="me" class="stack"><h2>Prepara la demostració</h2><p>Escriu el nom de l'espai que visites i sortirà a tota l'app, només en aquest dispositiu.</p><label for="me-shop">Llibreria<input id="me-shop" required maxlength="34" value="${dr('me-shop')||esc(S.shop)}"></label><label for="me-lib">Biblioteca<input id="me-lib" required maxlength="34" value="${dr('me-lib')||esc(S.lib)}"></label><button class="btn w">Desa els noms</button></form></section>
  ${S.acc?`<section class="side sec stack"><h2>Vista de qui organitza</h2><p>${S.adm?'Ara pots gestionar tots els clubs i crear-ne en nom d’una llibreria o biblioteca, com un compte verificat.':'Només gestiones els clubs que organitzes. Per ensenyar-ho a una llibreria o biblioteca, activa-la a tots els clubs.'}</p><button class="btn l w" data-act="adm">${S.adm?'Torna a la vista normal':'Activa-la a tots els clubs'}</button></section>`:''}
  <section class="side sec desk"><h2>Guió per ensenyar-ho</h2>${GUIA}</section>
- <section class="side sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els dotze llibres de mostra són reals i les seves cobertes són dibuixos propis. La cerca a Open Library és de debò: el text que hi escrius s'envia a aquest catàleg. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
+ <section class="side sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els dotze llibres de mostra són reals i les seves cobertes són dibuixos propis. La cerca és de debò: si el llibre no és a la nostra llista, el text que hi escrius s'envia a Open Library i a Google Books. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
 };
 const orgBox=l=>`<h2 style="margin-top:32px">Clubs que organitzes</h2>`+(l.length?`<div class="list">${l.map(i=>`<div class="row"><span class="grow"><b>${esc(club(i).n)}</b></span><a class="btn l" href="#gestio-${i}" aria-label="Gestiona ${esc(club(i).n)}">Gestiona</a></div>`).join('')}</div>`
  :S.acc?'<p style="margin-bottom:12px">Amb aquest compte encara no n’organitzes cap. Crea’n un, o mira com ho veu qui organitza.</p><button class="btn l w" data-act="adm">Mira-ho com qui organitza</button>'
@@ -404,15 +413,20 @@ function results(){const Q=q.trim(),l=Object.keys(B).filter(b=>(gen=='Tots'||B[b
  const tag=b=>S.st[b]?`<br><small><b>${{ara:'Llegint',vull:'Vull llegir',fet:'Llegit'}[S.st[b]]}</b></small>`:'';
  const loc=l.length?`<div class="list">${l.map(b=>pk?`<div class="row">${cov(b)}<span class="grow"><h3>${B[b].t}</h3><small>${by(b)}</small></span><button class="btn l" data-act="tria" data-v="${b}" aria-label="Tria ${B[b].t}">Tria</button></div>`:line(b,tag(b))).join('')}</div>`:Q?'':'<p>Aquí no hi ha cap llibre.</p>';
  const hand='<a class="btn l w" href="#afegeix" style="margin-top:14px">Afegeix-lo a mà</a>';
- if(Q.length<2)return loc+'<p class="s" style="margin-top:18px">Comença a escriure i et suggerirem llibres. Si no són a la nostra llista, el text s’envia a Open Library, un catàleg obert.</p>'+hand;
- const all=`<button class="btn w" style="margin-top:14px" data-act="ol">Busca «${esc(Q)}» a tot el catàleg</button>`;
+ if(Q.length<2)return loc+'<p class="s" style="margin-top:18px">Comença a escriure i et suggerirem llibres. Si no són a la nostra llista, el text s’envia a Open Library i a Google Books.</p>'+hand;
+ const all=`<button class="btn l w" style="margin-top:14px" data-act="ol">Busca «${esc(Q)}» a tot el catàleg</button>`,g=gs.q==Q?gs:{},gl=(g.l||[]).some(v=>!os.auto||fits(v,Q))?g.l:[]; // mentre s'escriu, els de Google surten tots o cap
  const rows=()=>`<div class="list">${os.l.map((w,i)=>`<button class="olr" data-act="obra" data-v="${i}"><span class="row">${olcov(w)}<span class="grow"><b>${esc(w.t)}</b><br><small>${esc([w.a,w.y].filter(Boolean).join(', '))}${w.cat?'<br><b>Hi ha edició en català</b>':''}</small></span></span></button>`).join('')}</div>`;
- let o;
+ let o,tail='';
  if(os.q!=Q||os.st=='load'||!os.st)o=`<p role="status" class="s" style="margin-bottom:12px">${!os.st?'Escriu una mica més…':os.l&&os.l.length?'S’estan buscant més llibres…':'S’estan buscant llibres…'}</p>`+(os.l&&os.l.length?rows():'');
- else if(os.st=='err')o='<p role="status">Open Library no respon ara mateix.</p><button class="btn w" style="margin:12px 0 0" data-act="ol">Torna-ho a provar</button>'+hand;
- else if(!os.l.length)o=`<p role="status">${/^[\d\s-]+$/.test(Q)?'No hi surt amb aquest ISBN. Prova-ho amb el títol.':'No hi surt. Passa sovint amb les novetats en català.'}</p>`+(os.auto?all:'')+hand;
- else o=rows()+`<p class="s" style="margin-top:14px">No és cap d’aquests?</p>${os.auto?all:''}${hand}${CREDIT}`;
- return loc+`<h2 style="margin:${loc?26:0}px 0 12px">${os.auto===false&&os.q==Q?'A Open Library':'Suggeriments'}</h2>`+o}
+ else if(os.st=='err')o=gl.length?'':'<p role="status">Open Library no respon ara mateix.</p><button class="btn w" style="margin:12px 0 0" data-act="ol">Torna-ho a provar</button>',tail=hand;
+ else if(!os.l.length)o=gl.length?'':`<p role="status">${/^[\d\s-]+$/.test(Q)?'No hi surt amb aquest ISBN. Prova-ho amb el títol.':'No hi surt. Passa sovint amb les novetats en català.'}</p>`,tail=(os.auto&&!gl.length?all:'')+hand;
+ else o=rows(),tail=`<p class="s" style="margin-top:18px">No és cap d’aquests?</p>${os.auto?all:''}${hand}${CREDIT}`;
+ // Els resultats de Google Books van a part, en el seu ordre i amb enllaç: ho demanen les seves condicions
+ const gb=gl.length?`<h2 style="margin:${o||loc?30:0}px 0 4px">Resultats de Google Books</h2>${GLOGO}<div class="list gbl">${gl.map((v,i)=>`<div class="gbr"><button class="olr" data-act="gb" data-v="${i}"><span class="row"><span class="cov" style="background:var(--line)">${v.img?`<img alt="" loading="lazy" src="${esc(v.img)}" onerror="this.parentNode.removeChild(this)">`:''}</span><span class="grow"><b>${esc(v.t)}</b><br><small>${esc([v.a,v.pub,v.y].filter(Boolean).join(', '))}${grate(v)}${v.d?`<br>${esc(short(v.d,110))}`:''}</small></span></span></button>${glink(v)}</div>`).join('')}</div>`
+  :g.st=='err'&&!os.auto?'<p class="s" style="margin-top:18px">Google Books no respon ara mateix.</p>'
+  :g.st=='ok'||g.st=='load'||!os.st||os.st=='load'?'':`<button class="btn w" style="margin-top:18px" data-act="gbs">Mira-ho també a Google Books</button>`;
+ if(!o)return loc+gb+tail;
+ return loc+`<h2 style="margin:${loc?26:0}px 0 12px">${os.auto===false&&os.q==Q?'A Open Library':'Suggeriments'}</h2>`+o+gb+tail}
 
 // Open Library: només quan la persona toca «Busca», i sense repetir la mateixa consulta
 const OL='https://openlibrary.org',seenQ={};
@@ -423,7 +437,7 @@ const edOf=(e,w)=>({ol:str(e.key,40).replace('/books/',''),t:str(e.title,160)||w
 const redo=()=>{const e=$('#res');if(e&&route()[0]=='cerca')e.innerHTML=results()};
 const FIELDS='key,title,author_name,first_publish_year,cover_i,language,editions,editions.key,editions.title,editions.language,editions.publisher,editions.publish_date,editions.cover_i,editions.isbn';
 const ask2=(x,n)=>get(OL+'/search.json?'+new URLSearchParams({q:x,limit:n,lang:'ca',fields:FIELDS})).then(d=>(d.docs||[]).filter(w=>/^\/works\/OL\d+W$/.test(w.key)&&w.title).map(w=>{
- const x={k:w.key,t:str(w.title,160),a:str(one(w.author_name),80),y:str(w.first_publish_year,4),cat:(w.language||[]).includes('cat')},e=w.editions&&w.editions.docs&&w.editions.docs[0];
+ const x={k:w.key,t:str(w.title,160),o:str(w.title,160),a:str(one(w.author_name),80),y:str(w.first_publish_year,4),cat:(w.language||[]).includes('cat')},e=w.editions&&w.editions.docs&&w.editions.docs[0];
  if(e){x.e=edOf(e,x);if(x.e.g=='cat')x.t=x.e.t}x.cv=x.e&&x.e.cv||Math.max(0,+w.cover_i||0);return x}));
 // Amb paraules a mig escriure (*), demanar les edicions alhora fa anar Open Library molt lent:
 // primer es busquen les obres i després, amb una segona consulta, el títol i la coberta en català.
@@ -431,9 +445,31 @@ const ask1=x=>get(OL+'/search.json?'+new URLSearchParams({q:x,limit:12,fields:'k
  return k.length?ask2('key:('+k.map(x=>`"${x}"`).join(' OR ')+')',12).then(l=>l.sort((a,b)=>k.indexOf(a.k)-k.indexOf(b.k))):[]});
 // Ordena els suggeriments: primer els que comencen com el text i després els que en tenen totes les paraules
 const words=t=>norm(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const fits=(w,Q)=>{const all=words(w.t+' '+w.a);return words(Q).every(x=>all.some(y=>y.startsWith(x)))};
+const fits=(w,Q)=>{const all=words(w.t+' '+w.a+' '+(w.o||''));return words(Q).every(x=>all.some(y=>y.startsWith(x)))};
 const rank=(l,Q)=>{const f=words(Q).join(' '),sc=w=>(words(w.t).join(' ').startsWith(f)?4:0)+(fits(w,Q)?2:0)+(w.cat?1:0);
- const o=l.map((w,i)=>[sc(w),i,w]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]),good=o.filter(x=>x[0]>=2);return(good.length?good:o).slice(0,6).map(x=>x[2])};
+ const o=l.map((w,i)=>[sc(w),i,w]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]),good=o.filter(x=>x[0]>=2);return good.slice(0,6).map(x=>x[2])};
+// Google Books. La clau és pública a propòsit (no hi ha servidor): Google només l'accepta des de https://llorach.github.io i per a Books API.
+const GK='AIzaSyBGzQin-2goceZ_aLLpNjS1gRix1gA66TY',GU='https://www.googleapis.com/books/v1/volumes',GF='id,volumeInfo(title,authors,publisher,publishedDate,description,industryIdentifiers,imageLinks/thumbnail,averageRating,ratingsCount)';
+const GLOGO='<a href="https://www.google.com" target="_blank" rel="noopener" style="display:inline-block;min-height:24px;margin-bottom:10px;color:var(--soft);font-size:13px"><img src="https://books.google.com/googlebooks/images/poweredby.png" alt="Powered by Google" style="display:block;background:#fff;border-radius:4px;padding:2px 4px"></a>';
+const short=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…';
+const plain=h=>{const d=new DOMParser().parseFromString(String(h||'').replace(/<(br|\/p)[^>]*>/gi,' '),'text/html');return(d.body.textContent||'').replace(/\s+/g,' ').trim()};
+const glink=v=>`<a class="txt gl" href="https://books.google.com/books?id=${v.gb}&amp;hl=ca" target="_blank" rel="noopener" aria-label="${esc(v.t)} a Google Books">Mira’l a Google Books</a>`;
+const grate=v=>v.r?`<br><b>${String(v.r).replace('.',',')} de 5</b> a Google Books (${plural(v.rn,'valoració','valoracions')})`:'';
+const gvol=x=>{const v=x&&x.volumeInfo||{},n=(v.industryIdentifiers||[]).filter(i=>/^ISBN/.test(i.type)).map(i=>str(i.identifier,17)).sort((a,b)=>b.length-a.length)[0]||'',m=String(v.imageLinks&&v.imageLinks.thumbnail||'').replace(/^http:/,'https:').replace('&edge=curl','');
+ return{gb:/^[\w-]{6,24}$/.test(x&&x.id)?x.id:'',t:str(v.title,160),a:str(one(v.authors),80),y:year(v.publishedDate),pub:str(v.publisher,60),isbn:n,d:plain(v.description).slice(0,1500),img:/^https:\/\/books\.google\.com\//.test(m)?m:'',r:+v.averageRating||0,rn:+v.ratingsCount||0}};
+const gask=(q,n,ca)=>get(GU+'?'+new URLSearchParams({q,maxResults:n,printType:'books',country:'ES',...(ca?{langRestrict:'ca'}:{}),fields:'items('+GF+')',key:GK})).then(d=>(d.items||[]).map(gvol).filter(v=>v.gb&&v.t));
+const gsearch=()=>{clearTimeout(gtyping);const Q=q.trim(),d=Q.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(d);if(Q.length<3||gs.q==Q&&gs.st!='err')return;
+ const me=gs={q:Q,st:'load',l:[]};redo();gask(isbn?'isbn:'+d:Q,5,!isbn).then(l=>{l.forEach(v=>GV['gb'+v.gb]=v);if(gs==me){me.l=l;me.st='ok';redo()}},()=>{if(gs==me){me.st='err';redo()}})};
+let gtyping=0;
+// Inici dels articles de la Viquipèdia en català dels llibres de mostra (CC BY-SA 4.0), copiat el gener del 2027
+const WK={"solitud": ["Solitud", "Solitud és una novel·la escrita per Caterina Albert i Paradís sota el pseudònim de «Víctor Català» i publicada en fulletons inclosos en la revista Joventut entre el 19 de maig del 1904 i el 20 d'abril del 1905. En números successius es publicaren cobertes i portades i l'any 1906 fou publicada com a novel·la sencera."], "diamant": ["La plaça del Diamant", "La plaça del Diamant és una novel·la psicològica de l'escriptora Mercè Rodoreda. Considerada per la crítica com la seva obra principal, la novel·la s'ha convertit en un clàssic de la literatura catalana de postguerra. Publicada per primer cop l'any 1962, ha estat traduïda a més de trenta idiomes."], "mirall": ["Mirall trencat", "Mirall trencat, publicada l'any 1974, és una novel·la de maduresa de Mercè Rodoreda que recull la vida de tres generacions de la família imaginària dels Valldaura. Es tracta d'una obra coral on un seguit de personatges lligats entre si pels llaços familiars i personals ens expliquen una ciutat, Barcelona, i una època, la d'abans de la guerra civil."], "muntanya": ["Canto jo i la muntanya balla", "Canto jo i la muntanya balla és una novel·la d'Irene Solà publicada el 2019, de les més venudes de la literatura catalana contemporània, que ha arribat també al mercat internacional i ha estat traduïda a una vintena d'idiomes. El 2021 va ser la novel·la més prestada a la xarxa de biblioteques de Barcelona. L'any 2022 el diari britànic The Guardian va triar la novel·la com una de les millors obres de ficció de l'any."], "quadern": ["El quadern gris", "El quadern gris és un llibre de l'escriptor Josep Pla en forma de dietari, amb un alt caràcter autobiogràfic. És considerat l'obra mestra de l'autor, i una de les obres autobiogràfiques més importants de la literatura catalana. El quadern gris ha estat traduït a diferents idiomes, a més de disposar d'una versió en línia i una adaptació teatral."], "tartera": ["Pedra de tartera", "Pedra de tartera és una novel·la en català escrita per Maria Barbal el 1984, el seu debut, i que amb Mel i metzines i Càmfora forma part de l'anomenat cicle del Pallars de Barbal, el seu cicle novel·lístic amb el Pallars com a punt de referència. Al llarg dels anys se n'han venut més de 200.000 exemplars, i s'ha traduït a tretze llengües, incloent-hi el romanès, l'hebreu o l'eslovè, entre d'altres."], "incerta": ["Incerta glòria", "Incerta glòria és una novel·la de l'escriptor i editor Joan Sales publicada per primer cop el desembre de 1956 i ampliada en les successives edicions posteriors fins a l'edició definitiva l'any 1971. Escrita per un testimoni del bàndol dels vençuts, l'obra no conté cap missatge polític ni s'abandona a una fàcil exaltació partidista."], "bearn": ["Bearn o La sala de les nines", "Bearn o La sala de les nines és una novel·la de l'escriptor mallorquí Llorenç Villalonga que es va publicar per primera vegada, en castellà, el 1956. Més tard, el 1961, va veure la llum la versió en llengua catalana. El 1964 va ser considerada una de les obres més importants de la literatura en llengua catalana del segle xx."], "febre": ["La febre d'or", "La febre d'or és una novel·la costumista de Narcís Oller. Es tracta de l'obra més ambiciosa de l'autor publicada en tres volums entre 1890 i 1892. Quan Narcís Oller escriu aquesta novel·la es troba en el moment més àlgid de la seva popularitat i en ella descriu la societat barcelonina de finals del segle xix, en el període conegut com a Febre d'Or, d'on pren el seu nom."], "pell": ["La pell freda", "La pell freda és una novel·la de gènere fantàstic amb la qual l'antropòleg barceloní Albert Sánchez Piñol saltà a la fama com a escriptor el 2002, editada per La Campana. La novel·la ha tingut un èxit molt notable amb múltiples reimpressions, traduccions i venda dels drets, i posteriorment se'n va fer una versió cinematogràfica el 2017. L'obra s'ha traduït a 37 llengües, i l'edició en català ha venut més de 150.000 exemplars."], "terra": ["Terra baixa", "Terra baixa és una obra teatral del dramaturg i poeta Àngel Guimerà, una de les més populars de totes les que escrigué i una de les més representades i traduïdes de la llengua catalana. Traduïda a catorze idiomes diferents: castellà, anglès, italià, alemany, rus, suec, txec, hebreu, portuguès, sicilià, serbi, neerlandès, jiddisch i esperanto, ha esdevingut tot un clàssic del repertori teatral català."], "tirant": ["Tirant lo Blanc", "Tirant lo Blanc (Tirant lo blanch en l'original) és l'obra més important de l'escriptor i cavaller valencià Joanot Martorell. Va ser editada a càrrec del cavaller també valencià Martí Joan de Galba, que era el propietari del manuscrit i de qui és objecte de debat si va intervindre en la redacció final del text. És considerada un dels màxims exponents de la novel·la cavalleresca en llengua catalana i del segle d'or valencià."]};
+// Sinopsi d'un llibre afegit: de Google Books, per la fitxa o per l'ISBN
+const mes=b=>{const x=B[b],w=WK[b];if(w&&!x.mine)return`<h2>Què en diu la Viquipèdia</h2><p>${esc(w[1])}</p><p class="s" style="margin-top:8px"><a href="https://ca.wikipedia.org/wiki/${encodeURIComponent(w[0].replace(/ /g,'_')).replace(/'/g,'%27')}" target="_blank" rel="noopener" style="color:var(--link)">Llegeix l’article sencer</a>. Fragment de la Viquipèdia, amb llicència <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener" style="color:var(--link)">CC BY-SA</a>.</p>`;
+ const k=x.gb?'gb'+x.gb:x.isbn?'is'+x.isbn:'';if(!k)return'';
+ const put=v=>{GV[k]=v;const[r,y]=route();if(r!='llibre'||y!=b)return;if(x.gb&&v.img&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw();else{const e=$('#mes');if(e)e.innerHTML=mes(b)}};
+ const v=GV[k];
+ if(!v){if(v!==0){GV[k]=0;(x.gb?get(GU+'/'+x.gb+'?'+new URLSearchParams({country:'ES',fields:GF,key:GK})).then(gvol):gask('isbn:'+x.isbn,1).then(l=>l[0]||{})).then(put,()=>{delete GV[k]})}return''}
+ return v.gb&&(v.d||v.r)?`<h2>Sinopsi</h2>${v.d?`<p>${esc(short(v.d,900))}</p>`:''}${v.r?`<p style="margin-top:8px">${grate(v).slice(4)}</p>`:''}${glink(v)}<br>${GLOGO}`:x.gb&&v.gb?glink(v)+'<br>'+GLOGO:''};
 // Llista pròpia (cataleg.js): llibres en català d'Open Library, del més llegit al menys. Respon a l'instant i sense enviar res.
 let CAT=null;
 const loadCat=()=>{if(CAT)return;CAT=[];const e=document.createElement('script');e.src='cataleg.js';e.onload=()=>{CAT=String(window.CATALEG||'').split('\n').map(x=>{const[k,t,a,y,cv]=x.split('\t');return{k:'/works/OL'+k+'W',t,a,y,cat:1,cv:+cv||0,n:' '+words(t+' '+a).join(' '),s:words(t).join(' ')}});if(route()[0]=='cerca'&&q.trim())suggest()};document.head.appendChild(e)};
@@ -452,11 +488,11 @@ const search=auto=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q
  go.then(end,()=>{if(own.length)end(own);else if(os==me){os={q:Q,st:'err',l:[],auto:me.auto};redo()}})};
 // La llista pròpia surt a cada lletra. Només si hi ha poca cosa es demana a fora, quan la persona fa una pausa i, com a molt, un cop per segon.
 let typing=0,lastQ=0;
-const suggest=()=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st!='load')return redo();
+const suggest=()=>{clearTimeout(typing);clearTimeout(gtyping);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st!='load')return redo();
  const l=local(Q),f=words(Q).join(' '),num=/^[\d\s-]+$/.test(Q)&&!/^(\d{13}|\d{9}[\dXx])$/.test(Q.replace(/[\s-]/g,'')),far=Q.length>2&&!num&&l.length<4&&!(f.length>7&&l.some(w=>w.s.startsWith(f)));
  if(l.length||!far)os={q:Q,st:far?'load':l.length?'ok':'',l,auto:true,wait:far};
  else os={q:Q,st:'load',l:(os.l||[]).filter(w=>fits(w,Q)),auto:true,wait:1};
- redo();if(far)typing=setTimeout(()=>{if(route()[0]=='cerca')search(true)},Math.max(300,1000-(Date.now()-lastQ)))};
+ redo();if(far)gtyping=setTimeout(()=>{if(route()[0]=='cerca')gsearch()},400);if(far)typing=setTimeout(()=>{if(route()[0]=='cerca')search(true)},Math.max(300,1000-(Date.now()-lastQ)))};
 const choose=(id,k)=>{if(k){S.bk[id]=k;addB(id,k)}const p=pk;q='';os={};gen='Tots';
  if(p?.c&&club(p.c)){S.cb[p.c]=id;pk=null;save();location.hash='club-'+p.c;toast('Lectura canviada')}
  else if(p){S.dr['cr-b']=id;pk=null;save();location.hash='crea';toast('Llibre triat')}
@@ -510,7 +546,9 @@ xev:d=>{if(d.v==d.c+'0')S.ov[d.v]={x:1};else S.ev[d.c]=S.ev[d.c].filter(e=>e.id!
 tdel:d=>{ed.l.splice(+d.v,1);draw()},
 tadd:()=>{const l=ed.l,n=l.length,a=n>1?+l[n-2].p||0:0;if(a>98)return toast('No hi ha espai per a un altre tram');l.splice(n-1,0,{t:'',p:Math.round((a+100)/2)});draw();document.getElementById('tt-'+(n-1)).focus()},
 tq:()=>{ed.l=Q.map(x=>({...x}));draw()},
-ol:()=>search(),
+ol:()=>{search();gsearch()},
+gbs:()=>gsearch(),
+gb:d=>{const v=gs.l[+d.v];choose('gb'+v.gb,{t:v.t,a:v.a,y:v.y,pub:v.pub,isbn:v.isbn,gb:v.gb})},
 pick:d=>{if(d.c)pk={c:d.c,back:'gestio-'+d.c};else{pk={back:'crea'};S.dr['cr-k']=$('#cr-k').value;S.dr['cr-b']=$('#cr-b').value;save()}q='';gen='Tots';location.hash='cerca'},
 tria:d=>choose(d.v),
 obra:d=>{const w=os.l[+d.v],u=OL+w.k+'/editions.json?limit=200';ew={...w,l:w.e?[w.e]:[],st:'load'};const me=ew,show=()=>{if(ew==me&&location.hash=='#edicions')draw()};location.hash='edicions';
@@ -537,7 +575,7 @@ ed:d=>{const n={d:val('ed-d'),h:val('ed-h'),p:val('ed-p')};if(d.e==d.c+'0')S.ov[
 tr:()=>{const l=ed.l.map(x=>({t:x.t.trim(),p:+x.p})).sort((a,b)=>a.p-b.p);
  if(l.some((x,i)=>i&&x.p==l[i-1].p)){toast('Hi ha dos trams amb el mateix percentatge');return}
  S.tr[ed.k]=l;location.hash='gestio-'+ed.k.split('/')[0];return'Trams desats'},
-q:()=>{q=val('q');document.activeElement?.blur();redo();search()},
+q:()=>{q=val('q');document.activeElement?.blur();redo();search();gsearch()},
 af:()=>{const t=val('af-t'),a=val('af-a'),y=val('af-y'),isbn=val('af-i').replace(/[\s-]/g,''),u=val('af-u'),pub=val('af-p');
  if(!t||!a){toast('Escriu el títol i l’autor');return}if(y&&!/^\d{4}$/.test(y)){toast('L’any ha de tenir quatre xifres');return}
  if(isbn&&!/^(\d{13}|\d{9}[\dXx])$/.test(isbn)){toast('L’ISBN ha de tenir 10 o 13 xifres');return}if(u&&!(+u>0&&+u<=300)){toast('Revisa el nombre de capítols');return}

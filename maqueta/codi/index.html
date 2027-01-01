@@ -21,22 +21,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}h1:focus{outline:0}
 small,.s{font-size:14px;color:var(--soft)}
 
-.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,430px) 402px;gap:clamp(32px,6vw,96px);justify-content:center;align-items:center;padding:24px}
-.guide{display:grid;gap:18px;align-content:center}.guide h2{font-size:clamp(32px,4vw,46px)}
-.guide ol{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
-.guide li{border-bottom:1px solid var(--ink);border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
-.guide li a{display:block;padding:11px 0;color:inherit;text-decoration:none}.guide li a:hover b{text-decoration:underline}
-.guide li b{display:block}.guide .s{color:var(--ink)}
-.phone{height:min(844px,calc(100vh - 48px));border:6px solid #2a0a17;border-radius:44px;overflow:hidden;background:var(--bg);box-shadow:0 24px 50px rgba(42,10,23,.31)}
+body{background:var(--bg)}.stage,.phone{height:100%}.phone{height:100dvh}.desk,nav .brand,nav .tag{display:none}
 #app{height:100%;display:flex;flex-direction:column;position:relative;background:var(--bg)}
 #main{flex:1 1 0%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 nav{flex:none;display:flex;border-top:1px solid var(--line);background:var(--bg);padding:4px 6px 8px}
 nav a{flex:1 1 0%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 0 4px;min-height:48px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;border-radius:12px}
 nav a[aria-current]{color:var(--link)}nav svg{width:24px;height:24px;margin-bottom:3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 nav a[aria-current] svg{fill:var(--pink)}
-@media(max-width:900px){.stage{grid-template-columns:minmax(0,402px);align-items:start}.guide{order:2}}
-@media(max-width:520px){body{background:var(--bg)}.stage{display:block;height:100%;padding:0}.guide{display:none}.phone{height:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}}
-
 .top{background:var(--wine);color:var(--onwine);padding:16px 20px 24px}
 .top small,.top .s{color:#ffdbe2}.top a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:12px}.bar>*+*{margin-left:12px}
@@ -82,6 +73,8 @@ textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textar
 .tr b{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:10px;font-size:13px;padding-top:2px;border:1.5px solid var(--link);color:var(--link)}.tr .ok b{background:var(--link);color:var(--bg)}.tr .now b{background:var(--sun);border-color:var(--sun);color:#2a0a17}
 .tf{border:1.5px solid var(--line);border-radius:14px;padding:6px 14px 12px;margin:0}.tf legend{font-weight:800;padding:0 6px}
 .pane .av{background:var(--bg)}
+.cov img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.olr{display:block;width:100%;padding:14px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}.list .olr:first-child{padding-top:0}#res h2{font-size:21px}input[type=file]{font-size:15px}
+.guia{list-style:none;margin:0;padding:0}.guia li{border-top:1px solid var(--line)}.guia a{display:block;padding:10px 0;color:inherit;text-decoration:none}.guia a:hover b{text-decoration:underline}.guia b{display:block}
 .sug{display:flex;flex-wrap:wrap;margin:8px -4px 0}.sug .btn{margin:0 4px 8px;font-size:15px}
 .vote>span{display:flex;align-items:center}.vote .cov{margin-right:14px}.vote{display:block;width:100%;text-align:left;background:none;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
 .vote[aria-pressed=true]{border-color:var(--link);background:var(--pink)}.vote .cov{width:46px}
@@ -93,6 +86,32 @@ textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textar
 .hero{display:flex;align-items:flex-end}.hero>*+*{margin-left:18px}.hero .cov{width:124px}
 #toast{position:absolute;left:16px;right:16px;bottom:84px;background:#2a0a17;color:#fff;border:1px solid rgba(255,255,255,.25);padding:13px 16px 11px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+/* tauleta: com al mòbil, amb el contingut centrat */
+#mes:empty{display:none}#mes .gl{margin-left:0}.gbr{border-bottom:1px solid var(--line)}.gbr .olr{border:0;padding-bottom:2px}.gl{display:inline-block;margin-left:78px;font-size:15px}
+@media(min-width:680px){.top,.sec{padding-left:calc((100% - 640px)/2);padding-right:calc((100% - 640px)/2)}#toast{left:calc((100% - 420px)/2);right:calc((100% - 420px)/2)}}
+@media(max-width:350px){.tiles a{padding-left:9px;padding-right:6px}.tiles small{font-size:12.5px}}
+/* mòbil en horitzontal: menú i capçalera més baixos, perquè hi càpiga el contingut */
+@media(max-width:959px) and (max-height:480px){nav{padding:0 6px}nav a{flex-direction:row;min-height:44px;padding:4px 0 2px}nav svg{width:20px;height:20px;margin:0 7px 2px 0}.top{padding-top:6px;padding-bottom:14px}.bar{margin-bottom:2px}.hero{align-items:center}.hero .cov{width:84px}#toast{bottom:56px}}
+/* ordinador: menú a dalt i dues columnes */
+@media(min-width:960px){
+.desk{display:block}
+nav{order:-1;align-items:center;border:0;border-bottom:1px solid var(--line);padding:0 max(32px,calc((100% - 1160px)/2));padding-right:max(47px,calc((100% - 1160px)/2));height:72px}
+nav .brand{display:flex;flex:none;flex-direction:row;margin-right:auto;padding-left:0;font-size:21px;font-weight:800;color:var(--ink)}nav .brand svg{width:18px!important;height:27px!important;margin:0 10px 3px 0!important;stroke:none}nav .tag{display:block;flex:none;margin-left:16px;color:var(--ink);border-color:var(--soft)}
+nav a:not(.brand):not(.tag){flex:none;flex-direction:row;font-size:16px;padding:12px 14px;margin-left:4px}nav a svg{margin:0 8px 2px 0;width:22px;height:22px}nav a:not(.brand):hover{background:var(--pink)}nav a[aria-current]{background:var(--pink)}
+.top,.body{padding:0 max(32px,calc((100% - 1160px)/2))}.top{padding-top:28px;padding-bottom:36px}
+.bar{min-height:0;margin:0}.bar .brand,.bar .tag{display:none}.bar .back{margin-bottom:8px}
+h1{font-size:44px}h2{font-size:24px}.top h1{font-size:44px!important}.top>p,.top>form{max-width:640px}
+.hero{align-items:center}.hero .cov{width:168px}.hero>*+*{margin-left:32px}.top .hero label{max-width:460px}.top .nums{max-width:480px}
+.body{display:flex;align-items:flex-start;padding-top:8px;padding-bottom:56px}.body>.a{flex:1 1 0%}.body>.b{flex:none;width:372px;margin-left:64px}
+.sec{padding:28px 0 0}.sec:last-child{padding-bottom:0}.a>.sec>.seg{max-width:520px}.a form,.a>.sec>p{max-width:640px}.a .btn.w{max-width:360px}.a .stack>.btn.w{display:flex}
+.body.one>.a{max-width:640px}.body.mid>.a{max-width:800px}
+.chips{margin:0;padding:4px 0;flex-wrap:wrap;overflow:visible}
+.wide>.a .list{display:flex;flex-wrap:wrap;margin:0 -16px}.wide>.a .list>*{width:calc(50% - 32px);margin:0 16px;border-bottom:1px solid var(--line)!important;padding:14px 0!important}
+.wide>.a .list>p{width:100%;border:0!important}
+.shelf a{width:calc(16.66% - 18px)}.ppl li{width:33.33%}
+#toast{bottom:28px}}
+/* monitors grans */
+@media(min-width:1800px){.top,.body{padding-left:calc((100% - 1400px)/2);padding-right:calc((100% - 1400px)/2)}nav{padding-left:calc((100% - 1400px)/2);padding-right:calc((100% - 1400px)/2)}.body>.b{width:440px;margin-left:88px}.body.one>.a{max-width:720px}.a form,.a>.sec>p{max-width:720px}body{font-size:18px}small,.s{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 /* mòbils que encara no entenen light-dark() */
 @supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--bg:#fff;--ink:#2a0a17;--soft:#6d4a57;--wine:#6b1030;--pink:#fadce0;--line:#ecccd3;--link:#8a1540;--desk:#f3b9c3}}
@@ -101,20 +120,6 @@ a.tag{margin-left:auto;text-decoration:none;padding:9px 12px 7px}
 </head>
 <body>
 <div class="stage">
-<aside class="guide">
-<h2>Punt de llibre</h2>
-<p>Prototip d'una app en català per a lectors, clubs de lectura, llibreries i biblioteques. El nom és provisional.</p>
-<ol>
-<li><a href="#club-novella"><b>Un club sense espòilers</b>Mou el teu punt de lectura i s'obren els comentaris.</a></li>
-<li><a href="#club-dietari"><b>Llibres sense capítols</b>El club avança per trams de lectura.</a></li>
-<li><a href="#vota-novella"><b>Votar la propera lectura</b>També serviria per a un premi dels lectors.</a></li>
-<li><a href="#llibre-solitud"><b>La fitxa d'un llibre</b>Prestatge, valoració, ressenya i on trobar-lo.</a></li>
-<li><a href="#entra"><b>Entrar sense contrasenya</b>Amb un codi al correu, simulat.</a></li>
-<li><a href="#gestio-amics"><b>Gestionar un club</b>El que veuria la llibreria o la biblioteca.</a></li>
-<li><a href="#perfil"><b>Preparar la demostració</b>Posa-hi el nom de l'espai que visites.</a></li>
-</ol>
-<p class="s">Els llibres són reals. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa. El que hi escriguis només es desa en aquest dispositiu.</p>
-</aside>
 <div class="phone"><div id="app">
 <main id="main"><p style="padding:24px">S’està obrint la maqueta…</p></main>
 <nav id="nav" aria-label="Seccions"></nav>
@@ -182,17 +187,30 @@ const RV={solitud:[['Carme',5,"Cal entrar-hi a poc a poc, però quan hi ets el p
 
 /* ---------- Estat, desat només en aquest dispositiu ---------- */
 const KEY='punt-de-llibre-1';
-const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',pell:'vull',diamant:'fet',tartera:'fet',quadern:'ara'},pr:{solitud:4,muntanya:35,quadern:22},ra:{diamant:5,tartera:4,quadern:4},rv:[],jo:{novella:1,amics:1,dietari:1},go:{},vo:{},po:{},li:{},ev:{},no:{},cb:{},made:{},bd:{},ov:{},hid:{},co:{},adm:0,tr:{},v:2,acc:1,nou:0,box:null,re:{},dr:{},shop:"Llibreria d'exemple",lib:"Biblioteca d'exemple",me:'Núria'});
+const NOESP=()=>({ms:'',mm:'',mw:'',ml:''}); // llibreria (nom, correu, WhatsApp) i biblioteca de cada persona
+const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',pell:'vull',diamant:'fet',tartera:'fet',quadern:'ara'},pr:{solitud:4,muntanya:35,quadern:22},ra:{diamant:5,tartera:4,quadern:4},rv:[],jo:{novella:1,amics:1,dietari:1},go:{},vo:{},po:{},li:{},ev:{},no:{},cb:{},made:{},bd:{},ov:{},hid:{},co:{},adm:0,tr:{},v:2,acc:1,nou:0,box:null,bk:{},re:{},dr:{},shop:"Llibreria d'exemple",lib:"Biblioteca d'exemple",me:'Núria',...NOESP()});
 let S=fresh();
 const load=d=>{if(d&&typeof d=='object')S={...fresh(),...d};if(S.me=='Mar')S.me='Núria';if(d&&typeof d=='object'&&!d.v){S.v=2;S.jo.dietari=1;if(S.st.quadern=='fet'&&!S.pr.quadern){S.st.quadern='ara';S.pr.quadern=22}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // Compte simulat. En sortir, les coses de la persona es guarden a S.box i tornen quan torna a entrar.
-const MINE=['st','pr','ra','rv','jo','go','vo','li','re','po','made','cb','adm','me','dr'];
-const EMPTY=()=>({st:{},pr:{},ra:{},rv:[],jo:{},go:{},vo:{},li:{},re:{},po:{},made:{},cb:{},adm:0,me:'',dr:{}});
+const MINE=['st','pr','ra','rv','jo','go','vo','li','re','po','made','cb','adm','me','dr','ms','mm','mw','ml'];
+const EMPTY=()=>({st:{},pr:{},ra:{},rv:[],jo:{},go:{},vo:{},li:{},re:{},po:{},made:{},cb:{},adm:0,me:'',dr:{},...NOESP()});
 const leave=()=>{if(!S.nou){S.box={};MINE.forEach(k=>S.box[k]=S[k])}Object.assign(S,EMPTY(),{acc:0,nou:0})};
 let un=null; // nom que s'està canviant a Perfil
 let lg=null,pend=null; // lg: passos de l'entrada; pend: què volia fer qui no tenia sessió
+// Llibres afegits per la persona (d'Open Library o a mà). Es desen tal com vénen a S.bk i s'escapen en passar a B.
+const CORE=Object.keys(B),PAL=[['#243b6b','#fff'],['#0f5b63','#fff'],['#8f3a1b','#fff'],['#f2b6c1','#4b1026'],['#3f2a56','#fff'],['#ffd34f','#2b2140'],['#b3202c','#fff'],['#b5d7e8','#17324a']];
+const wrap=t=>{const o=[];for(const w of t.split(/\s+/)){const l=o[o.length-1];if(o.length&&(l+' '+w).length<=13)o[o.length-1]=l+' '+w;else o.push(w)}return o.slice(0,5).map((l,i,a)=>(l.length>14?l.slice(0,13)+'…':l)+(i==4&&o.length>5?'…':''))};
+const addB=(id,k)=>{const P=PAL[[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%PAL.length],t=String(k.t),a=String(k.a||'');
+ B[id]={t:esc(t),a:esc(a),y:esc(k.y||''),g:'Afegits',pub:esc(k.pub||''),isbn:esc(k.isbn||''),c:wrap(t).map(esc),ca:esc(a.length>24?a.slice(0,23)+'…':a),d:'',bg:P[0],fg:P[1],raw:{t,a},mine:1,ol:/^OL\d+M$/.test(k.ol)?k.ol:'',cv:+k.cv||0,gb:/^[\w-]{6,24}$/.test(k.gb)?k.gb:'',im:/^data:image\/jpeg;base64,[\w+/=]+$/.test(k.im)?k.im:'',
+  art:`<path d="M24 118q18-12 36 0 18-12 36 0v44q-18-12-36 0-18-12-36 0z" fill="${P[1]}" opacity=".9"/><path d="M60 118v44" stroke="${P[0]}" stroke-width="2"/>`};
+ const u=Math.round(+k.u);if(u>0&&u<=300)B[id].u=u};
+const syncB=()=>{Object.keys(B).forEach(k=>{if(!CORE.includes(k))delete B[k]});Object.entries(S.bk).forEach(([k,v])=>/^((ol|ma)\w+|gb[\w-]+)$/.test(k)&&v&&v.t&&addB(k,v))};
+const raw=b=>B[b].raw||B[b],by=b=>[B[b].a,B[b].y].filter(Boolean).join(', ');
+const GV={}; // fitxes de Google Books d'aquesta visita; no es desen
+let gs={};
+let pk=null,os={},ew=null; // pk: per a què es tria el llibre; os: resultats d'Open Library; ew: obra de la qual es mira l'edició
 let q='',gen='Tots',shelf='ara',ed=null; // ed: trams que s'estan editant
 
 /* ---------- Ajudes ---------- */
@@ -203,14 +221,14 @@ const next=(w,min)=>{const d=new Date();d.setDate(d.getDate()+min);while(d.getDa
 const club=id=>Object.hasOwn(S.made,id)?S.made[id]:Object.hasOwn(CL,id)?CL[id]:null;
 const clubs=()=>({...S.made,...CL});
 const place=c=>c.k=='shop'?S.shop:c.k=='lib'?S.lib:"Grup d'amics";
-const bookOf=id=>S.cb[id]||club(id).b;
+const bookOf=id=>[S.cb[id],club(id).b].find(b=>b&&Object.hasOwn(B,b))||'solitud';
 const base={novella:[4,12,'19:00'],tertulia:[2,16,'18:30'],fantastic:[5,20,'20:00'],amics:[4,7,'21:00'],dietari:[3,9,'19:30']};
 // La data d'exemple es fixa el primer cop, perquè coincideixi amb la que algú s'hagi desat al calendari
 const pin=id=>{const d=S.ov[id+'0']?.d||S.bd[id];if(!d||d<iso(new Date())){S.bd[id]=next(base[id][0],base[id][1]);delete S.ov[id+'0'];save()}return S.bd[id]};
 const events=id=>[...(base[id]?[{id:id+'0',t:'Trobada del club',d:pin(id),h:base[id][2],p:place(club(id)),n:club(id).go,...S.ov[id+'0']}].filter(e=>!e.x):[]),...(S.ev[id]||[]).filter(e=>day(e.d)>=new Date(new Date().setHours(0,0,0,0))).map(e=>({...e,n:0}))].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
 const gcal=(e,c)=>{const a=day(e.d),[h,m]=e.h.split(':').map(Number);a.setHours(h,m);const z=new Date(a);z.setMinutes(m+90);
  const f=d=>iso(d).replaceAll('-','')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
- return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`[Exemple] ${e.t}: ${club(c).n}`,dates:f(a)+'/'+f(z),ctz:'Europe/Madrid',location:place(club(c))==e.p?e.p+' (exemple)':e.p,details:`Trobada inventada, creada amb un prototip. No és una cita real i cap entitat hi participa.\n\nLectura: ${B[bookOf(c)].t}, ${B[bookOf(c)].a}`})};
+ return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`[Exemple] ${e.t}: ${club(c).n}`,dates:f(a)+'/'+f(z),ctz:'Europe/Madrid',location:place(club(c))==e.p?e.p+' (exemple)':e.p,details:`Trobada inventada, creada amb un prototip. No és una cita real i cap entitat hi participa.\n\nLectura: ${[raw(bookOf(c)).t,raw(bookOf(c)).a].filter(Boolean).join(', ')}`})};
 const cal=(e,c)=>`<details class="cal"><summary class="txt">Afegeix al calendari</summary><div class="stack"><a class="btn w" target="_blank" rel="noopener" href="${esc(gcal(e,c))}">Google Calendar</a><button class="btn l w" data-act="ios">Calendari de l'iPhone (simulació)</button><small>Trobada inventada: al calendari hi sortirà marcada com a exemple.</small></div></details>`;
 const CL_IN={novella:1,amics:1,dietari:1}; // clubs on la persona d'exemple ja compta com a membre
 const own=id=>!!S.acc&&(!S.nou&&(id=='amics'||id=='dietari')||Object.hasOwn(S.made,id)),org=id=>own(id)||!!S.adm; // qui pot gestionar el club
@@ -222,14 +240,17 @@ const posts=id=>{const b=bookOf(id),c=club(id);return[...(b==c.b?c.p||[]:[]).map
 const unit=b=>B[b].u||100,at=(b,n)=>B[b].u?`capítol ${n}`:`${n} %`,prog=b=>S.st[b]=='fet'?unit(b):S.pr[b]||0;
 const where=(b,n)=>!n?'Encara no has començat':B[b].u?`Capítol ${n} de ${B[b].u}`:`${n} % del llibre`;
 const plural=(n,a,b)=>`${n} ${n==1?a:b}`;
-const cov=b=>{const x=B[b];return`<span class="cov"><svg viewBox="0 0 120 180" role="img" aria-label="Coberta il·lustrada: ${esc(x.t)}"><path fill="${x.bg}" d="M0 0h120v180H0z"/>${x.art}<g fill="${x.fg}" font-family="Epilogue,sans-serif"><text font-size="${x.c.length>2?13.5:16}" font-weight="800">${x.c.map((l,i)=>`<tspan x="10" y="${23+i*(x.c.length>2?15:18)}">${l}</tspan>`).join('')}</text><text x="10" y="${x.c.length>2?66:x.c.length>1?56:39}" font-size="8.5" font-weight="600">${x.a}</text></g><path d="M0 0h4v180H0z" fill="#000" opacity=".18"/></svg></span>`};
+const cvUrl=n=>`https://covers.openlibrary.org/b/id/${+n}-M.jpg?default=false`;
+const gImg=b=>B[b].gb&&GV['gb'+B[b].gb]&&GV['gb'+B[b].gb].img||'';
+const cov=b=>{const x=B[b];return`<span class="cov"><svg viewBox="0 0 120 180" role="img" aria-label="Coberta il·lustrada: ${x.t}"><path fill="${x.bg}" d="M0 0h120v180H0z"/>${x.art}<g fill="${x.fg}" font-family="Epilogue,sans-serif"><text font-size="${x.c.length>2?13.5:16}" font-weight="800">${x.c.map((l,i)=>`<tspan x="10" y="${23+i*(x.c.length>2?15:18)}">${l}</tspan>`).join('')}</text><text x="10" y="${x.c.length>2?21+x.c.length*15:x.c.length>1?56:39}" font-size="8.5" font-weight="600">${x.ca??x.a}</text></g><path d="M0 0h4v180H0z" fill="#000" opacity=".18"/></svg>${x.im||x.cv||gImg(b)?`<img alt="Coberta: ${x.t}" loading="lazy" src="${x.im||gImg(b)||cvUrl(x.cv)}" onerror="this.parentNode.removeChild(this)">`:''}</span>`};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.800-5.400 4.900 1.500 7.100L12 17.800 5.700 21.400l1.500-7.100L1.800 9.400 9 8.600z"/></svg>';
 const st=n=>`<span class="st" role="img" aria-label="${n} de 5 estrelles">${[1,2,3,4,5].map(i=>`<span class="${i>n?'off':''}">${STAR}</span>`).join('')}</span>`;
 const av=n=>`<span class="av" aria-hidden="true">${esc([...n][0]||'?')}</span>`;
 const dbox=d=>`<span class="date"><b>${day(d).getDate()}</b>${MS[day(d).getMonth()]}</span>`;
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const mark='<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M0 0h16v24l-8-6-8 6z" fill="#ffc83d"/></svg>';
-const top=(h,sub='',back)=>`<header class="top"><div class="bar">${back?`<a class="back" href="#${back[0]}">‹ ${back[1]}</a>`:`<span class="brand">${mark}Punt de llibre</span>`}${book?'<a class="tag" href="../#tasta-ho">Torna al llibre</a>':'<span class="tag">Prototip</span>'}</div>${h?`<h1 tabindex="-1">${h}</h1>`:''}${sub}</header>`;
+const TAG=()=>book?'<a class="tag" href="../#tasta-ho">Torna al llibre</a>':'<span class="tag">Prototip</span>';
+const top=(h,sub='',back)=>`<header class="top"><div class="bar">${back?`<a class="back" href="#${back[0]}">‹ ${back[1]}</a>`:`<span class="brand">${mark}Punt de llibre</span>`}${TAG()}</div>${h?`<h1 tabindex="-1">${h}</h1>`:''}${sub}</header>`;
 const book=location.search==='?llibre'; // ve del llibre: s'hi pot tornar
 const dr=id=>esc(S.dr[id]||'');
 // Llibres sense capítols: el club avança per trams. El punt i els comentaris es desen en percentatge,
@@ -245,7 +266,7 @@ const steps=(t,n)=>`<ol class="tr">${t.map((x,i)=>`<li class="${i<n?'ok':i==n?'n
 const cslider=id=>{const t=trams(id),b=bookOf(id);if(!t)return slider(b);const n=tdone(t,prog(b));
  return`<label for="tr-${id}"><span id="lt-${id}">${twhere(t,n)}</span><input type="range" id="tr-${id}" data-tram="${id}" min="0" max="${t.length}" value="${n}"></label>`};
 const slider=b=>`<label for="pr-${b}"><span id="lb-${b}">${where(b,prog(b))}</span><input type="range" id="pr-${b}" data-prog="${b}" min="0" max="${unit(b)}" value="${prog(b)}"></label>`;
-const line=(b,x='')=>`<a class="row" href="#llibre-${b}">${cov(b)}<span class="grow"><h3>${B[b].t}</h3><small>${B[b].a}, ${B[b].y}</small>${x}</span></a>`;
+const line=(b,x='')=>`<a class="row" href="#llibre-${b}">${cov(b)}<span class="grow"><h3>${B[b].t}</h3><small>${by(b)}</small>${x}</span></a>`;
 const NAME={ara:'Llegint',vull:'Vull llegir',fet:'Llegits'};
 
 const mail=n=>(n??S.nou)?'lectora1987@example.com':'nuria@example.com'; // adreces d'exemple; no surten mai del nom
@@ -258,9 +279,9 @@ const nameBox=(id,v,e)=>`<label for="${id}">Nom d'usuari<input id="${id}" data-n
 const look=n=>`<div class="pane"><small>Així et veuran als clubs</small><div class="msg" style="margin-top:10px"><span id="pv-a">${av(n||'?')}</span><div class="grow"><b id="pv-n">${esc(n||'El teu nom')}</b> <small>capítol 4</small><p>M'està agradant molt!</p></div></div></div>`;
 const newCode=()=>{const n=String(100000+Math.floor(Math.random()*900000));return n.slice(0,3)+' '+n.slice(3)};
 const WHY={jo:'Entra per apuntar-te al club.',crea:'Entra per crear un club.',rv:'Entra per escriure una ressenya.',pr:'Entra per marcar fins on has llegit.',go:'Entra per dir que hi aniràs.',vo:'Entra per votar.'};
-const GATE=['st','ra','re','jo','go','vo','li','adm'];
+const GATE=['st','ra','jo','go','vo','li','adm'];
 const ask=(k,id)=>{pend={back:location.hash.slice(1)||'inici',why:WHY[k]||'Entra per continuar.',jo:k=='jo'?id:''};lg=null};
-const enter=n=>{const nou=!!n;if(nou)Object.assign(S,EMPTY(),{me:n,nou:1});else if(S.box)Object.assign(S,S.box,{nou:0,box:null});else Object.assign(S,fresh(),{shop:S.shop,lib:S.lib});S.acc=1;
+const enter=n=>{const nou=!!n;if(nou)Object.assign(S,EMPTY(),{me:n,nou:1});else if(S.box)Object.assign(S,NOESP(),S.box,{nou:0,box:null});else Object.assign(S,fresh(),{shop:S.shop,lib:S.lib});S.acc=1;
  const to=pend;pend=lg=null;if(to?.jo&&club(to.jo))S.jo[to.jo]=1;save();
  if(location.hash=='#entra')location.hash=to?.back||'inici';else draw();toast(to?.jo?'Has entrat i ja ets al club':nou?'Compte creat (simulació)':'Has entrat')};
 
@@ -270,18 +291,28 @@ inici(){
  const now=Object.keys(S.st).filter(b=>S.st[b]=='ara'),b=now[0];
  const ev=Object.keys(clubs()).filter(i=>!S.acc||S.jo[i]).flatMap(i=>events(i).slice(0,1).map(e=>({...e,c:i}))).sort((a,b)=>a.d.localeCompare(b.d));
  return top(S.acc?`Hola, ${esc(S.me)}`:'Hola!',!S.acc?`<p style="margin:10px 0 16px">Pots mirar els clubs, les trobades i els llibres. Entra per apuntar-te a un club i comentar.</p><a class="btn y" href="#entra">Entra o crea un compte</a>`:b?`<div class="hero" style="margin-top:18px"><a href="#llibre-${b}">${cov(b)}</a><div class="grow stack"><div><small>Ara llegeixes</small><h2>${B[b].t}</h2><small>${B[b].a}</small></div><div>${slider(b)}</div></div></div>`:`<p style="margin:12px 0 16px">Ara no tens cap lectura començada.</p><a class="btn y" href="#cerca">Troba un llibre</a>`)
- +(S.jo.novella?`<section class="sec"><a class="btn y w" href="#vota-novella">${S.vo.novella?'Mira com va la votació':'Vota la propera lectura del club'}</a></section>`:'')
+ +(S.jo.novella?`<section class="side sec"><a class="btn y w" href="#vota-novella">${S.vo.novella?'Mira com va la votació':'Vota la propera lectura del club'}</a></section>`:'')
  +`<section class="sec"><h2>Properes trobades</h2>${ev.length?`<div class="list">${ev.map(e=>`<div><a class="row" href="#club-${e.c}">${dbox(e.d)}<span class="grow"><h3>${esc(club(e.c).n)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h · ${esc(e.p)}</small></span></a>${cal(e,e.c)}</div>`).join('')}</div>`:`<p>Apunta't a un club i aquí veuràs les trobades.</p><a class="btn l" style="margin-top:12px" href="#clubs">Mira els clubs</a>`}</section>`
- +(now.length>1?`<section class="sec"><h2>També tens començat</h2><div class="list">${now.slice(1).map(b=>line(b,`<br><small>${where(b,prog(b))}</small>`)).join('')}</div></section>`:'')
+ +(now.length>1?`<section class="side sec"><h2>També tens començat</h2><div class="list">${now.slice(1).map(b=>line(b,`<br><small>${where(b,prog(b))}</small>`)).join('')}</div></section>`:'')
  +`<section class="sec"><h2>Què diuen els lectors</h2><div class="list">${[['muntanya',0],['tartera',0]].map(([b,i])=>{const r=RV[b][i];return`<div>${line(b,`<br>${st(r[1])}`)}<p style="margin-top:8px">${r[2]} <small>${r[0]}, lectora d'exemple</small></p></div>`}).join('')}</div></section>`},
-cerca(){return top('Cerca',`<label for="q" style="margin-top:14px"><span class="s">Títol o autor</span><input id="q" type="search" value="${esc(q)}" placeholder="Rodoreda, Solitud…" autocomplete="off" style="color:var(--ink)"></label>`)
+cerca(){const c=pk?.c&&club(pk.c);return top(pk?'Tria un llibre':'Cerca',`${pk?`<p style="margin-top:6px">${c?'Per a '+esc(c.n):'Per al club nou'}</p>`:''}<form data-form="q" class="row" style="margin-top:14px;align-items:flex-end"><label for="q" class="grow"><span class="s">Títol, autor o ISBN</span><input id="q" type="search" enterkeyhint="search" value="${esc(q)}" placeholder="Rodoreda, Solitud…" autocomplete="off" style="color:var(--ink)"></label><button class="btn y">Busca</button></form>`,pk?[pk.back,'Torna']:0)
  +`<section class="sec stack"><div class="chips">${['Tots',...new Set(Object.values(B).map(b=>b.g))].map(g=>`<button data-act="gen" data-v="${g}" aria-pressed="${g==gen}">${g}</button>`).join('')}</div><div id="res">${results()}</div></section>`},
+edicions(){if(!ew)return top('Edicions','',['cerca','Cerca'])+'<section class="sec"><p>Torna a la cerca i tria un llibre.</p></section>';
+ const w=ew,cat=w.l.filter(e=>e.g=='cat'),nul=w.l.filter(e=>!e.g),alt=w.l.filter(e=>e.g&&e.g!='cat');
+ const row=(e,i)=>`<button class="vote" data-act="ed" data-v="${w.l.indexOf(e)}"><span>${olcov(e)}<span class="grow"><b>${esc(e.t)}</b><br><small>${esc([e.pub,e.y].filter(Boolean).join(', ')||'Editorial no indicada')}${e.isbn?'<br>ISBN '+esc(e.isbn):''}</small></span></span></button>`;
+ return top('Tria l’edició',`<p style="margin-top:6px">${esc(w.t)}${w.a?', '+esc(w.a):''}</p>`,['cerca','Cerca'])
+ +`<section class="sec stack"><h2>En català</h2>${cat.map(row).join('')||'<p>No n’hi ha cap marcada com a catalana.</p>'}</section>`
+ +(nul.length?`<section class="sec stack"><h2>Sense llengua indicada</h2><p class="s">Moltes edicions catalanes no ho diuen. Fixa’t en el títol.</p>${nul.map(row).join('')}</section>`:'')
+ +(alt.length?`<section class="sec"><details${cat.length||nul.length?'':' open'}><summary class="txt">${plural(alt.length,'edició en una altra llengua','edicions en altres llengües')}</summary><div class="stack">${alt.map(row).join('')}</div></details></section>`:'')
+ +`<section class="sec">${w.st=='load'?'<p role="status">S’estan buscant més edicions…</p>':w.st=='err'?'<p>No hem pogut carregar la resta d’edicions.</p>':''}${CREDIT}</section>`},
+afegeix(){return top('Afegeix un llibre','<p style="margin-top:6px">Per a les novetats i els que no surtin a la cerca.</p>',['cerca','Cerca'])
+ +`<section class="sec"><form data-form="af" class="stack"><label for="af-t">Títol<input id="af-t" required maxlength="120" value="${dr('af-t')||esc(/^[\d\s-]+$/.test(q)?'':q)}"></label><label for="af-a">Autor o autora<input id="af-a" required maxlength="80" value="${dr('af-a')}"></label><div class="row"><label for="af-p" class="grow">Editorial (opcional)<input id="af-p" maxlength="60" value="${dr('af-p')}"></label><label for="af-y" style="width:96px">Any<input id="af-y" inputmode="numeric" maxlength="4" value="${dr('af-y')}"></label></div><label for="af-i">ISBN (opcional)<input id="af-i" inputmode="numeric" maxlength="20" value="${dr('af-i')}"></label><label for="af-u">Capítols, si en té (opcional)<input id="af-u" inputmode="numeric" maxlength="3" value="${dr('af-u')}"></label><label for="af-f">Foto de la coberta (opcional)<input id="af-f" type="file" accept="image/*"></label><p class="s">La foto i les dades només es desen en aquest dispositiu.</p><button class="btn w">Afegeix el llibre</button></form></section>`},
 llibre(b){
  const s=S.st[b],mine=S.rv.filter(r=>r.b==b),inC=Object.keys(clubs()).filter(i=>bookOf(i)==b);
- return top('',`<div class="hero">${cov(b)}<div class="grow"><h1 tabindex="-1" style="font-size:${B[b].t.length>18?25:31}px">${B[b].t}</h1><p style="margin-top:8px">${B[b].a}</p><small>${B[b].g}, ${B[b].y}</small></div></div>`,['cerca','Cerca'])
- +`<section class="sec stack"><div class="seg" role="group" aria-label="Prestatge">${[['vull','Vull llegir'],['ara','Llegint'],['fet','Llegit']].map(([k,n])=>`<button data-act="st" data-b="${b}" data-v="${k}" aria-pressed="${s==k}">${n}</button>`).join('')}</div>${s=='ara'?`<div class="pane">${slider(b)}</div>`:''}<p>${B[b].d}</p></section>`
- +(inC.length?`<section class="sec"><h2>El llegeixen en un club</h2><div class="list">${inC.map(clubRow).join('')}</div></section>`:'')
- +`<section class="sec"><h2>On trobar-lo</h2><div class="list">${[['shop','Reserva'],['lib','Demana préstec']].map(([k,t])=>`<div class="row"><span class="grow"><b>${esc(S[k])}</b><br><small>${S.re[b+k]?'Sol·licitud simulada, no s’ha enviat res':k=='shop'?'Recollida a la botiga':'Amb el carnet de biblioteca'}</small></span><button class="btn l" data-act="re" data-v="${b+k}">${S.re[b+k]?'Desfés':t}</button></div>`).join('')}</div></section>`
+ return top('',`<div class="hero">${cov(b)}<div class="grow"><h1 tabindex="-1" style="font-size:${B[b].t.length>18?25:31}px">${B[b].t}</h1><p style="margin-top:8px">${B[b].a}</p><small>${[B[b].mine?B[b].pub:B[b].g,B[b].y].filter(Boolean).join(', ')}</small></div></div>`,['cerca','Cerca'])
+ +`<section class="sec stack"><div class="seg" role="group" aria-label="Prestatge">${[['vull','Vull llegir'],['ara','Llegint'],['fet','Llegit']].map(([k,n])=>`<button data-act="st" data-b="${b}" data-v="${k}" aria-pressed="${s==k}">${n}</button>`).join('')}</div>${s=='ara'?`<div class="pane">${slider(b)}</div>`:''}${B[b].mine?`<p class="s">${B[b].gb?'Trobat a Google Books':B[b].ol?`Dades d’<a href="https://openlibrary.org/books/${B[b].ol}" target="_blank" rel="noopener" style="color:var(--link)">Open Library</a>`:'Afegit a mà'}${B[b].isbn?' · ISBN '+B[b].isbn:''}</p>${inC.length||Object.keys(S.cb).some(i=>S.cb[i]==b)?'':`<button class="txt" data-act="delb" data-v="${b}">Treu-lo de la maqueta</button>`}`:`<p>${B[b].d}</p>`}</section><section class="sec" id="mes">${mes(b)}</section>`
+ +(inC.length?`<section class="side sec"><h2>El llegeixen en un club</h2><div class="list">${inC.map(clubRow).join('')}</div></section>`:'')
+ +`<section class="side sec"><h2>On trobar-lo</h2><div class="list"><div class="row"><span class="grow"><b>${esc(S.ms||S.shop)}</b><br><small>Recollida a la botiga</small></span><a class="btn l" href="#encarrec-${b}">Reserva</a></div><div class="row"><span class="grow"><b>${esc(S.ml||S.lib)}</b><br><small>Disponibilitat i reserva a Aladí, amb el carnet</small></span><a class="btn l" href="${aladi(b)}" target="_blank" rel="noopener">Busca’l a Aladí</a></div></div><a class="txt" style="display:inline-block;text-decoration:none" href="#espais-${b}">${S.ms||S.ml?'Canvia la llibreria o la biblioteca':'Tria la teva llibreria i biblioteca'}</a></section>`
  +`<section class="sec"><h2>La teva valoració</h2><div class="stars">${[1,2,3,4,5].map(i=>`<button data-act="ra" data-b="${b}" data-v="${i}" class="${i<=(S.ra[b]||0)?'on':''}" aria-pressed="${i==S.ra[b]}" aria-label="${plural(i,'estrella','estrelles')}">${STAR}</button>`).join('')}</div>
  ${S.acc?`<form data-form="rv" data-b="${b}" class="stack"><label for="rv-${b}">Ressenya<textarea id="rv-${b}" required maxlength="600" placeholder="Què en diries a un amic?">${dr('rv-'+b)}</textarea></label><label class="chk"><input type="checkbox" name="sp">Explica parts de l'argument</label><button class="btn">Publica la ressenya</button></form>`:'<a class="btn l w" href="#entra" data-act="why" data-v="rv">Entra per escriure una ressenya</a>'}</section>`
  +`<section class="sec"><h2>Ressenyes</h2><div class="list">${[...mine.map(r=>({n:S.me,r:r.r,t:r.t,sp:r.sp,id:r.id})),...(RV[b]||[]).map(r=>({n:r[0],r:r[1],t:r[2]}))].map(r=>`<div class="msg">${av(r.n)}<div class="grow"><b>${esc(r.n)}</b> ${r.r?st(r.r):''}${r.sp?`<details><summary class="txt">Conté espòilers. Mostra-la</summary><p>${esc(r.t)}</p></details>`:`<p>${esc(r.t)}</p>`}${r.id?`<button class="txt" data-act="delrv" data-v="${r.id}">Esborra</button>`:''}</div></div>`).join('')||'<p>Encara no n’hi ha cap. Escriu la primera.</p>'}</div>${RV[b]?'<small>Ressenyes i lectors d’exemple.</small>':''}</section>`},
@@ -289,28 +320,28 @@ clubs(){const a=Object.keys(clubs()),y=a.filter(i=>S.jo[i]),n=a.filter(i=>!S.jo[
  return top('Clubs de lectura','<p style="margin-top:8px">Llegiu junts, cadascú al seu ritme.</p>')
  +`<section class="sec"><h2>Els teus clubs</h2><div class="list">${y.map(clubRow).join('')||`<p>${S.acc?'Encara no ets a cap club.':'Pots mirar tots els clubs. Quan t’apuntis a algun, el trobaràs aquí.'}</p>`}</div></section>`
  +(n.length?`<section class="sec"><h2>Per descobrir</h2><div class="list">${n.map(clubRow).join('')}</div></section>`:'')
- +`<section class="sec"><a class="btn w" href="#crea">Crea un club</a></section>`},
+ +`<section class="side sec"><a class="btn w" href="#crea">Crea un club</a>${desk.matches?orgBox(a.filter(org)):''}</section>`},
 club(id,tab='lectura'){
  const c=club(id),b=bookOf(id),j=S.jo[id];let h='';
  if(tab=='lectura'){
   const pr=prog(b),ps=posts(id).filter(p=>!S.hid[p.id]),t=trams(id),open=ps.filter(p=>seen(id,p.a)||p.mine),shut=ps.filter(p=>!seen(id,p.a)&&!p.mine);
   h=`${S.no[id]?`<section class="sec"><div class="pane"><b>Avís de l'organització</b><p>${esc(S.no[id])}</p></div></section>`:''}
-  <section class="sec stack">${line(b)}<div class="pane">${S.acc?`${cslider(id)}<small>Només veus comentaris fins on has llegit.</small>`:`<p>Entra per marcar fins on has llegit i obrir els comentaris.</p><a class="btn w" style="margin-top:12px" href="#entra" data-act="why" data-v="pr">Entra</a>`}${t?steps(t,tdone(t,pr)):''}</div></section>
+  <section class="side sec stack">${line(b)}<div class="pane">${S.acc?`${cslider(id)}<small>Només veus comentaris fins on has llegit.</small>`:`<p>Entra per marcar fins on has llegit i obrir els comentaris.</p><a class="btn w" style="margin-top:12px" href="#entra" data-act="why" data-v="pr">Entra</a>`}${t?steps(t,tdone(t,pr)):''}</div></section>
   <section class="sec"><h2>Conversa</h2><div class="list">${open.map(p=>`<div class="msg">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b> <small>${lab(id,p.a)}</small><p>${esc(p.t)}</p>${p.mine?`<button class="txt" data-act="delpo" data-c="${id}" data-v="${p.id}">Esborra</button>`:`<button class="txt" data-act="li" data-v="${p.id}" aria-pressed="${!!S.li[p.id]}">${S.li[p.id]?"T'agrada":"M'agrada"}</button>`}</div></div>`).join('')||`<p>${S.acc?'Encara no hi ha comentaris fins on has llegit.':'Els comentaris estan tancats perquè no hi trobis espòilers.'}</p>`}</div></section>
   ${shut.length?`<section class="sec stack">${shut.map(p=>`<div class="lock">${LOCK}<span><b>Comentari de ${esc(p.n)}</b><br><small>${t?`S'obrirà quan acabis el ${lab(id,p.a)}`:`S'obrirà quan arribis ${al(id,p.a)}`}</small></span></div>`).join('')}</section>`:''}
   <section class="sec">${j?`<form data-form="po" data-c="${id}" class="stack"><label for="po-${id}">El teu comentari<textarea id="po-${id}" required maxlength="500" placeholder="Què t'ha cridat l'atenció?">${dr('po-'+id)}</textarea></label><button class="btn w">Publica'l ${al(id,pr)}</button></form>`:`<button class="btn w" data-act="jo" data-v="${id}">Apunta't per comentar</button>`}</section>`}
  if(tab=='agenda')h=`<section class="sec"><h2>Trobades</h2><div class="list">${events(id).map(e=>`<div class="row" style="align-items:flex-start">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}<br>${plural(e.n+(S.go[e.id]?1:0),'persona hi anirà','persones hi aniran')}</small><br><button class="btn ${S.go[e.id]?'l':''}" style="margin-top:10px" data-act="go" data-v="${e.id}">${S.go[e.id]?'Hi aniràs. Canvia-ho':'Hi aniré'}</button>${cal(e,id)}</div></div>`).join('')||'<p>Encara no hi ha cap trobada convocada.</p>'}</div></section>`;
  if(tab=='vota'){const v=(c.v||[]).filter(x=>x[0]!=b),my=S.vo[id],tot=v.reduce((s,x)=>s+x[1],0)+(my?1:0);
   h=v.length?`<section class="sec stack"><h2>Què llegim després?</h2><p>${my?`Has votat. Hi ha ${tot} vots i pots canviar el teu.`:'Un vot per persona. Veuràs el resultat quan hagis votat.'}</p>${v.map(([k,n])=>{const x=n+(my==k?1:0),pc=Math.round(x/tot*100);return`<button class="vote" data-act="vo" data-c="${id}" data-v="${k}" aria-pressed="${my==k}"><span>${cov(k)}<span class="grow"><b>${B[k].t}</b><br><small>${B[k].a}</small>${my?`<span class="bar2"><i style="width:${pc}%"></i></span><small>${plural(x,'vot','vots')}, ${pc} %</small>`:''}</span></span></button>`}).join('')}<p class="s">Amb el mateix sistema es podrien votar i comentar els finalistes d'un premi dels lectors.</p></section>`:'<section class="sec"><p>Aquest club encara no té cap votació oberta.</p></section>'}
- return top(esc(c.n),`<p style="margin-top:6px">${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${org(id)?'<span class="tag" style="display:inline-block;margin-top:10px">Organitzes aquest club</span>':''}<p class="s" style="margin-top:6px">${esc(c.d)}</p>${j?'':`<button class="btn y" style="margin-top:14px" data-act="jo" data-v="${id}">Apunta't al club</button>`}`,['clubs','Clubs'])
- +`<div class="sec" style="padding-top:16px"><div class="seg" role="group" aria-label="Apartats del club">${[['lectura','Lectura','club'],['agenda','Trobades','agenda'],['vota','Votació','vota']].map(([k,n,r])=>`<button data-act="nav" data-v="${r}-${id}" aria-pressed="${k==tab}">${n}</button>`).join('')}</div></div>${h}<section class="sec">${org(id)?`<a class="btn l w" href="#gestio-${id}">Gestiona el club</a>`:''}${j&&!own(id)?`<button class="txt" data-act="jo" data-v="${id}">Surt del club</button>`:''}</section>`},
+ return top(esc(c.n),`<p style="margin-top:6px">${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${org(id)?'<span class="tag" style="display:inline-block;margin-top:10px">Organitzes aquest club</span>':''}<p class="s" style="margin-top:6px">${esc(c.d)}</p>${desk.matches&&org(id)?`<a class="btn y" style="margin-top:16px" href="#gestio-${id}">Gestiona el club</a>`:''}${j?'':`<button class="btn y" style="margin-top:14px" data-act="jo" data-v="${id}">Apunta't al club</button>`}`,['clubs','Clubs'])
+ +`<div class="sec" style="padding-top:16px"><div class="seg" role="group" aria-label="Apartats del club">${[['lectura','Lectura','club'],['agenda','Trobades','agenda'],['vota','Votació','vota']].map(([k,n,r])=>`<button data-act="nav" data-v="${r}-${id}" aria-pressed="${k==tab}">${n}</button>`).join('')}</div></div>${h}<section class="side sec">${org(id)?desk.matches?'':`<a class="btn l w" href="#gestio-${id}">Gestiona el club</a>`:desk.matches?`<div class="stack"><p>${S.acc?`L’organitza ${c.k?esc(place(c)):'un altre membre'}. Per això no tens el botó de gestionar-lo.`:'Si organitzes aquest club, entra per gestionar-lo.'}</p>${S.acc?'<button class="btn l w" data-act="adm">Mira’l com qui l’organitza</button>':'<a class="btn l w" href="#entra">Entra amb el teu compte</a>'}</div>`:''}${j&&!own(id)?`<button class="txt" data-act="jo" data-v="${id}">Surt del club</button>`:''}</section>`},
 gestio(id){const c=club(id),e=events(id)[0],b=bookOf(id);
  return top('Gestiona el club',`<p style="margin-top:6px">${esc(c.n)} · ${esc(place(c))}</p><p class="s">Pantalla de qui organitza el club.</p>`,['club-'+id,'Torna al club'])
  +`<section class="sec"><div class="nums tiles"><a href="#membres-${id}"><b>${count(id)}</b><small>${count(id)==1?'membre':'membres'}</small></a><a href="#trobada-${id}"><b>${e?goers(id,e).length:0}</b><small>a la propera trobada</small></a><a href="#comentaris-${id}"><b>${posts(id).length}</b><small>${posts(id).length==1?'comentari':'comentaris'}</small></a></div></section>
  <section class="sec"><form data-form="ev" data-c="${id}" class="stack"><h2>Convoca una trobada</h2><label for="ev-t">Títol<input id="ev-t" required maxlength="60" value="${dr('ev-t')||'Trobada del club'}"></label><div class="row"><label for="ev-d" class="grow">Dia<input id="ev-d" type="date" required min="${iso(new Date())}" value="${dr('ev-d')||next(4,35)}"></label><label for="ev-h">Hora<input id="ev-h" type="time" required value="${dr('ev-h')||'19:00'}"></label></div><label for="ev-p">Lloc<input id="ev-p" required maxlength="60" value="${dr('ev-p')||esc(place(c))}"></label><button class="btn w">Convoca-la</button></form></section>
- <section class="sec"><form data-form="no" data-c="${id}" class="stack"><h2>Avís per als membres</h2><label for="no-t">Text<textarea id="no-t" maxlength="240" placeholder="Aquest mes ens trobem una setmana més tard.">${dr('no-t')||esc(S.no[id]||'')}</textarea></label><button class="btn w">${S.no[id]?"Actualitza l'avís":"Publica l'avís"}</button></form></section>
- <section class="sec"><form data-form="cb" data-c="${id}" class="stack"><h2>Lectura del mes</h2><label for="cb-b">Llibre<select id="cb-b">${Object.keys(B).map(k=>`<option value="${k}"${k==b?' selected':''}>${B[k].t}</option>`).join('')}</select></label><button class="btn w">Canvia la lectura</button></form></section>
- <section class="sec"><h2>Trams de lectura</h2>${trams(id)?`<div class="pane">${steps(trams(id),-1)}</div><a class="btn l w" style="margin-top:12px" href="#trams-${id}">Canvia els trams</a>`:`<p>«${B[b].t}» té capítols, i el club avança capítol a capítol. Els trams surten quan el llibre no en té.</p>`}</section>`},
+ <section class="side sec"><form data-form="no" data-c="${id}" class="stack"><h2>Avís per als membres</h2><label for="no-t">Text<textarea id="no-t" maxlength="240" placeholder="Aquest mes ens trobem una setmana més tard.">${dr('no-t')||esc(S.no[id]||'')}</textarea></label><button class="btn w">${S.no[id]?"Actualitza l'avís":"Publica l'avís"}</button></form></section>
+ <section class="sec"><form data-form="cb" data-c="${id}" class="stack"><h2>Lectura del mes</h2><label for="cb-b">Llibre<select id="cb-b">${Object.keys(B).map(k=>`<option value="${k}"${k==b?' selected':''}>${B[k].t}</option>`).join('')}</select></label><button class="btn w">Canvia la lectura</button><button type="button" class="btn l w" data-act="pick" data-c="${id}">Busca un altre llibre</button></form></section>
+ <section class="side sec"><h2>Trams de lectura</h2>${trams(id)?`<div class="pane">${steps(trams(id),-1)}</div><a class="btn l w" style="margin-top:12px" href="#trams-${id}">Canvia els trams</a>`:`<p>«${B[b].t}» té capítols, i el club avança capítol a capítol. Els trams surten quan el llibre no en té.</p>`}</section>`},
 trams(id){const t=trams(id),h=top('Trams de lectura',`<p style="margin-top:6px">${esc(club(id).n)} · ${B[bookOf(id)].t}</p>`,['gestio-'+id,'Gestiona el club']);
  if(!t)return h+'<section class="sec"><p>Aquesta lectura té capítols i no necessita trams.</p></section>';
  const k=id+'/'+bookOf(id);if(ed?.k!=k)ed={k,l:t.map(x=>({...x}))};
@@ -326,7 +357,7 @@ trobada(id){const l=events(id),e=l[0],g=e?goers(id,e):[],no=e?[...(S.jo[id]?[0]:
  +(e?`<section class="sec"><div class="row">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}</small></div></div></section>
  <section class="sec"><h2>${plural(g.length,'persona vindrà','persones vindran')}</h2>${g.length?names(g):'<p>Encara no ho ha confirmat ningú.</p>'}</section>
  ${no.length?`<section class="sec"><details><summary class="txt">${plural(no.length,'persona no ha confirmat','persones no han confirmat')}</summary>${names(no)}</details></section>`:''}
- <section class="sec"><form data-form="ed" data-c="${id}" data-e="${e.id}" class="stack"><h2>Canvia la trobada</h2><div class="row"><label for="ed-d" class="grow">Dia<input id="ed-d" type="date" required min="${iso(new Date())}" value="${e.d}"></label><label for="ed-h">Hora<input id="ed-h" type="time" required value="${e.h}"></label></div><label for="ed-p">Lloc<input id="ed-p" required maxlength="60" value="${esc(e.p)}"></label><button class="btn w">Desa els canvis</button><button type="button" class="txt" data-act="xev" data-c="${id}" data-v="${e.id}">Anul·la la trobada</button></form></section>`
+ <section class="side sec"><form data-form="ed" data-c="${id}" data-e="${e.id}" class="stack"><h2>Canvia la trobada</h2><div class="row"><label for="ed-d" class="grow">Dia<input id="ed-d" type="date" required min="${iso(new Date())}" value="${e.d}"></label><label for="ed-h">Hora<input id="ed-h" type="time" required value="${e.h}"></label></div><label for="ed-p">Lloc<input id="ed-p" required maxlength="60" value="${esc(e.p)}"></label><button class="btn w">Desa els canvis</button><button type="button" class="txt" data-act="xev" data-c="${id}" data-v="${e.id}">Anul·la la trobada</button></form></section>`
  +(l.length>1?`<section class="sec"><h2>Més endavant</h2><div class="list">${l.slice(1).map(x=>`<div class="row">${dbox(x.d)}<span class="grow"><b>${esc(x.t)}</b><br><small>${DI[day(x.d).getDay()]}, ${x.h} h · ${esc(x.p)}</small></span></div>`).join('')}</div></section>`:'')
  :`<section class="sec"><p style="margin-bottom:12px">No hi ha cap trobada convocada.</p><a class="btn w" href="#gestio-${id}">Convoca'n una</a></section>`)},
 comentaris(id){const b=bookOf(id),l=posts(id);
@@ -346,45 +377,162 @@ entra(){
  return top("Tria el teu nom d'usuari",'<p style="margin-top:6px">Pot ser el teu nom o el que vulguis. És l’únic que veuran els altres.</p>',back)
  +`<section class="sec"><form data-form="en3" class="stack" novalidate>${nameBox('en-n',lg.n||'',lg.err)}${look(lg.n)}<p class="s">El correu, ${mail(1)}, no el veurà cap altre membre. El nom el podràs canviar a Perfil.</p><label class="chk"><input type="checkbox" id="en-a"${lg.ok?' checked':''}>Tinc 14 anys o més</label><button class="btn w">Crea el compte</button>${sim}</form></section>`},
 crea(){return top('Crea un club','<p style="margin-top:6px">Qui crea el club també l’organitza.</p>',['clubs','Clubs'])
- +`<section class="sec"><form data-form="cr" class="stack"><label for="cr-n">Nom del club<input id="cr-n" required maxlength="40" value="${dr('cr-n')}"></label><label for="cr-k">Qui l'organitza<select id="cr-k"><option value="">Grup d'amics</option>${['shop','lib'].map(k=>`<option value="${k}"${S.adm?'':' disabled'}>${esc(S[k])}${S.adm?'':' (compte verificat)'}</option>`).join('')}</select></label><p class="s">${S.adm?'Ho veus com un compte verificat: pots crear clubs en nom de la llibreria o la biblioteca.':"Tothom pot crear un club. Per fer-ho en nom d'una llibreria o biblioteca cal un compte verificat."}</p><label for="cr-d">Descripció<textarea id="cr-d" maxlength="140">${dr('cr-d')}</textarea></label><label for="cr-b">Primera lectura<select id="cr-b">${Object.keys(B).map(k=>`<option value="${k}">${B[k].t}</option>`).join('')}</select></label><button class="btn w">Crea el club</button></form></section>`},
+ +`<section class="sec"><form data-form="cr" class="stack"><label for="cr-n">Nom del club<input id="cr-n" required maxlength="40" value="${dr('cr-n')}"></label><label for="cr-k">Qui l'organitza<select id="cr-k"><option value="">Grup d'amics</option>${['shop','lib'].map(k=>`<option value="${k}"${S.adm?'':' disabled'}${S.adm&&S.dr['cr-k']==k?' selected':''}>${esc(S[k])}${S.adm?'':' (compte verificat)'}</option>`).join('')}</select></label><p class="s">${S.adm?'Ho veus com un compte verificat: pots crear clubs en nom de la llibreria o la biblioteca.':"Tothom pot crear un club. Per fer-ho en nom d'una llibreria o biblioteca cal un compte verificat."}</p><label for="cr-d">Descripció<textarea id="cr-d" maxlength="140">${dr('cr-d')}</textarea></label><label for="cr-b">Primera lectura<select id="cr-b">${Object.keys(B).map(k=>`<option value="${k}"${k==S.dr['cr-b']?' selected':''}>${B[k].t}</option>`).join('')}</select></label><button type="button" class="btn l w" data-act="pick">Busca un altre llibre</button><button class="btn w">Crea el club</button></form></section>`},
 prestatges(){if(!S.acc)return top('Els teus prestatges')+'<section class="sec stack"><p>Amb un compte pots desar què vols llegir, què llegeixes i què has llegit.</p><a class="btn w" href="#entra">Entra o crea un compte</a><a class="btn l w" href="#cerca">Mira els llibres</a></section>';
  const l=Object.keys(S.st).filter(b=>S.st[b]==shelf);
  return top('Els teus prestatges')+`<section class="sec"><div class="seg" role="group" aria-label="Prestatge">${Object.keys(NAME).map(k=>`<button data-act="shelf" data-v="${k}" aria-pressed="${k==shelf}">${NAME[k]} (${Object.values(S.st).filter(x=>x==k).length})</button>`).join('')}</div></section><section class="sec">${l.length?`<div class="shelf">${l.map(b=>`<a href="#llibre-${b}">${cov(b)}</a>`).join('')}</div>`:'<p style="margin-bottom:12px">Aquest prestatge és buit.</p>'}</section><section class="sec"><a class="btn l w" href="#cerca">Afegeix un llibre</a></section>`},
+encarrec(b){const t=dr('ms-'+b)||esc(msg(b));
+ return top('Reserva a la llibreria',`<p style="margin-top:6px">${B[b].t} · ${B[b].a}</p>`,['llibre-'+b,'Torna al llibre'])
+ +`<section class="sec stack"><label for="ms-${b}">El teu missatge<textarea id="ms-${b}" maxlength="900" style="min-height:275px">${t}</textarea></label><button class="btn w" data-act="wa" data-v="${b}">Obre-ho a WhatsApp</button><button class="btn l w" data-act="mail" data-v="${b}">Obre-ho al correu</button><button class="btn l w" data-act="copia" data-v="${b}">Copia el missatge</button></section>
+ <section class="side sec stack"><h2>${S.ms?esc(S.ms):'Encara no has triat llibreria'}</h2><p>${S.mm||S.mw?[S.mm&&'Correu: '+esc(S.mm),S.mw&&'WhatsApp: '+esc(S.mw)].filter(Boolean).join('<br>'):'Sense cap contacte desat, l’hauràs de triar tu a WhatsApp o al correu.'}</p><a class="btn l w" href="#espais-${b}">${S.ms?'Canvia la llibreria':'Tria la teva llibreria'}</a><p class="s">L’app no envia res: l’envies tu. Si ho fas, el missatge arribarà de debò.</p></section>`},
+espais(b){const f=(id,l,v,x='')=>`<label for="${id}">${l}<input id="${id}" value="${dr(id)||esc(v)}" ${x}></label>`;
+ return top('La teva llibreria i biblioteca','<p style="margin-top:6px">Sortiran a la fitxa de cada llibre.</p>',b?['llibre-'+b,'Torna al llibre']:['perfil','Perfil'])
+ +`<section class="sec"><form data-form="es" data-b="${b}" class="stack"><h2>Llibreria</h2>${f('es-s','Nom',S.ms,'maxlength="40" placeholder="La llibreria on compres"')}${f('es-m','Correu (opcional)',S.mm,'type="email" maxlength="80"')}${f('es-w','WhatsApp (opcional)',S.mw,'type="tel" maxlength="20"')}<h2 style="margin-top:28px">Biblioteca</h2>${f('es-l','Nom',S.ml,'maxlength="40" placeholder="La biblioteca on vas"')}<button class="btn w">Desa-ho</button><p class="s">Només es desa en aquest dispositiu. La llibreria i la biblioteca no en saben res.</p></form></section>`},
 perfil(){const f=Object.values(S.st).filter(x=>x=='fet').length;
  return top(S.acc?esc(S.me):'Perfil',!S.acc?'<p style="margin:8px 0 16px">Ara mires l’app sense compte.</p><a class="btn y" href="#entra">Entra o crea un compte</a>':`<div class="nums" style="margin-top:18px"><div><b>${f}</b><small>${f==1?'llegit':'llegits'}</small></div><div><b>${Object.values(S.jo).filter(Boolean).length}</b><small>clubs</small></div><div><b>${S.rv.length}</b><small>${S.rv.length==1?'ressenya':'ressenyes'}</small></div></div>`)
  +(S.acc?`<section class="sec"><h2>El teu compte</h2><form data-form="un" class="stack" novalidate>${nameBox('un-n',un?un.v:S.me,un?.e)}<button class="btn w">Canvia el nom</button></form><p style="margin-top:16px"><b>${mail()}</b><br><small>Correu d'exemple. Els altres membres només veuen el teu nom d'usuari.</small></p><button class="btn l w" style="margin-top:12px" data-act="out">Surt del compte</button><details><summary class="txt">Esborra el compte</summary><div class="stack"><p>S'esborrarien el nom, el correu, els prestatges, les ressenyes i els comentaris. No es podria desfer.</p><button class="btn w" data-act="del">Esborra'l (simulació)</button></div></details></section>`:'')
+ +`<section class="sec"><h2>La teva llibreria i biblioteca</h2><p>${S.ms||S.ml?[S.ms,S.ml].filter(Boolean).map(esc).join('<br>'):'Tria-les i sortiran a la fitxa de cada llibre.'}</p><a class="btn l w" style="margin-top:12px" href="#espais">${S.ms||S.ml?'Canvia-les':'Tria-les'}</a></section>`
  +`<section class="sec"><form data-form="me" class="stack"><h2>Prepara la demostració</h2><p>Escriu el nom de l'espai que visites i sortirà a tota l'app, només en aquest dispositiu.</p><label for="me-shop">Llibreria<input id="me-shop" required maxlength="34" value="${dr('me-shop')||esc(S.shop)}"></label><label for="me-lib">Biblioteca<input id="me-lib" required maxlength="34" value="${dr('me-lib')||esc(S.lib)}"></label><button class="btn w">Desa els noms</button></form></section>
- ${S.acc?`<section class="sec stack"><h2>Vista de qui organitza</h2><p>${S.adm?'Ara pots gestionar tots els clubs i crear-ne en nom d’una llibreria o biblioteca, com un compte verificat.':'Només gestiones els clubs que organitzes. Per ensenyar-ho a una llibreria o biblioteca, activa-la a tots els clubs.'}</p><button class="btn l w" data-act="adm">${S.adm?'Torna a la vista normal':'Activa-la a tots els clubs'}</button></section>`:''}
- <section class="sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els llibres són reals; les cobertes són dibuixos propis. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
+ ${S.acc?`<section class="side sec stack"><h2>Vista de qui organitza</h2><p>${S.adm?'Ara pots gestionar tots els clubs i crear-ne en nom d’una llibreria o biblioteca, com un compte verificat.':'Només gestiones els clubs que organitzes. Per ensenyar-ho a una llibreria o biblioteca, activa-la a tots els clubs.'}</p><button class="btn l w" data-act="adm">${S.adm?'Torna a la vista normal':'Activa-la a tots els clubs'}</button></section>`:''}
+ <section class="side sec desk"><h2>Guió per ensenyar-ho</h2>${GUIA}</section>
+ <section class="side sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els dotze llibres de mostra són reals i les seves cobertes són dibuixos propis. La cerca és de debò: si el llibre no és a la nostra llista, el text que hi escrius s'envia a Open Library i a Google Books. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
 };
+const orgBox=l=>`<h2 style="margin-top:32px">Clubs que organitzes</h2>`+(l.length?`<div class="list">${l.map(i=>`<div class="row"><span class="grow"><b>${esc(club(i).n)}</b></span><a class="btn l" href="#gestio-${i}" aria-label="Gestiona ${esc(club(i).n)}">Gestiona</a></div>`).join('')}</div>`
+ :S.acc?'<p style="margin-bottom:12px">Amb aquest compte encara no n’organitzes cap. Crea’n un, o mira com ho veu qui organitza.</p><button class="btn l w" data-act="adm">Mira-ho com qui organitza</button>'
+ :'<p style="margin-bottom:12px">Ara mires l’app sense compte. Entra per veure els clubs que organitzes.</p><a class="btn l w" href="#entra">Entra</a>');
+const msg=b=>`Hola! Voldria reservar aquest llibre:\n\n${raw(b).t} (${raw(b).a})${B[b].isbn?'\nISBN '+B[b].isbn:'\nQualsevol edició em va bé.'}\n\nEl teniu, o me’l podeu demanar? Passaria a recollir-lo i a pagar-lo a la botiga.\n\nGràcies!${S.me?'\n'+S.me:''}`;
+// Només un enllaç que obre la persona: Aladí no permet consultes automàtiques. Àmbit 127 = Vilafranca del Penedès, 171 = tot el catàleg
+const aladi=b=>'https://aladi.diba.cat/search*cat/?searchtype=X&amp;searcharg='+encodeURIComponent(norm(raw(b).t+' '+raw(b).a).replace(/[^a-z0-9·]+/g,' ').trim())+'&amp;searchscope='+(/vilafranca|torras i bages/.test(norm(S.ml))?127:171);
+const tel=v=>{const d=v.replace(/\D/g,'').replace(/^00/,'');return d.length==9?'34'+d:d};
 function clubRow(i){const c=club(i),b=bookOf(i);return`<a class="row" href="#club-${i}">${cov(b)}<span class="grow"><h3>${esc(c.n)}</h3><small>${esc(place(c))}<br>Llegeixen ${B[b].t}${org(i)?'<br><b>Organitzes aquest club</b>':''}</small></span></a>`}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f·]/g,'').toLowerCase();
-function results(){const l=Object.keys(B).filter(b=>(gen=='Tots'||B[b].g==gen)&&norm(B[b].t+' '+B[b].a).includes(norm(q.trim())));
- return l.length?`<div class="list">${l.map(b=>line(b,S.st[b]?`<br><small><b>${{ara:'Llegint',vull:'Vull llegir',fet:'Llegit'}[S.st[b]]}</b></small>`:'')).join('')}</div>`:'<p>No l’hem trobat. El prototip només té dotze llibres; l’app cercaria en un catàleg complet.</p>'}
+const GUIA=`<ol class="guia"><li><a href="#club-novella"><b>Un club sense espòilers</b>Mou el teu punt de lectura i s'obren els comentaris.</a></li><li><a href="#club-dietari"><b>Llibres sense capítols</b>El club avança per trams de lectura.</a></li><li><a href="#vota-novella"><b>Votar la propera lectura</b>També serviria per a un premi dels lectors.</a></li><li><a href="#llibre-solitud"><b>La fitxa d'un llibre</b>Prestatge, valoració, ressenya i on trobar-lo.</a></li><li><a href="#entra"><b>Entrar sense contrasenya</b>Amb un codi al correu, simulat.</a></li><li><a href="#gestio-amics"><b>Gestionar un club</b>El que veuria la llibreria o la biblioteca.</a></li><li><a href="#perfil"><b>Preparar la demostració</b>Posa-hi el nom de l'espai que visites.</a></li></ol>`;
+const CREDIT='<p class="s" style="margin-top:12px">Dades i cobertes d’<a href="https://openlibrary.org" target="_blank" rel="noopener" style="color:var(--link)">Open Library</a>.</p>';
+const olcov=e=>`<span class="cov" style="background:var(--line)">${e.cv?`<img alt="" loading="lazy" src="${cvUrl(e.cv)}" onerror="this.parentNode.removeChild(this)">`:''}</span>`;
+function results(){const Q=q.trim(),l=Object.keys(B).filter(b=>(gen=='Tots'||B[b].g==gen)&&norm(raw(b).t+' '+raw(b).a+' '+(B[b].isbn||'')).includes(norm(Q)));
+ const tag=b=>S.st[b]?`<br><small><b>${{ara:'Llegint',vull:'Vull llegir',fet:'Llegit'}[S.st[b]]}</b></small>`:'';
+ const loc=l.length?`<div class="list">${l.map(b=>pk?`<div class="row">${cov(b)}<span class="grow"><h3>${B[b].t}</h3><small>${by(b)}</small></span><button class="btn l" data-act="tria" data-v="${b}" aria-label="Tria ${B[b].t}">Tria</button></div>`:line(b,tag(b))).join('')}</div>`:Q?'':'<p>Aquí no hi ha cap llibre.</p>';
+ const hand='<a class="btn l w" href="#afegeix" style="margin-top:14px">Afegeix-lo a mà</a>';
+ if(Q.length<2)return loc+'<p class="s" style="margin-top:18px">Comença a escriure i et suggerirem llibres. Si no són a la nostra llista, el text s’envia a Open Library i a Google Books.</p>'+hand;
+ const all=`<button class="btn l w" style="margin-top:14px" data-act="ol">Busca «${esc(Q)}» a tot el catàleg</button>`,g=gs.q==Q?gs:{},gl=(g.l||[]).some(v=>!os.auto||fits(v,Q))?g.l:[]; // mentre s'escriu, els de Google surten tots o cap
+ const rows=()=>`<div class="list">${os.l.map((w,i)=>`<button class="olr" data-act="obra" data-v="${i}"><span class="row">${olcov(w)}<span class="grow"><b>${esc(w.t)}</b><br><small>${esc([w.a,w.y].filter(Boolean).join(', '))}${w.cat?'<br><b>Hi ha edició en català</b>':''}</small></span></span></button>`).join('')}</div>`;
+ let o,tail='';
+ if(os.q!=Q||os.st=='load'||!os.st)o=`<p role="status" class="s" style="margin-bottom:12px">${!os.st?'Escriu una mica més…':os.l&&os.l.length?'S’estan buscant més llibres…':'S’estan buscant llibres…'}</p>`+(os.l&&os.l.length?rows():'');
+ else if(os.st=='err')o=gl.length?'':'<p role="status">Open Library no respon ara mateix.</p><button class="btn w" style="margin:12px 0 0" data-act="ol">Torna-ho a provar</button>',tail=hand;
+ else if(!os.l.length)o=gl.length?'':`<p role="status">${/^[\d\s-]+$/.test(Q)?'No hi surt amb aquest ISBN. Prova-ho amb el títol.':'No hi surt. Passa sovint amb les novetats en català.'}</p>`,tail=(os.auto&&!gl.length?all:'')+hand;
+ else o=rows(),tail=`<p class="s" style="margin-top:18px">No és cap d’aquests?</p>${os.auto?all:''}${hand}${CREDIT}`;
+ // Els resultats de Google Books van a part, en el seu ordre i amb enllaç: ho demanen les seves condicions
+ const gb=gl.length?`<h2 style="margin:${o||loc?30:0}px 0 4px">Resultats de Google Books</h2>${GLOGO}<div class="list gbl">${gl.map((v,i)=>`<div class="gbr"><button class="olr" data-act="gb" data-v="${i}"><span class="row"><span class="cov" style="background:var(--line)">${v.img?`<img alt="" loading="lazy" src="${esc(v.img)}" onerror="this.parentNode.removeChild(this)">`:''}</span><span class="grow"><b>${esc(v.t)}</b><br><small>${esc([v.a,v.pub,v.y].filter(Boolean).join(', '))}${grate(v)}${v.d?`<br>${esc(short(v.d,110))}`:''}</small></span></span></button>${glink(v)}</div>`).join('')}</div>`
+  :g.st=='err'&&!os.auto?'<p class="s" style="margin-top:18px">Google Books no respon ara mateix.</p>'
+  :g.st=='ok'||g.st=='load'||!os.st||os.st=='load'?'':`<button class="btn w" style="margin-top:18px" data-act="gbs">Mira-ho també a Google Books</button>`;
+ if(!o)return loc+gb+tail;
+ return loc+`<h2 style="margin:${loc?26:0}px 0 12px">${os.auto===false&&os.q==Q?'A Open Library':'Suggeriments'}</h2>`+o+gb+tail}
+
+// Open Library: només quan la persona toca «Busca», i sense repetir la mateixa consulta
+const OL='https://openlibrary.org',seenQ={};
+const get=u=>seenQ[u]?Promise.resolve(seenQ[u]):new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('temps')),15000);fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{clearTimeout(t);seenQ[u]=d;ok(d)},e=>{clearTimeout(t);no(e)})});
+const one=x=>Array.isArray(x)?x[0]:x,year=x=>(String(x||'').match(/\b1[4-9]\d\d\b|\b20\d\d\b/)||[''])[0];
+const str=(x,n)=>typeof x=='string'||typeof x=='number'?String(x).replace(/\s+/g,' ').trim().slice(0,n):'';
+const edOf=(e,w)=>({ol:str(e.key,40).replace('/books/',''),t:str(e.title,160)||w.t,a:w.a,y:year(one(e.publish_date)),pub:str(one(e.publishers||e.publisher),60),isbn:str(one(e.isbn_13||e.isbn||e.isbn_10),17),cv:Math.max(0,+one(e.covers||e.cover_i)||0),g:(()=>{const l=[].concat(e.languages||e.language||[]).map(x=>str(x&&x.key||x,40).replace('/languages/',''));return l.includes('cat')?'cat':l[0]||''})()});
+const redo=()=>{const e=$('#res');if(e&&route()[0]=='cerca')e.innerHTML=results()};
+const FIELDS='key,title,author_name,first_publish_year,cover_i,language,editions,editions.key,editions.title,editions.language,editions.publisher,editions.publish_date,editions.cover_i,editions.isbn';
+const ask2=(x,n)=>get(OL+'/search.json?'+new URLSearchParams({q:x,limit:n,lang:'ca',fields:FIELDS})).then(d=>(d.docs||[]).filter(w=>/^\/works\/OL\d+W$/.test(w.key)&&w.title).map(w=>{
+ const x={k:w.key,t:str(w.title,160),o:str(w.title,160),a:str(one(w.author_name),80),y:str(w.first_publish_year,4),cat:(w.language||[]).includes('cat')},e=w.editions&&w.editions.docs&&w.editions.docs[0];
+ if(e){x.e=edOf(e,x);if(x.e.g=='cat')x.t=x.e.t}x.cv=x.e&&x.e.cv||Math.max(0,+w.cover_i||0);return x}));
+// Amb paraules a mig escriure (*), demanar les edicions alhora fa anar Open Library molt lent:
+// primer es busquen les obres i després, amb una segona consulta, el títol i la coberta en català.
+const ask1=x=>get(OL+'/search.json?'+new URLSearchParams({q:x,limit:12,fields:'key'})).then(d=>{const k=(d.docs||[]).map(w=>w.key).filter(k=>/^\/works\/OL\d+W$/.test(k));
+ return k.length?ask2('key:('+k.map(x=>`"${x}"`).join(' OR ')+')',12).then(l=>l.sort((a,b)=>k.indexOf(a.k)-k.indexOf(b.k))):[]});
+// Ordena els suggeriments: primer els que comencen com el text i després els que en tenen totes les paraules
+const words=t=>norm(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const fits=(w,Q)=>{const all=words(w.t+' '+w.a+' '+(w.o||''));return words(Q).every(x=>all.some(y=>y.startsWith(x)))};
+const rank=(l,Q)=>{const f=words(Q).join(' '),sc=w=>(words(w.t).join(' ').startsWith(f)?4:0)+(fits(w,Q)?2:0)+(w.cat?1:0);
+ const o=l.map((w,i)=>[sc(w),i,w]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]),good=o.filter(x=>x[0]>=2);return good.slice(0,6).map(x=>x[2])};
+// Google Books. La clau és pública a propòsit (no hi ha servidor): Google només l'accepta des de https://llorach.github.io i per a Books API.
+const GK='AIzaSyBGzQin-2goceZ_aLLpNjS1gRix1gA66TY',GU='https://www.googleapis.com/books/v1/volumes',GF='id,volumeInfo(title,authors,publisher,publishedDate,description,industryIdentifiers,imageLinks/thumbnail,averageRating,ratingsCount)';
+const GLOGO='<a href="https://www.google.com" target="_blank" rel="noopener" style="display:inline-block;min-height:24px;margin-bottom:10px;color:var(--soft);font-size:13px"><img src="https://books.google.com/googlebooks/images/poweredby.png" alt="Powered by Google" style="display:block;background:#fff;border-radius:4px;padding:2px 4px"></a>';
+const short=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…';
+const plain=h=>{const d=new DOMParser().parseFromString(String(h||'').replace(/<(br|\/p)[^>]*>/gi,' '),'text/html');return(d.body.textContent||'').replace(/\s+/g,' ').trim()};
+const glink=v=>`<a class="txt gl" href="https://books.google.com/books?id=${v.gb}&amp;hl=ca" target="_blank" rel="noopener" aria-label="${esc(v.t)} a Google Books">Mira’l a Google Books</a>`;
+const grate=v=>v.r?`<br><b>${String(v.r).replace('.',',')} de 5</b> a Google Books (${plural(v.rn,'valoració','valoracions')})`:'';
+const gvol=x=>{const v=x&&x.volumeInfo||{},n=(v.industryIdentifiers||[]).filter(i=>/^ISBN/.test(i.type)).map(i=>str(i.identifier,17)).sort((a,b)=>b.length-a.length)[0]||'',m=String(v.imageLinks&&v.imageLinks.thumbnail||'').replace(/^http:/,'https:').replace('&edge=curl','');
+ return{gb:/^[\w-]{6,24}$/.test(x&&x.id)?x.id:'',t:str(v.title,160),a:str(one(v.authors),80),y:year(v.publishedDate),pub:str(v.publisher,60),isbn:n,d:plain(v.description).slice(0,1500),img:/^https:\/\/books\.google\.com\//.test(m)?m:'',r:+v.averageRating||0,rn:+v.ratingsCount||0}};
+const gask=(q,n,ca)=>get(GU+'?'+new URLSearchParams({q,maxResults:n,printType:'books',country:'ES',...(ca?{langRestrict:'ca'}:{}),fields:'items('+GF+')',key:GK})).then(d=>(d.items||[]).map(gvol).filter(v=>v.gb&&v.t));
+const gsearch=()=>{clearTimeout(gtyping);const Q=q.trim(),d=Q.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(d);if(Q.length<3||gs.q==Q&&gs.st!='err')return;
+ const me=gs={q:Q,st:'load',l:[]};redo();gask(isbn?'isbn:'+d:Q,5,!isbn).then(l=>{l.forEach(v=>GV['gb'+v.gb]=v);if(gs==me){me.l=l;me.st='ok';redo()}},()=>{if(gs==me){me.st='err';redo()}})};
+let gtyping=0;
+// Inici dels articles de la Viquipèdia en català dels llibres de mostra (CC BY-SA 4.0), copiat el gener del 2027
+const WK={"solitud": ["Solitud", "Solitud és una novel·la escrita per Caterina Albert i Paradís sota el pseudònim de «Víctor Català» i publicada en fulletons inclosos en la revista Joventut entre el 19 de maig del 1904 i el 20 d'abril del 1905. En números successius es publicaren cobertes i portades i l'any 1906 fou publicada com a novel·la sencera."], "diamant": ["La plaça del Diamant", "La plaça del Diamant és una novel·la psicològica de l'escriptora Mercè Rodoreda. Considerada per la crítica com la seva obra principal, la novel·la s'ha convertit en un clàssic de la literatura catalana de postguerra. Publicada per primer cop l'any 1962, ha estat traduïda a més de trenta idiomes."], "mirall": ["Mirall trencat", "Mirall trencat, publicada l'any 1974, és una novel·la de maduresa de Mercè Rodoreda que recull la vida de tres generacions de la família imaginària dels Valldaura. Es tracta d'una obra coral on un seguit de personatges lligats entre si pels llaços familiars i personals ens expliquen una ciutat, Barcelona, i una època, la d'abans de la guerra civil."], "muntanya": ["Canto jo i la muntanya balla", "Canto jo i la muntanya balla és una novel·la d'Irene Solà publicada el 2019, de les més venudes de la literatura catalana contemporània, que ha arribat també al mercat internacional i ha estat traduïda a una vintena d'idiomes. El 2021 va ser la novel·la més prestada a la xarxa de biblioteques de Barcelona. L'any 2022 el diari britànic The Guardian va triar la novel·la com una de les millors obres de ficció de l'any."], "quadern": ["El quadern gris", "El quadern gris és un llibre de l'escriptor Josep Pla en forma de dietari, amb un alt caràcter autobiogràfic. És considerat l'obra mestra de l'autor, i una de les obres autobiogràfiques més importants de la literatura catalana. El quadern gris ha estat traduït a diferents idiomes, a més de disposar d'una versió en línia i una adaptació teatral."], "tartera": ["Pedra de tartera", "Pedra de tartera és una novel·la en català escrita per Maria Barbal el 1984, el seu debut, i que amb Mel i metzines i Càmfora forma part de l'anomenat cicle del Pallars de Barbal, el seu cicle novel·lístic amb el Pallars com a punt de referència. Al llarg dels anys se n'han venut més de 200.000 exemplars, i s'ha traduït a tretze llengües, incloent-hi el romanès, l'hebreu o l'eslovè, entre d'altres."], "incerta": ["Incerta glòria", "Incerta glòria és una novel·la de l'escriptor i editor Joan Sales publicada per primer cop el desembre de 1956 i ampliada en les successives edicions posteriors fins a l'edició definitiva l'any 1971. Escrita per un testimoni del bàndol dels vençuts, l'obra no conté cap missatge polític ni s'abandona a una fàcil exaltació partidista."], "bearn": ["Bearn o La sala de les nines", "Bearn o La sala de les nines és una novel·la de l'escriptor mallorquí Llorenç Villalonga que es va publicar per primera vegada, en castellà, el 1956. Més tard, el 1961, va veure la llum la versió en llengua catalana. El 1964 va ser considerada una de les obres més importants de la literatura en llengua catalana del segle xx."], "febre": ["La febre d'or", "La febre d'or és una novel·la costumista de Narcís Oller. Es tracta de l'obra més ambiciosa de l'autor publicada en tres volums entre 1890 i 1892. Quan Narcís Oller escriu aquesta novel·la es troba en el moment més àlgid de la seva popularitat i en ella descriu la societat barcelonina de finals del segle xix, en el període conegut com a Febre d'Or, d'on pren el seu nom."], "pell": ["La pell freda", "La pell freda és una novel·la de gènere fantàstic amb la qual l'antropòleg barceloní Albert Sánchez Piñol saltà a la fama com a escriptor el 2002, editada per La Campana. La novel·la ha tingut un èxit molt notable amb múltiples reimpressions, traduccions i venda dels drets, i posteriorment se'n va fer una versió cinematogràfica el 2017. L'obra s'ha traduït a 37 llengües, i l'edició en català ha venut més de 150.000 exemplars."], "terra": ["Terra baixa", "Terra baixa és una obra teatral del dramaturg i poeta Àngel Guimerà, una de les més populars de totes les que escrigué i una de les més representades i traduïdes de la llengua catalana. Traduïda a catorze idiomes diferents: castellà, anglès, italià, alemany, rus, suec, txec, hebreu, portuguès, sicilià, serbi, neerlandès, jiddisch i esperanto, ha esdevingut tot un clàssic del repertori teatral català."], "tirant": ["Tirant lo Blanc", "Tirant lo Blanc (Tirant lo blanch en l'original) és l'obra més important de l'escriptor i cavaller valencià Joanot Martorell. Va ser editada a càrrec del cavaller també valencià Martí Joan de Galba, que era el propietari del manuscrit i de qui és objecte de debat si va intervindre en la redacció final del text. És considerada un dels màxims exponents de la novel·la cavalleresca en llengua catalana i del segle d'or valencià."]};
+// Sinopsi d'un llibre afegit: de Google Books, per la fitxa o per l'ISBN
+const mes=b=>{const x=B[b],w=WK[b];if(w&&!x.mine)return`<h2>Què en diu la Viquipèdia</h2><p>${esc(w[1])}</p><p class="s" style="margin-top:8px"><a href="https://ca.wikipedia.org/wiki/${encodeURIComponent(w[0].replace(/ /g,'_')).replace(/'/g,'%27')}" target="_blank" rel="noopener" style="color:var(--link)">Llegeix l’article sencer</a>. Fragment de la Viquipèdia, amb llicència <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener" style="color:var(--link)">CC BY-SA</a>.</p>`;
+ const k=x.gb?'gb'+x.gb:x.isbn?'is'+x.isbn:'';if(!k)return'';
+ const put=v=>{GV[k]=v;const[r,y]=route();if(r!='llibre'||y!=b)return;if(x.gb&&v.img&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))draw();else{const e=$('#mes');if(e)e.innerHTML=mes(b)}};
+ const v=GV[k];
+ if(!v){if(v!==0){GV[k]=0;(x.gb?get(GU+'/'+x.gb+'?'+new URLSearchParams({country:'ES',fields:GF,key:GK})).then(gvol):gask('isbn:'+x.isbn,1).then(l=>l[0]||{})).then(put,()=>{delete GV[k]})}return''}
+ return v.gb&&(v.d||v.r)?`<h2>Sinopsi</h2>${v.d?`<p>${esc(short(v.d,900))}</p>`:''}${v.r?`<p style="margin-top:8px">${grate(v).slice(4)}</p>`:''}${glink(v)}<br>${GLOGO}`:x.gb&&v.gb?glink(v)+'<br>'+GLOGO:''};
+// Llista pròpia (cataleg.js): llibres en català d'Open Library, del més llegit al menys. Respon a l'instant i sense enviar res.
+let CAT=null;
+const loadCat=()=>{if(CAT)return;CAT=[];const e=document.createElement('script');e.src='cataleg.js';e.onload=()=>{CAT=String(window.CATALEG||'').split('\n').map(x=>{const[k,t,a,y,cv]=x.split('\t');return{k:'/works/OL'+k+'W',t,a,y,cat:1,cv:+cv||0,n:' '+words(t+' '+a).join(' '),s:words(t).join(' ')}});if(route()[0]=='cerca'&&q.trim())suggest()};document.head.appendChild(e)};
+const local=Q=>{const w=words(Q),f=w.join(' '),a=[],b=[];if(f.length<2)return a;for(const x of CAT||[]){if(w.every(y=>x.n.includes(' '+y)))(x.s.startsWith(f)?a:b).push(x);if(a.length>5)break}return a.concat(b).slice(0,6)};
+const join=(l,m)=>{const id=w=>words(w.t+' '+w.a).join(' ');return l.concat(m.filter(a=>!l.some(b=>b.k==a.k||id(a)==id(b))))};
+// auto: mentre s'escriu. Primer només edicions catalanes; si n'hi ha poques, també a tot arreu, perquè moltes no diuen la llengua.
+const search=auto=>{clearTimeout(typing);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st=='load'&&!os.wait&&(auto||!os.auto))return;
+ const d=Q.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(d);if(auto&&!isbn&&/^\d+$/.test(d))return;
+ const own=auto&&!isbn?local(Q):[],me=os={q:Q,st:'load',l:auto?own.length?own:os.l||[]:[],auto:!!auto&&!isbn};lastQ=Date.now();redo();
+ const clean=Q.replace(/[^\p{L}\p{N}\s·'’]/gu,' ').replace(/\s+/g,' ').trim(),end=l=>{if(os==me){os={q:Q,st:'ok',l,auto:me.auto};redo()}};
+ let go;
+ if(isbn)go=ask2('isbn:'+d,12);
+ else if(!auto)go=ask2(clean,12);
+ else{const w=clean.split(/[\s'’]+/).filter(Boolean),z=w.filter(x=>x.length>2),x=(z.length?z:w).join(' ')+(w[w.length-1].length>2||!z.length?'*':''),mix=l=>{const m=rank(l,Q);return own.length?join(own,m.filter(a=>fits(a,Q))).slice(0,6):m};
+  go=ask1(x+' AND language:cat').then(l=>{const m=mix(l);if(os!=me||m.filter(w=>fits(w,Q)).length>2)return m;if(m.length){me.l=m;redo()}lastQ=Date.now();return ask1(x).then(n=>mix(join(l,n)),()=>{if(m.length)return m;throw 0})})}
+ go.then(end,()=>{if(own.length)end(own);else if(os==me){os={q:Q,st:'err',l:[],auto:me.auto};redo()}})};
+// La llista pròpia surt a cada lletra. Només si hi ha poca cosa es demana a fora, quan la persona fa una pausa i, com a molt, un cop per segon.
+let typing=0,lastQ=0;
+const suggest=()=>{clearTimeout(typing);clearTimeout(gtyping);const Q=q.trim();if(Q.length<2||os.q==Q&&os.st!='load')return redo();
+ const l=local(Q),f=words(Q).join(' '),num=/^[\d\s-]+$/.test(Q)&&!/^(\d{13}|\d{9}[\dXx])$/.test(Q.replace(/[\s-]/g,'')),far=Q.length>2&&!num&&l.length<4&&!(f.length>7&&l.some(w=>w.s.startsWith(f)));
+ if(l.length||!far)os={q:Q,st:far?'load':l.length?'ok':'',l,auto:true,wait:far};
+ else os={q:Q,st:'load',l:(os.l||[]).filter(w=>fits(w,Q)),auto:true,wait:1};
+ redo();if(far)gtyping=setTimeout(()=>{if(route()[0]=='cerca')gsearch()},400);if(far)typing=setTimeout(()=>{if(route()[0]=='cerca')search(true)},Math.max(300,1000-(Date.now()-lastQ)))};
+const choose=(id,k)=>{if(k){S.bk[id]=k;addB(id,k)}const p=pk;q='';os={};gen='Tots';
+ if(p?.c&&club(p.c)){S.cb[p.c]=id;pk=null;save();location.hash='club-'+p.c;toast('Lectura canviada')}
+ else if(p){S.dr['cr-b']=id;pk=null;save();location.hash='crea';toast('Llibre triat')}
+ else{save();location.hash='llibre-'+id;if(k)toast('Llibre afegit')}};
+const shrink=f=>new Promise(ok=>{if(!f)return ok('');const u=URL.createObjectURL(f),i=new Image(),end=x=>{URL.revokeObjectURL(u);ok(x)};i.onerror=()=>end('');i.onload=()=>{const c=document.createElement('canvas'),z=Math.max(240/i.width,360/i.height);c.width=240;c.height=360;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,360);x.drawImage(i,(240-i.width*z)/2,(360-i.height*z)/2,i.width*z,i.height*z);end(c.toDataURL('image/jpeg',.75))};i.src=u});
 
 /* ---------- Navegació ---------- */
 const I={inici:['Inici','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],cerca:['Cerca','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5'],clubs:['Clubs','M4 5h16v11h-9l-4 4v-4H4z'],prestatges:['Llibres','M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z'],perfil:['Perfil','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21q0-7 8-7t8 7z']};
 const route=()=>{const h=location.hash.slice(1),i=h.indexOf('-'),r=i<0?h:h.slice(0,i),x=i<0?'':h.slice(i+1);
+ if(h=='edicions'||h=='afegeix')return[h,'','cerca'];
  if(r=='llibre'&&Object.hasOwn(B,x))return['llibre',x,'cerca'];
  if(['club','agenda','vota'].includes(r)&&club(x))return[r,x,'clubs'];
  if(['gestio','membres','trobada','comentaris','trams'].includes(r)&&club(x))return[S.acc?org(x)?r:'tancat':'entra',x,'clubs'];
+ if(r=='encarrec'&&Object.hasOwn(B,x))return[r,x,'cerca'];
+ if(r=='espais')return Object.hasOwn(B,x)?[r,x,'cerca']:[r,'','perfil'];
  if(r=='crea')return[S.acc?r:'entra','','clubs'];
  if(r=='entra')return[r,'','perfil'];
  return Object.hasOwn(I,h)?[h,'',h]:['inici','','inici']};
+const desk=window.matchMedia('(min-width:960px)');desk.addListener(()=>draw());
+const cols=(m,r)=>{const k=[...m.children].slice(1),b=document.createElement('div'),x=document.createElement('div'),y=document.createElement('div');x.className='a';y.className='b';
+ k.forEach(e=>(e.classList.contains('side')?y:x).appendChild(e));b.appendChild(x);if(y.firstChild)b.appendChild(y);
+ b.className='body'+(['cerca','clubs'].includes(r)?' wide':'')+(y.firstChild||['cerca','prestatges'].includes(r)?'':['membres','comentaris'].includes(r)?' mid':' one');m.appendChild(b)};
 let last='';
 function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location.hash!='#entra')pend={back:'clubs',why:WHY[location.hash.slice(1)]||'Entra per continuar.',jo:''};
  const m=$('#main'),y=m.scrollTop,key=r+x+(lg?.s||''),f=document.activeElement?.id,moved=last&&key!=last;
- if(r!='trams')ed=null;if(r!='perfil')un=null;m.innerHTML=r=='club'?P.club(x):r=='agenda'||r=='vota'?P.club(x,r):P[r](x);
- $('#nav').innerHTML=Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('');
+ if(!['cerca','edicions','afegeix'].includes(r))pk=null;if(r!='trams')ed=null;if(r!='perfil')un=null;m.innerHTML=r=='club'?P.club(x):r=='agenda'||r=='vota'?P.club(x,r):P[r](x);
+ if(r=='cerca')loadCat();
+ if(desk.matches)cols(m,r);
+ $('#nav').innerHTML=`<a class="brand" href="#inici">${mark}Punt de llibre</a>`+Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')+TAG();
  m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true}
 let tm;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
 const upd=t=>{save();draw();if(t)toast(t)};
 const flip=(o,k)=>{if(o[k])delete o[k];else o[k]=1};
 const A={
+wa:d=>{window.open('https://wa.me/'+tel(S.mw)+'?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
+mail:d=>{location.href='mailto:'+encodeURIComponent(S.mm).replace('%40','@')+'?subject='+encodeURIComponent('Reserva: '+raw(d.v).t)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
+copia:d=>{const t=document.getElementById('ms-'+d.v);t.focus();t.select();t.setSelectionRange(0,t.value.length);let k=false;try{k=document.execCommand('copy')}catch(e){}toast(k?'Missatge copiat':'Mantén premut el text per copiar-lo')},
 nav:d=>{location.hash=d.v},gen:d=>{gen=d.v;draw()},shelf:d=>{shelf=d.v;draw()},
 st:d=>{const same=S.st[d.b]==d.v;delete S.st[d.b];if(!same){S.st={[d.b]:d.v,...S.st}}upd(same?'Tret dels prestatges':'Desat a «'+NAME[d.v]+'»')},
 ra:d=>{if(S.ra[d.b]==d.v)delete S.ra[d.b];else S.ra[d.b]=+d.v;upd()},
-re:d=>{flip(S.re,d.v);upd(S.re[d.v]?'Simulació: no s’ha enviat res':'Sol·licitud desfeta')},
 jo:d=>{flip(S.jo,d.v);upd(S.jo[d.v]?'Ja ets al club':'Has sortit del club')},
 go:d=>{flip(S.go,d.v);upd(S.go[d.v]?'T’hi esperem':'Has anul·lat l’assistència')},
 vo:d=>{S.vo[d.c]=d.v;upd('Vot desat')},li:d=>{flip(S.li,d.v);upd()},
@@ -398,12 +546,21 @@ xev:d=>{if(d.v==d.c+'0')S.ov[d.v]={x:1};else S.ev[d.c]=S.ev[d.c].filter(e=>e.id!
 tdel:d=>{ed.l.splice(+d.v,1);draw()},
 tadd:()=>{const l=ed.l,n=l.length,a=n>1?+l[n-2].p||0:0;if(a>98)return toast('No hi ha espai per a un altre tram');l.splice(n-1,0,{t:'',p:Math.round((a+100)/2)});draw();document.getElementById('tt-'+(n-1)).focus()},
 tq:()=>{ed.l=Q.map(x=>({...x}));draw()},
+ol:()=>{search();gsearch()},
+gbs:()=>gsearch(),
+gb:d=>{const v=gs.l[+d.v];choose('gb'+v.gb,{t:v.t,a:v.a,y:v.y,pub:v.pub,isbn:v.isbn,gb:v.gb})},
+pick:d=>{if(d.c)pk={c:d.c,back:'gestio-'+d.c};else{pk={back:'crea'};S.dr['cr-k']=$('#cr-k').value;S.dr['cr-b']=$('#cr-b').value;save()}q='';gen='Tots';location.hash='cerca'},
+tria:d=>choose(d.v),
+obra:d=>{const w=os.l[+d.v],u=OL+w.k+'/editions.json?limit=200';ew={...w,l:w.e?[w.e]:[],st:'load'};const me=ew,show=()=>{if(ew==me&&location.hash=='#edicions')draw()};location.hash='edicions';
+ get(u).then(x=>{me.st='ok';(x.entries||[]).forEach(e=>{const n=edOf(e,w);if(/^OL\d+M$/.test(n.ol)&&!me.l.some(y=>y.ol==n.ol))me.l.push(n)});show()},()=>{me.st='err';show()})},
+ed:d=>{const e=ew.l[+d.v];choose('ol'+e.ol,{t:e.t,a:e.a,y:e.y,pub:e.pub,isbn:e.isbn,cv:e.cv,ol:e.ol})},
+delb:d=>{delete S.bk[d.v];['st','pr','ra'].forEach(k=>delete S[k][d.v]);S.rv=S.rv.filter(x=>x.b!=d.v);syncB();save();location.hash='cerca';toast('Llibre tret')},
 sug:d=>{const e=document.getElementById(d.i);e.value=d.v;e.dispatchEvent(new Event('input',{bubbles:true}));e.focus()},
 lgn:d=>{lg.nou=+d.v;draw()},
 lgc:()=>{lg.code=newCode();lg.err='';draw();toast('Codi nou (simulació)')},
 out:d=>{leave();save();if(d.v!='entra')location.hash='inici';draw();toast('Has sortit del compte')},
 del:()=>{leave();save();location.hash='inici';draw();toast('Simulació: el compte s’hauria esborrat')},
-reset:()=>{S=fresh();q='';gen='Tots';shelf='ara';save();location.hash='inici';draw();toast('Demostració reiniciada')}
+reset:()=>{S=fresh();syncB();pk=null;os={};q='';gen='Tots';shelf='ara';save();location.hash='inici';draw();toast('Demostració reiniciada')}
 };
 const val=i=>document.getElementById(i).value.trim();
 const F={
@@ -418,9 +575,16 @@ ed:d=>{const n={d:val('ed-d'),h:val('ed-h'),p:val('ed-p')};if(d.e==d.c+'0')S.ov[
 tr:()=>{const l=ed.l.map(x=>({t:x.t.trim(),p:+x.p})).sort((a,b)=>a.p-b.p);
  if(l.some((x,i)=>i&&x.p==l[i-1].p)){toast('Hi ha dos trams amb el mateix percentatge');return}
  S.tr[ed.k]=l;location.hash='gestio-'+ed.k.split('/')[0];return'Trams desats'},
+q:()=>{q=val('q');document.activeElement?.blur();redo();search();gsearch()},
+af:()=>{const t=val('af-t'),a=val('af-a'),y=val('af-y'),isbn=val('af-i').replace(/[\s-]/g,''),u=val('af-u'),pub=val('af-p');
+ if(!t||!a){toast('Escriu el títol i l’autor');return}if(y&&!/^\d{4}$/.test(y)){toast('L’any ha de tenir quatre xifres');return}
+ if(isbn&&!/^(\d{13}|\d{9}[\dXx])$/.test(isbn)){toast('L’ISBN ha de tenir 10 o 13 xifres');return}if(u&&!(+u>0&&+u<=300)){toast('Revisa el nombre de capítols');return}
+ shrink($('#af-f').files[0]).then(im=>{['t','a','p','y','i','u'].forEach(k=>delete S.dr['af-'+k]);choose('ma'+Date.now(),{t,a,y,pub,isbn,u:+u||0,im})})},
 no:d=>{const t=val('no-t');if(t)S.no[d.c]=t;else delete S.no[d.c];location.hash='club-'+d.c;return t?'Avís publicat':'Avís retirat'},
 cb:d=>{S.cb[d.c]=val('cb-b');location.hash='club-'+d.c;return'Lectura canviada'},
-cr:()=>{const n=val('cr-n');if(!n)return;const id='c'+Date.now();S.made[id]={n,k:S.adm?val('cr-k'):'',b:val('cr-b'),d:val('cr-d'),m:0,go:0};S.jo[id]=1;location.hash='club-'+id;return'Club creat'},
+cr:()=>{const n=val('cr-n');if(!n)return;const id='c'+Date.now();S.made[id]={n,k:S.adm?val('cr-k'):'',b:val('cr-b'),d:val('cr-d'),m:0,go:0};delete S.dr['cr-k'];delete S.dr['cr-b'];S.jo[id]=1;location.hash='club-'+id;return'Club creat'},
+es:d=>{const w=val('es-w'),n=tel(w).length;if(w&&(n<10||n>15)){toast('Revisa el número de WhatsApp');return}
+ S.ms=val('es-s');S.mm=val('es-m');S.mw=w;S.ml=val('es-l');location.hash=d.b?'llibre-'+d.b:'perfil';return'Desat'},
 me:()=>{S.shop=val('me-shop')||S.shop;S.lib=val('me-lib')||S.lib;return'Noms desats'}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
@@ -431,13 +595,13 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.tram){document.getElementById('lt-'+t.dataset.tram).textContent=twhere(trams(t.dataset.tram),+t.value);return}
  if('name' in t.dataset){const er=document.getElementById(t.id+'-e');if(er){er.parentNode.removeChild(er);t.removeAttribute('aria-invalid')}const a=document.getElementById('pv-n');if(a){a.textContent=clean(t.value)||'El teu nom';$('#pv-a').innerHTML=av(clean(t.value)||'?')}return}
  if(t.dataset.ed){ed.l[t.dataset.i][t.dataset.ed]=t.value;return}
- if(t.id=='q'){q=t.value;$('#res').innerHTML=results();return}
- if(t.matches('textarea,input:not([type=checkbox])')&&t.id){if(!/^e[dn]-/.test(t.id)){S.dr[t.id]=t.value;save()}}});
+ if(t.id=='q'){q=t.value;suggest();return}
+ if(t.matches('textarea,input:not([type=checkbox])')&&t.id){if(!/^(e[dn]-|af-f)/.test(t.id)){S.dr[t.id]=t.value;save()}}});
 document.addEventListener('change',e=>{const c=e.target.dataset.tram,b=c?bookOf(c):e.target.dataset.prog;if(!b)return;const n=+e.target.value,v=c?(n?trams(c)[n-1].p:0):n,was=prog(b);S.pr[b]=v;
  if(v==unit(b))S.st[b]='fet';else if(S.st[b]!='ara')S.st[b]='ara';upd(v==unit(b)&&was!=v?'Llibre acabat!':'')});
 addEventListener('hashchange',draw);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const start=d=>{load(d&&d.st?d:null);draw()};
+const start=d=>{load(d&&d.st?d:null);syncB();draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
