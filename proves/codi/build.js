@@ -1,11 +1,12 @@
 // La maqueta té dues versions, fetes des del mateix codi (proves/codi/index.html), preparades per a mòbils antics:
 //   node build.js         -> proves/index.html, la versió de treball de la Laura
 //   node build.js nuria   -> maqueta/index.html, la versió de la Núria. Només quan la Laura ho demani.
+//   node build.js arregla -> refà maqueta/index.html des de maqueta/codi, sense portar-hi res de proves
 // Abans: npm i @babel/core@7 @babel/preset-env@7 core-js@3 esbuild
 const fs=require('fs'),path=require('path'),os=require('os');
 const from=process.env.DEPS?require('module').createRequire(process.env.DEPS+'/'):require;
 const babel=from('@babel/core'),esbuild=from('esbuild');
-const nuria=process.argv[2]==='nuria',src=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const arregla=process.argv[2]==='arregla',nuria=arregla||process.argv[2]==='nuria',src=fs.readFileSync(arregla?path.join(__dirname,'..','..','maqueta','codi','index.html'):path.join(__dirname,'index.html'),'utf8');
 let h=src;
 if(!nuria)for(const [a,b] of [["KEY='punt-de-llibre-1'","KEY='punt-de-llibre-proves'"],['<span class="tag">Prototip</span>','<span class="tag">Proves</span>'],['<title>Punt de llibre</title>','<title>Punt de llibre (proves)</title>']]){
  if(h.split(a).length!==2)throw Error('No trobo: '+a);
