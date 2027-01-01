@@ -201,14 +201,14 @@ const RV={solitud:[['Carme',5,"Cal entrar-hi a poc a poc, però quan hi ets el p
 /* ---------- Estat, desat només en aquest dispositiu ---------- */
 const KEY='punt-de-llibre-1';
 const NOAV=()=>({np:{},pf:{},pfx:0,rd:{},env:[]}); // avisos: preferències, llegits i enviats als clubs propis
-const NOESP=()=>({ms:'',mm:'',mw:'',ml:''}); // llibreria (nom, correu, WhatsApp) i biblioteca de cada persona
+const NOESP=()=>({ms:'',mm:'',mw:'',ml:'',rp:{}}); // llibreria (nom, correu, WhatsApp) i biblioteca de cada persona
 const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',pell:'vull',diamant:'fet',tartera:'fet',quadern:'ara'},pr:{solitud:4,muntanya:35,quadern:22},ra:{diamant:5,tartera:4,quadern:4},rv:[],jo:{novella:1,amics:1,dietari:1},go:{},vo:{},po:{},li:{},ev:{},no:{},cb:{},made:{},bd:{},ov:{},hid:{},co:{},adm:0,tr:{},v:2,acc:1,nou:0,box:null,bk:{},re:{},dr:{},shop:"Llibreria d'exemple",lib:"Biblioteca d'exemple",me:'Núria',rm:{},vis:{},pv:{},np:{},pf:{},pfx:0,rd:{},env:[],...NOESP()});
 let S=fresh();
 const load=d=>{if(d&&typeof d=='object')S={...fresh(),...d};if(S.me=='Mar')S.me='Núria';if(d&&typeof d=='object'&&!d.v){S.v=2;S.jo.dietari=1;if(S.st.quadern=='fet'&&!S.pr.quadern){S.st.quadern='ara';S.pr.quadern=22}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // Compte simulat. En sortir, les coses de la persona es guarden a S.box i tornen quan torna a entrar.
-const MINE=['st','pr','ra','rv','jo','go','vo','li','re','po','made','cb','adm','me','dr','ms','mm','mw','ml','np','pf','pfx','rd','env'];
+const MINE=['st','pr','ra','rv','jo','go','vo','li','re','po','made','cb','adm','me','dr','ms','mm','mw','ml','rp','np','pf','pfx','rd','env'];
 const EMPTY=()=>({st:{},pr:{},ra:{},rv:[],jo:{},go:{},vo:{},li:{},re:{},po:{},made:{},cb:{},adm:0,me:'',dr:{},...NOAV(),...NOESP()});
 const leave=()=>{if(!S.nou){S.box={};MINE.forEach(k=>S.box[k]=S[k])}Object.assign(S,EMPTY(),{acc:0,nou:0})};
 let un=null; // nom que s'està canviant a Perfil
@@ -285,6 +285,11 @@ const rebuts=()=>{if(!S.acc)return[];const l=[];Object.keys(clubs()).filter(c=>S
 // Quan qui organitza canvia alguna cosa: es desa com es veuria l'avís i es diu a quanta gent arribaria
 const avisa=(c,t,h,p,go,l,ev,sols)=>{const n=sols||others(c).length;if(!n)return'';S.env=[{k:'e'+Date.now(),c,t,h,p,go,l,n,ev,sols:sols?1:0},...S.env].slice(0,20);return`. Avisaríem tot el club: ${plural(n,'persona','persones')}`};
 const nova=(c,b)=>avisa(c,'lec',`Nova lectura a «${club(c).n}»`,`Ara llegim «${raw(b).t}», de ${raw(b).a||'autor desconegut'}.`,'club-'+c,'Ves a la lectura');
+// Respostes a un comentari: un sol nivell i molt curtes, perquè no s'allarguin les discussions
+const RMAX=200;let rs=''; // comentari que s'està responent
+const queden=n=>n==RMAX?`Màxim ${RMAX} caràcters`:n==0?'Has arribat al màxim':n==1?'Et queda 1 caràcter':`Et queden ${n} caràcters`;
+const respostes1=p=>(S.rp[p.id]||[]).map(x=>`<div class="respo"><b>${esc(S.me)}</b><p>${esc(x.t)}</p><button class="txt" data-act="delrp" data-c="${p.id}" data-v="${x.id}" aria-label="Esborra la resposta">Esborra</button></div>`).join('');
+const respon=p=>`<form data-form="rp" data-v="${p.id}" class="stack" style="margin:12px 0"><label for="rp-${p.id}">Resposta breu a ${esc(p.n)}<textarea id="rp-${p.id}" data-max="1" required maxlength="${RMAX}" aria-describedby="rq" style="min-height:84px">${dr('rp-'+p.id)}</textarea></label><p class="s" id="rq">${queden(RMAX-(S.dr['rp-'+p.id]||'').length)}</p><div class="duo"><button class="btn">Publica la resposta</button><button type="button" class="btn l" data-act="rs" data-v="">Cancel·la</button></div></form>`;
 const posts=id=>{const b=bookOf(id),c=club(id);return[...(b==c.b?c.p||[]:[]).map((p,i)=>({n:p[0],a:p[1],t:p[2],id:id+i})),...(S.po[id]||[]).filter(p=>p.b==b).map(p=>({...p,n:S.me,mine:1}))].sort((x,y)=>x.a-y.a)};
 const unit=b=>B[b].u||100,at=(b,n)=>B[b].u?`capítol ${n}`:`${n} %`,prog=b=>S.st[b]=='fet'?unit(b):S.pr[b]||0;
 const where=(b,n)=>!n?'Encara no has començat':B[b].u?`Capítol ${n} de ${B[b].u}`:`${n} % del llibre`;
@@ -377,7 +382,7 @@ club(id,tab='lectura'){
   const pr=prog(b),ps=posts(id).filter(p=>!S.hid[p.id]),t=trams(id),open=ps.filter(p=>seen(id,p.a)||p.mine),shut=ps.filter(p=>!seen(id,p.a)&&!p.mine);
   h=`${S.no[id]?`<section class="sec"><div class="pane"><b>Avís de l'organització</b><p>${esc(S.no[id])}</p></div></section>`:''}
   <section class="side sec stack">${line(b)}<div class="pane">${S.acc?`${cslider(id)}<small>Només veus comentaris fins on has llegit.</small>`:`<p>Entra per marcar fins on has llegit i obrir els comentaris.</p><a class="btn w" style="margin-top:12px" href="#entra" data-act="why" data-v="pr">Entra</a>`}${t?steps(t,tdone(t,pr)):''}</div></section>
-  <section class="sec"><h2>Conversa</h2><div class="list">${open.map(p=>`<div class="msg">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b> <small>${lab(id,p.a)}</small><p>${esc(p.t)}</p>${p.mine&&mostra(id)?`<div class="respo"><b>${esc(others(id)[0])}</b> <small>resposta d’exemple</small><p>${RESP}</p></div>`:''}${p.mine?`<button class="txt" data-act="delpo" data-c="${id}" data-v="${p.id}">Esborra</button>`:`<button class="txt" data-act="li" data-v="${p.id}" aria-pressed="${!!S.li[p.id]}">${S.li[p.id]?"T'agrada":"M'agrada"}</button>`}</div></div>`).join('')||`<p>${S.acc?'Encara no hi ha comentaris fins on has llegit.':'Els comentaris estan tancats perquè no hi trobis espòilers.'}</p>`}</div></section>
+  <section class="sec"><h2>Conversa</h2><div class="list">${open.map(p=>`<div class="msg">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b> <small>${lab(id,p.a)}</small><p>${esc(p.t)}</p>${p.mine&&mostra(id)?`<div class="respo"><b>${esc(others(id)[0])}</b> <small>resposta d’exemple</small><p>${RESP}</p></div>`:''}${respostes1(p)}${rs==p.id&&j?respon(p):`${j?`<button class="txt" id="rb-${p.id}" data-act="rs" data-v="${p.id}" style="margin-right:20px" aria-label="Respon a ${esc(p.n)}">Respon</button>`:''}`}${p.mine?`<button class="txt" data-act="delpo" data-c="${id}" data-v="${p.id}">Esborra</button>`:`<button class="txt" data-act="li" data-v="${p.id}" aria-pressed="${!!S.li[p.id]}">${S.li[p.id]?"T'agrada":"M'agrada"}</button>`}</div></div>`).join('')||`<p>${S.acc?'Encara no hi ha comentaris fins on has llegit.':'Els comentaris estan tancats perquè no hi trobis espòilers.'}</p>`}</div></section>
   ${shut.length?`<section class="sec stack">${shut.map(p=>`<div class="lock">${LOCK}<span><b>Comentari de ${esc(p.n)}</b><br><small>${t?`S'obrirà quan acabis el ${lab(id,p.a)}`:`S'obrirà quan arribis ${al(id,p.a)}`}</small></span></div>`).join('')}</section>`:''}
   <section class="sec">${j?`<form data-form="po" data-c="${id}" class="stack"><label for="po-${id}">El teu comentari<textarea id="po-${id}" required maxlength="500" placeholder="Què t'ha cridat l'atenció?">${dr('po-'+id)}</textarea></label><button class="btn w">Publica'l ${al(id,pr)}</button></form>`:`<button class="btn w" data-act="jo" data-v="${id}">Apunta't per comentar</button>`}</section>`}
  if(tab=='agenda')h=`<section class="sec"><h2>Trobades</h2><div class="list">${events(id).map(e=>`<div class="row" style="align-items:flex-start">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}<br>${plural(e.n+(S.go[e.id]?1:0),'persona hi anirà','persones hi aniran')}</small><br><button class="btn ${S.go[e.id]?'l':''}" style="margin-top:10px" data-act="go" data-v="${e.id}">${S.go[e.id]?'Hi aniràs. Canvia-ho':'Hi aniré'}</button>${S.go[e.id]?'':S.np[e.id]?' <small>Has dit que no pots</small>':` <button class="btn l" style="margin-top:10px" data-act="rsp" data-e="${e.id}" data-v="0">No puc</button>`}${e.was?'<br><small>Ha canviat: cal tornar a confirmar.</small>':''}${cal(e,id)}</div></div>`).join('')||'<p>Encara no hi ha cap trobada convocada.</p>'}</div></section>`;
@@ -412,7 +417,7 @@ trobada(id){const l=events(id),e=l[0],R=e&&respostes(id,e),f=e?R.cap.filter(n=>n
  :`<section class="sec"><p style="margin-bottom:12px">No hi ha cap trobada convocada.</p><a class="btn w" href="#gestio-${id}">Convoca'n una</a></section>`)},
 comentaris(id){const b=bookOf(id),l=posts(id);
  return top('Comentaris',`<p style="margin-top:6px">${esc(club(id).n)} · ${B[b].t}</p>`,['gestio-'+id,'Gestiona el club'])
- +`<section class="sec"><p style="margin-bottom:16px">Si un comentari no hi escau, el pots amagar a la resta del club.</p><div class="list">${l.map(p=>`<div class="msg">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b> <small>${lab(id,p.a)}${S.hid[p.id]?' · Amagat':''}</small>${!seen(id,p.a)&&!p.mine?`<details><summary class="txt">Va més enllà d'on has llegit. Mostra'l</summary><p>${esc(p.t)}</p></details>`:`<p>${esc(p.t)}</p>`}${p.mine?`<button class="txt" data-act="delpo" data-c="${id}" data-v="${p.id}">Esborra</button>`:`<button class="txt" data-act="hid" data-v="${p.id}">${S.hid[p.id]?"Torna'l a mostrar":"Amaga'l"}</button>`}</div></div>`).join('')||'<p>Encara no hi ha comentaris sobre aquesta lectura.</p>'}</div></section>`},
+ +`<section class="sec"><p style="margin-bottom:16px">Si un comentari no hi escau, el pots amagar a la resta del club.</p><div class="list">${l.map(p=>`<div class="msg">${av(p.n)}<div class="grow"><b>${esc(p.n)}</b> <small>${lab(id,p.a)}${S.hid[p.id]?' · Amagat':''}</small>${!seen(id,p.a)&&!p.mine?`<details><summary class="txt">Va més enllà d'on has llegit. Mostra'l</summary><p>${esc(p.t)}</p></details>`:`<p>${esc(p.t)}</p>${respostes1(p)}`}${p.mine?`<button class="txt" data-act="delpo" data-c="${id}" data-v="${p.id}">Esborra</button>`:`<button class="txt" data-act="hid" data-v="${p.id}">${S.hid[p.id]?"Torna'l a mostrar":"Amaga'l"}</button>`}</div></div>`).join('')||'<p>Encara no hi ha comentaris sobre aquesta lectura.</p>'}</div></section>`},
 tancat(id){return top('Només per a qui organitza',`<p style="margin-top:6px">${esc(club(id).n)}</p>`,['club-'+id,'Torna al club'])
  +`<section class="sec stack"><p>Aquesta pantalla només la veu qui organitza el club.</p><button class="btn w" data-act="adm">Ensenya-la en aquesta demostració</button></section>`},
 entra(){
@@ -610,7 +615,7 @@ const tancaPan=torna=>{if(!pan)return;pan=0;panell();if(torna){const b=$('#nav .
 let last='';
 function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location.hash!='#entra')pend={back:'clubs',why:WHY[location.hash.slice(1)]||'Entra per continuar.',jo:''};
  const m=$('#main'),y=m.scrollTop,key=r+x+(lg?.s||''),f=document.activeElement?.id,moved=last&&key!=last;
- if(!['cerca','edicions','afegeix'].includes(r))pk=null;if(r!='trams')ed=null;if(r!='posa')pz='';if(r!='vota')cv='';if(r!='perfil')un=null;m.innerHTML=r=='club'?P.club(x):r=='agenda'||r=='vota'?P.club(x,r):P[r](x);
+ if(!['cerca','edicions','afegeix'].includes(r))pk=null;if(r!='trams')ed=null;if(r!='posa')pz='';if(r!='vota')cv='';if(r!='club')rs='';if(r!='perfil')un=null;m.innerHTML=r=='club'?P.club(x):r=='agenda'||r=='vota'?P.club(x,r):P[r](x);
  if(r=='cerca')loadCat();
  if(desk.matches)cols(m,r);
  $('#nav').innerHTML=`<a class="brand" href="#inici">${mark}Punt de llibre</a>`+Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')+BELL()+TAG();
@@ -619,6 +624,8 @@ let tm;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on')
 const upd=t=>{save();draw();if(t)toast(t)};
 const flip=(o,k)=>{if(o[k])delete o[k];else o[k]=1};
 const A={
+rs:d=>{const a=rs;rs=d.v;if(!rs)delete S.dr['rp-'+a];draw();const e=document.getElementById(rs?'rp-'+rs:'rb-'+a);if(e)e.focus()},
+delrp:d=>{S.rp[d.c]=S.rp[d.c].filter(x=>x.id!=d.v);upd('Resposta esborrada')},
 pan:()=>tancaPan(1),
 wa:d=>{window.open('https://wa.me/'+tel(S.mw)+'?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
 mail:d=>{location.href='mailto:'+encodeURIComponent(S.mm).replace('%40','@')+'?subject='+encodeURIComponent('Reserva: '+raw(d.v).t)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
@@ -632,7 +639,7 @@ rsp:d=>{const si=d.v=='1';delete S.go[d.e];delete S.np[d.e];(si?S.go:S.np)[d.e]=
 go:d=>{delete S.np[d.v];flip(S.go,d.v);upd(S.go[d.v]?'T’hi esperem':'Has anul·lat l’assistència')},
 vo:d=>{const m=S.vo[d.c];S.vo[d.c]=d.v;cv='';upd(!m?'Vot desat':m==d.v?'El vot queda igual':'Vot canviat')},cvo:d=>{cv=cv==d.v?'':d.v;draw()},li:d=>{flip(S.li,d.v);upd()},
 delrv:d=>{S.rv=S.rv.filter(r=>r.id!=d.v);upd('Ressenya esborrada')},
-delpo:d=>{S.po[d.c]=S.po[d.c].filter(r=>r.id!=d.v);upd('Comentari esborrat')},
+delpo:d=>{S.po[d.c]=S.po[d.c].filter(r=>r.id!=d.v);delete S.rp[d.v];upd('Comentari esborrat')},
 ios:()=>toast('Simulació: a l’app definitiva es desaria al calendari de l’iPhone'),
 adm:()=>{S.adm=S.adm?0:1;upd(S.adm?'Ara veus tots els clubs com qui els organitza':'Has tornat a la vista normal')},
 co:d=>{flip(S.co,d.v);upd(S.co[d.v]?'Ja pot organitzar el club':'Li has tret el permís')},
@@ -667,6 +674,7 @@ reset:()=>{S=fresh();syncB();pk=null;os={};q='';gen='Tots';shelf='ara';save();lo
 const val=i=>document.getElementById(i).value.trim();
 const F={
 rv:d=>{const t=val('rv-'+d.b);if(!t)return;keep(d.b);S.rv.unshift({id:Date.now(),b:d.b,t,r:S.ra[d.b]||0,sp:$('[name=sp]').checked});return'Ressenya publicada'},
+rp:d=>{const t=val('rp-'+d.v).replace(/\s*\n\s*/g,' ').slice(0,RMAX);if(!t)return;(S.rp[d.v]=S.rp[d.v]||[]).push({id:Date.now(),t});rs='';return'Resposta publicada'},
 po:d=>{const t=val('po-'+d.c),b=bookOf(d.c);if(!t)return;(S.po[d.c]??=[]).push({id:Date.now(),b,a:prog(b),t});return'Comentari publicat'},
 ev:d=>{(S.ev[d.c]??=[]).push({id:'e'+Date.now(),t:val('ev-t'),d:val('ev-d'),h:val('ev-h'),p:val('ev-p')});location.hash='agenda-'+d.c;const e=S.ev[d.c][S.ev[d.c].length-1];return'Trobada convocada'+avisa(d.c,'canvi',`Nova trobada de «${club(d.c).n}»`,`${e.t}. Serà ${quan(e)}`,'agenda-'+d.c,'Mira la trobada',e.id)},
 en1:()=>{lg={s:2,nou:lg.nou,code:newCode(),err:''};draw()},
@@ -701,6 +709,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.tram){document.getElementById('lt-'+t.dataset.tram).textContent=twhere(trams(t.dataset.tram),+t.value);return}
  if('name' in t.dataset){const er=document.getElementById(t.id+'-e');if(er){er.parentNode.removeChild(er);t.removeAttribute('aria-invalid')}const a=document.getElementById('pv-n');if(a){a.textContent=clean(t.value)||'El teu nom';$('#pv-a').innerHTML=av(clean(t.value)||'?')}return}
  if(t.dataset.ed){ed.l[t.dataset.i][t.dataset.ed]=t.value;return}
+ if(t.dataset.max)$('#rq').textContent=queden(RMAX-t.value.length);
  if(t.id=='q'){q=t.value;suggest();return}
  if(t.matches('textarea,input:not([type=checkbox])')&&t.id){if(!/^(e[dn]-|af-f)/.test(t.id)){S.dr[t.id]=t.value;save()}}});
 document.addEventListener('change',e=>{const c=e.target.dataset.tram,b=c?bookOf(c):e.target.dataset.prog;if(!b)return;const n=+e.target.value,v=c?(n?trams(c)[n-1].p:0):n,was=prog(b);S.pr[b]=v;
