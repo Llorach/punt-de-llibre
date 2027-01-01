@@ -95,7 +95,15 @@ textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textar
 .dret{display:flex;align-items:center}.bell{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:6px}.bell svg{width:24px!important;height:24px!important;margin:0!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.bell b{position:absolute;top:3px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--sun);color:#2a0a17;font-size:12px;line-height:19px;text-align:center}nav .bell{display:none}
 .avis{display:block}.avis b.nou::before{content:'';display:inline-block;width:9px;height:9px;border-radius:5px;background:var(--link);margin:0 8px 1px 0}.avis .gls{margin-left:0}.avis a.txt{text-decoration:none}.chk{line-height:1.3}
 .carta{border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:640px}.carta>*{padding:16px}.carta>*+*{border-top:1px solid var(--line)}.carta p+p{margin-top:10px}
+.resp{list-style:none;display:flex;flex-wrap:wrap;margin:10px 0 14px}.resp li{margin-right:20px}.resp b{font-size:20px}
 .respo{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--line)}
+#pan .vel{position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(42,10,23,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:surt .2s}
+#pan .plat{position:fixed;top:0;right:0;bottom:0;z-index:6;width:440px;max-width:100%;display:flex;flex-direction:column;background:var(--bg);box-shadow:-12px 0 40px rgba(42,10,23,.3);animation:entra .22s ease-out}
+.pcap{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 16px 14px 28px;border-bottom:1px solid var(--line)}.pcap h2{outline:0}
+.tanca{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:none}.tanca:hover{background:var(--pink)}.tanca svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#pan .pcos{flex:1 1 0%;overflow-y:auto;padding-bottom:28px}#pan .sec{padding:22px 28px 0}#toast{z-index:7}
+@keyframes entra{from{transform:translateX(100%)}to{transform:none}}@keyframes surt{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#pan .vel,#pan .plat{animation:none}}
 /* ordinador: menú a dalt i dues columnes */
 @media(min-width:960px){
 .desk{display:block}
@@ -127,6 +135,7 @@ a.tag{margin-left:auto;text-decoration:none;padding:9px 12px 7px}
 <div class="phone"><div id="app">
 <main id="main"><p style="padding:24px">S’està obrint la maqueta…</p></main>
 <nav id="nav" aria-label="Seccions"></nav>
+<div id="pan"></div>
 <div id="toast" role="status"></div>
 </div></div>
 </div>
@@ -169,19 +178,19 @@ tirant:{t:'Tirant lo Blanc',a:'Joanot Martorell',y:1490,g:'Clàssics',c:['Tirant
  art:'<path d="M60 74q20 12 40 10 2 58-40 86-42-28-40-86 20 2 40-10z" fill="#fff"/><path d="M60 74q20 12 40 10 2 58-40 86z" fill="#ffd34f"/><path d="M57 88h6v18h14v6H63v38h-6v-38H43v-6h14z" fill="#2a0a17"/>'}
 };
 const CL={
-novella:{n:'Club de novel·la',k:'shop',b:'solitud',m:23,d:'Una novel·la catalana cada mes, amb trobada presencial.',go:14,
+novella:{n:'Club de novel·la',k:'shop',b:'solitud',m:23,d:'Una novel·la catalana cada mes, amb trobada presencial.',go:14,np:3,
  p:[['Berta',1,"La pujada del principi m'ha deixat sense alè. Ja noto que la muntanya serà un personatge més."],['Oriol',3,"Quina llengua! Vaig apuntant paraules que no havia sentit mai. Algú més en fa una llista?"],['Carme',6,"Les rondalles del pastor m'han agradat molt. Les llegiria en veu alta a la trobada."],['Oriol',11,"A partir d'aquí la lectura se m'ha fet més fosca. Vosaltres també ho heu notat?"],['Berta',18,"Acabat. Ara entenc el títol d'una altra manera, en parlem dijous."]],
  v:[['mirall',8],['tartera',6],['incerta',4]]},
-tertulia:{n:'Tertúlia de clàssics',k:'lib',b:'diamant',m:17,d:"Rellegim els llibres que ens van fer llegir a l'institut.",go:9,
+tertulia:{n:'Tertúlia de clàssics',k:'lib',b:'diamant',m:17,d:"Rellegim els llibres que ens van fer llegir a l'institut.",go:9,np:2,
  p:[['Montse',1,"El ball a la plaça és un començament rodó. Se sent la música."],['Pau',9,"M'agrada com la veu de la Colometa ho diu tot sense dir-ho."],['Montse',30,"He hagut de parar una estona abans de continuar."]],
  v:[['bearn',5],['febre',5],['tirant',3]]},
-fantastic:{n:'Nit de fantàstic',k:'lib',b:'pell',m:12,d:'Terror, fantasia i ciència-ficció en català.',go:7,
+fantastic:{n:'Nit de fantàstic',k:'lib',b:'pell',m:12,d:'Terror, fantasia i ciència-ficció en català.',go:7,np:1,
  p:[['Nil',10,"L'illa ja fa por abans que passi res."],['Aina',45,"No me n'he pogut anar a dormir fins a acabar aquesta part."]],
  v:[['muntanya',6],['tirant',4],['mirall',2]]},
-amics:{n:'Dijous de lletres',k:'',b:'muntanya',m:6,d:"Un grup d'amics que es troba a casa d'algú i porta sopar.",go:5,
+amics:{n:'Dijous de lletres',k:'',b:'muntanya',m:6,d:"Un grup d'amics que es troba a casa d'algú i porta sopar.",go:3,np:1,
  p:[['Jan',15,"El capítol dels núvols! No m'ho esperava gens."],['Laia',60,"Aquest canvi de veu m'ha tocat molt."]],
  v:[['quadern',2],['terra',2],['tartera',1]]},
-dietari:{n:'Cercle de dietaris',k:'',b:'quadern',m:8,d:'Llegim diaris i memòries, que sovint no tenen capítols.',go:6,
+dietari:{n:'Cercle de dietaris',k:'',b:'quadern',m:8,d:'Llegim diaris i memòries, que sovint no tenen capítols.',go:4,np:1,
  // trams de lectura: t = on acaba, p = percentatge aproximat (d'exemple)
  tr:[{t:"Fins a l'estiu del 1918",p:22},{t:'Fins que deixa Palafrugell per Barcelona',p:50},{t:"Fins a l'estiu del 1919",p:78},{t:"Fins a l'última entrada, el novembre del 1919",p:100}],
  p:[['Mireia',8,"M'ha sorprès que un diari tan llarg comenci el dia que l'autor fa vint-i-un anys."],['Joan',35,"Els retrats de la gent del poble em fan riure i pensar alhora."],['Mireia',64,"A Barcelona li canvia el to. Vosaltres també ho heu notat?"],['Joan',100,"Acabat! Ara tinc ganes de començar un diari jo."]],
@@ -193,7 +202,7 @@ const RV={solitud:[['Carme',5,"Cal entrar-hi a poc a poc, però quan hi ets el p
 const KEY='punt-de-llibre-1';
 const NOAV=()=>({np:{},pf:{},pfx:0,rd:{},env:[]}); // avisos: preferències, llegits i enviats als clubs propis
 const NOESP=()=>({ms:'',mm:'',mw:'',ml:''}); // llibreria (nom, correu, WhatsApp) i biblioteca de cada persona
-const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',pell:'vull',diamant:'fet',tartera:'fet',quadern:'ara'},pr:{solitud:4,muntanya:35,quadern:22},ra:{diamant:5,tartera:4,quadern:4},rv:[],jo:{novella:1,amics:1,dietari:1},go:{},vo:{},po:{},li:{},ev:{},no:{},cb:{},made:{},bd:{},ov:{},hid:{},co:{},adm:0,tr:{},v:2,acc:1,nou:0,box:null,bk:{},re:{},dr:{},shop:"Llibreria d'exemple",lib:"Biblioteca d'exemple",me:'Núria',vis:{},pv:{},np:{},pf:{},pfx:0,rd:{},env:[],...NOESP()});
+const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',pell:'vull',diamant:'fet',tartera:'fet',quadern:'ara'},pr:{solitud:4,muntanya:35,quadern:22},ra:{diamant:5,tartera:4,quadern:4},rv:[],jo:{novella:1,amics:1,dietari:1},go:{},vo:{},po:{},li:{},ev:{},no:{},cb:{},made:{},bd:{},ov:{},hid:{},co:{},adm:0,tr:{},v:2,acc:1,nou:0,box:null,bk:{},re:{},dr:{},shop:"Llibreria d'exemple",lib:"Biblioteca d'exemple",me:'Núria',rm:{},vis:{},pv:{},np:{},pf:{},pfx:0,rd:{},env:[],...NOESP()});
 let S=fresh();
 const load=d=>{if(d&&typeof d=='object')S={...fresh(),...d};if(S.me=='Mar')S.me='Núria';if(d&&typeof d=='object'&&!d.v){S.v=2;S.jo.dietari=1;if(S.st.quadern=='fet'&&!S.pr.quadern){S.st.quadern='ara';S.pr.quadern=22}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
@@ -232,7 +241,7 @@ const bookOf=id=>[S.cb[id],club(id).b].find(b=>b&&Object.hasOwn(B,b))||'solitud'
 const base={novella:[4,12,'19:00'],tertulia:[2,16,'18:30'],fantastic:[5,20,'20:00'],amics:[4,7,'21:00'],dietari:[3,9,'19:30']};
 // La data d'exemple es fixa el primer cop, perquè coincideixi amb la que algú s'hagi desat al calendari
 const pin=id=>{const d=S.ov[id+'0']?.d||S.bd[id];if(!d||d<iso(new Date())){S.bd[id]=next(base[id][0],base[id][1]);delete S.ov[id+'0'];save()}return S.bd[id]};
-const events=id=>[...(base[id]?[{id:id+'0',t:'Trobada del club',d:pin(id),h:base[id][2],p:place(club(id)),n:club(id).go,...S.ov[id+'0']}].filter(e=>!e.x):[]),...(S.ev[id]||[]).filter(e=>day(e.d)>=new Date(new Date().setHours(0,0,0,0))).map(e=>({...e,n:0}))].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+const events=id=>[...(base[id]?[{id:id+'0',t:'Trobada del club',d:pin(id),h:base[id][2],p:place(club(id)),n:club(id).go,no:club(id).np||0,...S.ov[id+'0']}].filter(e=>!e.x):[]),...(S.ev[id]||[]).filter(e=>day(e.d)>=new Date(new Date().setHours(0,0,0,0))).map(e=>({...e,n:0}))].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
 const gcal=(e,c)=>{const a=day(e.d),[h,m]=e.h.split(':').map(Number);a.setHours(h,m);const z=new Date(a);z.setMinutes(m+90);
  const f=d=>iso(d).replaceAll('-','')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`[Exemple] ${e.t}: ${club(c).n}`,dates:f(a)+'/'+f(z),ctz:'Europe/Madrid',location:place(club(c))==e.p?e.p+' (exemple)':e.p,details:`Trobada inventada, creada amb un prototip. No és una cita real i cap entitat hi participa.\n\nLectura: ${[raw(bookOf(c)).t,raw(bookOf(c)).a].filter(Boolean).join(', ')}`})};
@@ -243,6 +252,8 @@ const count=id=>club(id).m+(S.jo[id]?1:0)-(CL_IN[id]||0);
 const POOL=['Berta','Oriol','Carme','Jordi','Mireia','Pau','Anna','Ferran','Roser','Martí','Glòria','Arnau','Neus','Josep','Clara','Quim','Teresa','Biel','Elisenda','Ramon','Marta','Albert','Judit','Lluís'];
 const others=id=>{const c=club(id);return[...new Set([...(c.p||[]).map(p=>p[0]),...POOL])].slice(0,c.m-(CL_IN[id]||0))};
 const goers=(id,e)=>[...others(id).slice(0,e.n),...(S.go[e.id]?[0]:[])]; // 0 = tu
+// Respostes a una trobada, en tres grups: hi van, no poden i no han contestat
+const respostes=(id,e)=>{const si=goers(id,e),no=[...others(id).slice(e.n,e.n+(e.no||0)),...(S.np[e.id]?[0]:[])];return{si,no,cap:[...(S.jo[id]?[0]:[]),...others(id)].filter(n=>!si.includes(n)&&!no.includes(n))}};
 const meus=()=>Object.keys(clubs()).filter(org); // clubs que la persona pot gestionar
 // Votació: les propostes d'exemple i les que hi ha afegit qui organitza (S.pv), sense la lectura d'ara
 const cands=id=>[...(club(id).v||[]),...(S.pv[id]||[]).filter(b=>Object.hasOwn(B,b)).map(b=>[b,0])].filter((x,i,l)=>x[0]!=bookOf(id)&&l.findIndex(y=>y[0]==x[0])==i);
@@ -255,7 +266,7 @@ const abans=(d,n)=>{const x=day(d);x.setDate(x.getDate()-n);return iso(x)};
 const quan=e=>`${dia(e.d)}, a les ${e.h}. Lloc: ${e.p}.`;
 const RESP='Hi estic d’acord! En parlem a la trobada?';
 // Resposta a una trobada: S.go hi va, S.np no pot
-const rsvp=(id,viu)=>viu?`${S.go[id]||S.np[id]?`<p role="status"><b>${S.go[id]?'✓ Has dit que hi aniràs.':'Has dit que no pots.'}</b></p>`:''}<div class="duo" style="margin-top:12px">${S.go[id]?'':`<button class="btn" data-act="rsp" data-e="${id}" data-v="1">Hi aniré</button>`}${S.np[id]?'':`<button class="btn l" data-act="rsp" data-e="${id}" data-v="0">No puc</button>`}</div>`
+const rsvp=id=>id?`${S.go[id]||S.np[id]?`<p role="status"><b>${S.go[id]?'✓ Has dit que hi aniràs.':'Has dit que no pots.'}</b></p>`:''}<div class="duo" style="margin-top:12px">${S.go[id]?'':`<button class="btn" data-act="rsp" data-e="${id}" data-v="1">Hi aniré</button>`}${S.np[id]?'':`<button class="btn l" data-act="rsp" data-e="${id}" data-v="0">No puc</button>`}</div>`
  :'<div class="duo" style="margin-top:12px"><span class="btn">Hi aniré</span><span class="btn l">No puc</span></div>';
 const avis=(t,c)=>{const n=`«${club(c).n}»`,e=events(c)[0],b=raw(bookOf(c)).t,a={k:t+'-'+c,c,t:t=='vot'?'lec':t};
  if(t=='canvi'){if(!e)return null;const[h,m]=e.h.split(':').map(Number),v=m<30?h-1+':'+('0'+(m+30)).slice(-2):h+':'+('0'+(m-30)).slice(-2);return{...a,h:`Canvi d’hora a ${n}`,p:`La trobada de ${dia(e.d)}, passa de les ${v} a les ${e.h}. Lloc: ${e.p}.`,ev:e.id,go:'agenda-'+c,l:'Mira la trobada'}}
@@ -272,7 +283,7 @@ const rebuts=()=>{if(!S.acc)return[];const l=[];Object.keys(clubs()).filter(c=>S
   if(c=='novella'&&!own(c)&&!S.ov[c+'0'])l.push(avis('canvi',c));
   if(mostra(c)&&!own(c))l.push(avis('vot',c))});return l.filter(Boolean)};
 // Quan qui organitza canvia alguna cosa: es desa com es veuria l'avís i es diu a quanta gent arribaria
-const avisa=(c,t,h,p,go,l,ev)=>{const n=others(c).length;if(!n)return'';S.env=[{k:'e'+Date.now(),c,t,h,p,go,l,n,ev},...S.env].slice(0,20);return`. Avisaríem tot el club: ${plural(n,'persona','persones')}`};
+const avisa=(c,t,h,p,go,l,ev,sols)=>{const n=sols||others(c).length;if(!n)return'';S.env=[{k:'e'+Date.now(),c,t,h,p,go,l,n,ev,sols:sols?1:0},...S.env].slice(0,20);return`. Avisaríem tot el club: ${plural(n,'persona','persones')}`};
 const nova=(c,b)=>avisa(c,'lec',`Nova lectura a «${club(c).n}»`,`Ara llegim «${raw(b).t}», de ${raw(b).a||'autor desconegut'}.`,'club-'+c,'Ves a la lectura');
 const posts=id=>{const b=bookOf(id),c=club(id);return[...(b==c.b?c.p||[]:[]).map((p,i)=>({n:p[0],a:p[1],t:p[2],id:id+i})),...(S.po[id]||[]).filter(p=>p.b==b).map(p=>({...p,n:S.me,mine:1}))].sort((x,y)=>x.a-y.a)};
 const unit=b=>B[b].u||100,at=(b,n)=>B[b].u?`capítol ${n}`:`${n} %`,prog=b=>S.st[b]=='fet'?unit(b):S.pr[b]||0;
@@ -374,9 +385,9 @@ club(id,tab='lectura'){
   h=v.length?`<section class="sec stack"><h2>Què llegim després?</h2><p>${!my?'Un vot per persona. Veuràs el resultat quan hagis votat.':cv==id?'Tria un altre llibre. El vot que tenies es traurà.':`Ja has votat. De moment hi ha ${plural(tot,'vot','vots')}.`}</p>${v.map(([k,n])=>{const x=n+(my==k?1:0),pc=Math.round(x/tot*100);const fix=my&&cv!=id,tg=fix?'div':'button';return`<${tg} class="vote${fix&&my==k?' meu':''}"${fix?'':` data-act="vo" data-c="${id}" data-v="${k}" aria-pressed="${my==k}"`}><span>${cov(k)}<span class="grow"><b>${B[k].t}</b><br><small>${B[k].a}</small>${my==k?'<br><b class="s">✓ El teu vot</b>':''}${my?`<span class="bar2"><i style="width:${pc}%"></i></span><small>${plural(x,'vot','vots')}, ${pc} %</small>`:''}</span></span></${tg}>`}).join('')}${!my?'':`<button class="btn l" data-act="cvo" data-v="${id}">${cv==id?'Deixa el vot com està':'Canvia el meu vot'}</button>`}<p class="s">Amb el mateix sistema es podrien votar i comentar els finalistes d'un premi dels lectors.</p></section>`:'<section class="sec"><p>Aquest club encara no té cap votació oberta.</p></section>'}
  return top(esc(c.n),`<p style="margin-top:6px">${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${org(id)?'<span class="tag" style="display:inline-block;margin-top:10px">Organitzes aquest club</span>':''}<p class="s" style="margin-top:6px">${esc(c.d)}</p>${desk.matches&&org(id)?`<a class="btn y" style="margin-top:16px" href="#gestio-${id}">Gestiona el club</a>`:''}${j?'':`<button class="btn y" style="margin-top:14px" data-act="jo" data-v="${id}">Apunta't al club</button>`}`,['clubs','Clubs'])
  +`<div class="sec" style="padding-top:16px"><div class="seg" role="group" aria-label="Apartats del club">${[['lectura','Lectura','club'],['agenda','Trobades','agenda'],['vota','Votació','vota']].map(([k,n,r])=>`<button data-act="nav" data-v="${r}-${id}" aria-pressed="${k==tab}">${n}</button>`).join('')}</div></div>${h}<section class="side sec">${org(id)?desk.matches?'':`<a class="btn l w" href="#gestio-${id}">Gestiona el club</a>`:desk.matches?`<div class="stack"><p>${S.acc?`L’organitza ${c.k?esc(place(c)):'un altre membre'}. Per això no tens el botó de gestionar-lo.`:'Si organitzes aquest club, entra per gestionar-lo.'}</p>${S.acc?'<button class="btn l w" data-act="adm">Mira’l com qui l’organitza</button>':'<a class="btn l w" href="#entra">Entra amb el teu compte</a>'}</div>`:''}${j&&!own(id)?`<button class="txt" data-act="jo" data-v="${id}">Surt del club</button>`:''}</section>`},
-gestio(id){const c=club(id),e=events(id)[0],b=bookOf(id);
+gestio(id){const c=club(id),e=events(id)[0],b=bookOf(id),R=e&&respostes(id,e);
  return top('Gestiona el club',`<p style="margin-top:6px">${esc(c.n)} · ${esc(place(c))}</p><p class="s">Pantalla de qui organitza el club.</p>`,['club-'+id,'Torna al club'])
- +`<section class="sec"><div class="nums tiles"><a href="#membres-${id}"><b>${count(id)}</b><small>${count(id)==1?'membre':'membres'}</small></a><a href="#trobada-${id}"><b>${e?goers(id,e).length:0}</b><small>a la propera trobada</small></a><a href="#comentaris-${id}"><b>${posts(id).length}</b><small>${posts(id).length==1?'comentari':'comentaris'}</small></a></div></section>
+ +`<section class="sec"><div class="nums tiles"><a href="#membres-${id}"><b>${count(id)}</b><small>${count(id)==1?'membre':'membres'}</small></a><a href="#trobada-${id}"><b>${e?goers(id,e).length:0}</b><small>a la propera trobada</small></a><a href="#comentaris-${id}"><b>${posts(id).length}</b><small>${posts(id).length==1?'comentari':'comentaris'}</small></a></div></section>${e?`<section class="sec"><h2>Respostes a la trobada</h2><p>${dia(e.d)}, a les ${e.h}</p><ul class="resp"><li><b>${R.si.length}</b> ${R.si.length==1?'hi va':'hi van'}</li><li><b>${R.no.length}</b> ${R.no.length==1?'no pot':'no poden'}</li><li><b>${R.cap.length}</b> ${R.cap.length==1?'no ha contestat':'no han contestat'}</li></ul><a class="btn l w" href="#trobada-${id}">Mira qui ha respost què</a></section>`:''}
  <section class="sec"><form data-form="ev" data-c="${id}" class="stack"><h2>Convoca una trobada</h2><label for="ev-t">Títol<input id="ev-t" required maxlength="60" value="${dr('ev-t')||'Trobada del club'}"></label><div class="row"><label for="ev-d" class="grow">Dia<input id="ev-d" type="date" required min="${iso(new Date())}" value="${dr('ev-d')||next(4,35)}"></label><label for="ev-h">Hora<input id="ev-h" type="time" required value="${dr('ev-h')||'19:00'}"></label></div><label for="ev-p">Lloc<input id="ev-p" required maxlength="60" value="${dr('ev-p')||esc(place(c))}"></label><button class="btn w">Convoca-la</button></form></section>
  <section class="side sec"><form data-form="no" data-c="${id}" class="stack"><h2>Avís per als membres</h2><label for="no-t">Text<textarea id="no-t" maxlength="240" placeholder="Aquest mes ens trobem una setmana més tard.">${dr('no-t')||esc(S.no[id]||'')}</textarea></label><button class="btn w">${S.no[id]?"Actualitza l'avís":"Publica l'avís"}</button></form></section>
  <section class="sec"><form data-form="cb" data-c="${id}" class="stack"><h2>Lectura del mes</h2><label for="cb-b">Llibre<select id="cb-b">${triats().map(k=>`<option value="${k}"${k==b?' selected':''}>${B[k].t}</option>`).join('')}</select></label><button class="btn w">Canvia la lectura</button><button type="button" class="btn l w" data-act="pick" data-c="${id}">Busca un altre llibre</button></form></section>
@@ -387,15 +398,15 @@ trams(id){const t=trams(id),h=top('Trams de lectura',`<p style="margin-top:6px">
  return h+`<section class="sec"><p>Digues on acaba cada tram amb una frase que tothom reconegui, sigui quina sigui l'edició. El percentatge pot ser aproximat.</p></section>
  <section class="sec"><form data-form="tr" class="stack">${ed.l.map((x,i,l)=>{const z=i==l.length-1;return`<fieldset class="tf"><legend>Tram ${i+1}</legend><div class="row" style="align-items:flex-end"><label for="tt-${i}" class="grow">On acaba<input id="tt-${i}" data-ed="t" data-i="${i}" maxlength="70" value="${esc(x.t)}" placeholder="${z?'Fins al final':'Fins que…'}"></label><label for="tp-${i}" style="width:86px">%<input id="tp-${i}" data-ed="p" data-i="${i}" type="number" inputmode="numeric" min="1" max="${z?100:99}" required value="${x.p}"${z?' readonly':''}></label></div>${z?'':`<button type="button" class="txt" data-act="tdel" data-v="${i}" aria-label="Treu el tram ${i+1}">Treu aquest tram</button>`}</fieldset>`}).join('')}
  ${ed.l.length<12?'<button type="button" class="btn l w" data-act="tadd">Afegeix un tram</button>':''}<button class="btn w">Desa els trams</button><button type="button" class="txt" data-act="tq">Torna a quatre trams iguals</button></form><p class="s">Els comentaris es recol·loquen sols quan canvies els trams.</p></section>`},
-membres(id){const e=events(id)[0],g=e?goers(id,e):[];
+membres(id){const e=events(id)[0],R=e&&respostes(id,e);
  return top('Membres',`<p style="margin-top:6px">${esc(club(id).n)} · ${plural(count(id),'persona','persones')}</p>`,['gestio-'+id,'Gestiona el club'])
- +`<section class="sec"><p style="margin-bottom:16px">Pots donar permís a altres persones perquè t'ajudin a organitzar el club.</p><div class="list">${[...(S.jo[id]?[0]:[]),...others(id)].map((n,i,l)=>{const k=id+'/'+n,lead=!n?org(id):!own(id)&&n==others(id)[0],co=S.co[k];return`<div class="row">${av(n||S.me)}<span class="grow"><b>${esc(n||S.me)}${n?'':' (tu)'}</b><br><small>${[lead||co?'Organitza':'',e?(g.includes(n)?'Vindrà a la trobada':'Encara no ha confirmat'):''].filter(Boolean).join(' · ')}</small></span>${n&&!lead?`<button class="btn l" style="font-size:14px;padding:8px 12px 6px" data-act="co" data-v="${esc(k)}" aria-label="${co?'Treu el permís a':'Dona permís a'} ${esc(n)}">${co?'Treu permís':'Dona permís'}</button>`:''}</div>`}).join('')||'<p>Encara no hi ha ningú.</p>'}</div></section>`},
-trobada(id){const l=events(id),e=l[0],g=e?goers(id,e):[],no=e?[...(S.jo[id]?[0]:[]),...others(id)].filter(n=>!g.includes(n)):[];
- const names=a=>`<ul class="ppl">${a.map(n=>`<li>${av(n||S.me)}${esc(n||S.me)}${n?'':' (tu)'}</li>`).join('')}</ul>`;
+ +`<section class="sec"><p style="margin-bottom:16px">Pots donar permís a altres persones perquè t'ajudin a organitzar el club.</p><div class="list">${[...(S.jo[id]?[0]:[]),...others(id)].map((n,i,l)=>{const k=id+'/'+n,lead=!n?org(id):!own(id)&&n==others(id)[0],co=S.co[k];return`<div class="row">${av(n||S.me)}<span class="grow"><b>${esc(n||S.me)}${n?'':' (tu)'}</b><br><small>${[lead||co?'Organitza':'',e?(R.si.includes(n)?'Vindrà a la trobada':R.no.includes(n)?'No pot venir':'Encara no ha contestat'):''].filter(Boolean).join(' · ')}</small></span>${n&&!lead?`<button class="btn l" style="font-size:14px;padding:8px 12px 6px" data-act="co" data-v="${esc(k)}" aria-label="${co?'Treu el permís a':'Dona permís a'} ${esc(n)}">${co?'Treu permís':'Dona permís'}</button>`:''}</div>`}).join('')||'<p>Encara no hi ha ningú.</p>'}</div></section>`},
+trobada(id){const l=events(id),e=l[0],R=e&&respostes(id,e),f=e?R.cap.filter(n=>n).length:0;
+ const grup=(t,a,buit,x='')=>`<section class="sec"><h2>${t} (${a.length})</h2>${a.length?`<ul class="ppl">${a.map(n=>`<li>${av(n||S.me)}${esc(n||S.me)}${n?'':' (tu)'}</li>`).join('')}</ul>`:`<p>${buit}</p>`}${x}</section>`;
  return top('Propera trobada',`<p style="margin-top:6px">${esc(club(id).n)}</p>`,['gestio-'+id,'Gestiona el club'])
- +(e?`<section class="sec"><div class="row">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}</small></div></div></section>
- <section class="sec"><h2>${plural(g.length,'persona vindrà','persones vindran')}</h2>${g.length?names(g):'<p>Encara no ho ha confirmat ningú.</p>'}${e.was?`<p class="s" style="margin-top:10px">Abans del canvi, ${plural(e.was,'persona havia dit que hi aniria','persones havien dit que hi anirien')}. Hem demanat a tot el club que ho torni a confirmar.</p>`:''}</section>
- ${no.length?`<section class="sec"><details><summary class="txt">${plural(no.length,'persona no ha confirmat','persones no han confirmat')}</summary>${names(no)}</details></section>`:''}
+ +(e?`<section class="sec"><div class="row">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}</small></div></div>${e.was?`<p class="s" style="margin-top:14px">Abans del canvi, ${plural(e.was,'persona havia dit que hi aniria','persones havien dit que hi anirien')}. Hem demanat a tot el club que ho torni a confirmar.</p>`:''}</section>
+ ${grup('Hi van',R.si,'Encara no ho ha confirmat ningú.')}${grup('No poden',R.no,'De moment, ningú.')}
+ ${grup('No han contestat',R.cap,'Ha contestat tothom.',!f?'':S.rm[e.id]?'<p style="margin-top:12px"><b>✓ Ja els ho has recordat.</b></p><a class="txt" style="display:inline-block" href="#avisos">Mira el recordatori</a>':`<button class="btn" style="margin-top:14px" data-act="recorda" data-c="${id}">${f==1?'Recorda-ho a qui falta':`Recorda-ho a les ${f} persones que falten`}</button>`)}
  <section class="side sec"><form data-form="ed" data-c="${id}" data-e="${e.id}" class="stack"><h2>Canvia la trobada</h2><div class="row"><label for="ed-d" class="grow">Dia<input id="ed-d" type="date" required min="${iso(new Date())}" value="${e.d}"></label><label for="ed-h">Hora<input id="ed-h" type="time" required value="${e.h}"></label></div><label for="ed-p">Lloc<input id="ed-p" required maxlength="60" value="${esc(e.p)}"></label><p class="s">Si canvies el dia, l’hora o el lloc, avisarem tot el club i cadascú tornarà a dir si hi va.</p><button class="btn w">Desa els canvis</button><button type="button" class="txt" data-act="xev" data-c="${id}" data-v="${e.id}">Anul·la la trobada</button></form></section>`
  +(l.length>1?`<section class="sec"><h2>Més endavant</h2><div class="list">${l.slice(1).map(x=>`<div class="row">${dbox(x.d)}<span class="grow"><b>${esc(x.t)}</b><br><small>${DI[day(x.d).getDay()]}, ${x.h} h · ${esc(x.p)}</small></span></div>`).join('')}</div></section>`:'')
  :`<section class="sec"><p style="margin-bottom:12px">No hi ha cap trobada convocada.</p><a class="btn w" href="#gestio-${id}">Convoca'n una</a></section>`)},
@@ -425,11 +436,7 @@ posa(b){const l=meus(),T=B[b].t;
  +`<section class="sec">${l.length?`<div class="list">${l.map(i=>{const c=club(i),a=bookOf(i),hi=(c.v||[]).some(x=>x[0]==b),pr=(S.pv[i]||[]).includes(b);return`<div class="stack"><h2>${esc(c.n)}</h2>${a==b?`<p>Ja és la lectura d’ara.</p><a class="btn l" href="#club-${i}">Ves al club</a>`
   :pz==i?`<div class="pane"><p><b>Vols canviar la lectura?</b></p><p style="margin-top:6px">Ara llegiu «${B[a].t}». Els comentaris d’aquell llibre deixaran de sortir, però tornaran si hi torneu.</p><button class="btn w" id="pz-si" style="margin-top:12px" data-act="lecsi" data-c="${i}" data-b="${b}">Sí, canvia la lectura</button><button class="txt" style="display:block" data-act="lecno">No, deixa-ho com està</button></div>`
   :`<p>Ara llegiu «${B[a].t}».</p><div class="duo"><button class="btn" data-act="lec" data-c="${i}">Fes-lo lectura del mes</button>${hi?'<p class="s">Ja és a la votació.</p>':`<button class="btn l" id="pr-${i}" data-act="prop" data-c="${i}" data-b="${b}">${pr?'Treu-lo de la votació':'Proposa’l a la votació'}</button>`}</div>${hi||pr?`<a class="txt" style="display:inline-block" href="#vota-${i}">Mira la votació</a>`:''}`}</div>`}).join('')}</div>`:'<p style="margin-bottom:12px">Encara no organitzes cap club.</p><a class="btn w" href="#crea">Crea un club</a>'}</section>`},
-avisos(){const l=rebuts(),nous=l.some(a=>!S.rd[a.k]),cap=(a,m)=>`<div class="avis"><b class="${m&&!S.rd[a.k]?'nou':''}">${esc(a.h)}</b><p>${esc(a.p)}</p>${m&&a.ev?rsvp(a.ev,1):''}${m?'':`<small>Arribaria a tot el club (${plural(a.n,'persona','persones')}), menys a qui ho tingui desactivat.</small>`}<div class="gls">${m?`<button class="txt" data-act="obre" data-v="${a.k}" data-go="${a.go}">${a.l}</button>`:''}${!m||vol(a.c,a.t)?`<a class="txt" href="#correu-${m?a.k:'env-'+a.k}">Mira el correu</a>`:'<small style="align-self:center">Només dins la web</small>'}</div></div>`;
- return top('Avisos','<p style="margin-top:6px">Les novetats dels teus clubs.</p>',['inici','Inici'])
- +`<section class="sec">${l.length?`<div class="list">${l.map(a=>cap(a,1)).join('')}</div>${nous?'<button class="btn l" style="margin-top:14px" data-act="llegits">Marca-ho tot com a llegit</button>':''}`:'<p>Ara mateix no tens cap avís.</p>'}</section>
- ${S.env.length?`<section class="sec"><h2>Enviats als teus clubs</h2><div class="list">${S.env.map(a=>cap(a,0)).join('')}</div></section>`:''}
- <section class="side sec stack"><h2>Què t’arriba per correu</h2><p>Aquí dins ho veus tot. Per correu, només el que triïs.</p><a class="btn l w" href="#preferencies">Tria els correus</a><p class="s">Simulació: la maqueta no envia cap correu.</p></section>`},
+avisos(){return top('Avisos','<p style="margin-top:6px">Les novetats dels teus clubs.</p>',['inici','Inici'])+avisosHTML()},
 preferencies(){const y=Object.keys(clubs()).filter(c=>S.jo[c]),x=y.includes('novella')?'novella':y[0];
  return top('Correus dels clubs','<p style="margin-top:6px">Tria què vols rebre de cada club.</p>',['avisos','Avisos'])
  +`<section class="sec"><label class="chk"><input type="checkbox" id="pfx" data-act="pfx"${S.pfx?'':' checked'}><b>Vull rebre correus</b></label>${S.pfx?'<p>No t’arribarà cap correu dels clubs. Ho veuràs tot a la campaneta.</p>':''}</section>`
@@ -437,9 +444,13 @@ preferencies(){const y=Object.keys(clubs()).filter(c=>S.jo[c]),x=y.includes('nov
  +(x?`<section class="side sec"><h2>Mira’n un exemple</h2><div class="list">${[['canvi','Canvi d’una trobada'],['rec','Recordatori'],['lec','Nova lectura'],['vot','Votació oberta'],['resp','Resposta a un comentari'],['resum','Resum setmanal']].filter(([t])=>avis(t,x)).map(([t,n])=>`<a class="row" href="#correu-${t}-${x}"><span class="grow">${n}</span><span aria-hidden="true">›</span></a>`).join('')}</div></section>`:'')},
 correu(k){const a=carta(k),m=!k.startsWith('env-'),on=m&&vol(a.c,a.t);
  return top('Així arribaria','<p style="margin-top:6px">Correu d’exemple. No s’ha enviat.</p>',['avisos','Avisos'])
- +`<section class="sec">${a.dia?`<p style="margin-bottom:14px">Aquest arribaria ${dia(a.dia)}.</p>`:''}<div class="carta"><div><small>De: Punt de llibre<br>Per a: ${m?mail():'membres de «'+esc(club(a.c).n)+'»'}</small><h2 style="margin-top:6px">${esc(a.h)}</h2></div><div><p>Hola${m?' '+esc(S.me):''},</p><p>${esc(a.p)}</p>${a.ev?rsvp(a.ev,m)+`<a class="txt" style="display:inline-block;margin-top:6px" href="#${a.go}">${a.l}</a>`:`<a class="btn" style="margin-top:16px" href="#${a.go}">${a.l}</a>`}</div>
+ +`<section class="sec">${a.dia?`<p style="margin-bottom:14px">Aquest arribaria ${dia(a.dia)}.</p>`:''}<div class="carta"><div><small>De: Punt de llibre<br>Per a: ${m?mail():(a.sols?'qui no ha contestat de «':'membres de «')+esc(club(a.c).n)+'»'}</small><h2 style="margin-top:6px">${esc(a.h)}</h2></div><div><p>Hola${m?' '+esc(S.me):''},</p><p>${esc(a.p)}</p>${a.ev?(m?`<div class="duo" style="margin-top:12px"><a class="btn" href="#resposta-${a.ev}-1">Hi aniré</a><a class="btn l" href="#resposta-${a.ev}-0">No puc</a></div>`:rsvp())+`<p class="s" style="margin-top:12px">No reenviïs aquest correu: els botons responen en nom teu.</p><a class="txt" style="display:inline-block;margin-top:6px" href="#${a.go}">${a.l}</a>`:`<a class="btn" style="margin-top:16px" href="#${a.go}">${a.l}</a>`}</div>
  <div><p class="s">Reps aquest correu perquè ets membre de «${esc(club(a.c).n)}».</p>${!m?'<p class="s">Aquí cadascú hi té l’enllaç per deixar de rebre’ls.</p>':on?`<button class="txt" data-act="baixa" data-c="${a.c}" data-v="${a.t}">Deixa de rebre aquests correus</button>`:`<p role="status"><b>Ja no reps aquest tipus de correu d’aquest club.</b> Ho continuaràs veient a la campaneta.</p><button class="txt" data-act="alta" data-c="${a.c}" data-v="${a.t}">Torna’l a activar</button>`}</div></div></section>
  ${m?'<section class="side sec stack"><p>L’enllaç per deixar de rebre’ls funcionaria sense haver d’entrar al compte.</p><a class="btn l w" href="#preferencies">Totes les preferències</a></section>':''}`},
+resposta(x){const[id,v]=x.split('-'),c=deTrobada(id),e=events(c).find(y=>y.id==id),si=v=='1',fet=(si?S.go:S.np)[id];
+ return top(fet?'Resposta desada':'Confirma la resposta',`<p style="margin-top:6px">${esc(club(c).n)}</p>`,['avisos','Avisos'])
+ +`<section class="sec"><div class="row">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}</small></div></div><div class="pane" style="margin-top:18px;max-width:640px"><p style="font-size:20px;font-weight:800">${fet?'✓ ':''}${si?'Hi aniré':'No puc'}</p>${fet?`<p style="margin-top:6px">Qui organitza el club ja ho veu. Si canvies d’opinió, ho pots canviar fins al dia de la trobada.</p><a class="btn" style="margin-top:12px" href="#resposta-${id}-${si?0:1}">${si?'Al final no puc':'Al final hi aniré'}</a>`
+ :`<button class="btn w" style="margin-top:12px" data-act="rsp" data-e="${id}" data-v="${v}">Confirma</button><a class="txt" style="display:inline-block" href="#resposta-${id}-${si?0:1}">${si?'No puc anar-hi':'Sí que hi aniré'}</a>`}</div><p class="s" style="margin-top:14px">És la pàgina que s’obriria des del correu, sense haver d’entrar al compte.</p></section>`},
 encarrec(b){const t=dr('ms-'+b)||esc(msg(b));
  return top('Reserva a la llibreria',`<p style="margin-top:6px">${B[b].t} · ${B[b].a}</p>`,['llibre-'+b,'Torna al llibre'])
  +`<section class="sec stack"><label for="ms-${b}">El teu missatge<textarea id="ms-${b}" maxlength="900" style="min-height:275px">${t}</textarea></label><button class="btn w" data-act="wa" data-v="${b}">Obre-ho a WhatsApp</button><button class="btn l w" data-act="mail" data-v="${b}">Obre-ho al correu</button><button class="btn l w" data-act="copia" data-v="${b}">Copia el missatge</button></section>
@@ -457,6 +468,11 @@ perfil(){const f=Object.values(S.st).filter(x=>x=='fet').length;
  <section class="side sec desk"><h2>Guió per ensenyar-ho</h2>${GUIA}</section>
  <section class="side sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els dotze llibres de mostra són reals i les seves cobertes són dibuixos propis. La cerca és de debò: si el llibre no és a la nostra llista, el text que hi escrius s'envia a Open Library i a Google Books. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
 };
+const avisosHTML=()=>{const l=rebuts(),nous=l.some(a=>!S.rd[a.k]),cap=(a,m)=>`<div class="avis"><b class="${m&&!S.rd[a.k]?'nou':''}">${esc(a.h)}</b><p>${esc(a.p)}</p>${m&&a.ev?rsvp(a.ev):''}${m?'':`<small>${a.sols?`Arribaria només a qui no ha contestat (${plural(a.n,'persona','persones')}).`:`Arribaria a tot el club (${plural(a.n,'persona','persones')}), menys a qui ho tingui desactivat.`}</small>`}<div class="gls">${m?`<button class="txt" data-act="obre" data-v="${a.k}" data-go="${a.go}">${a.l}</button>`:''}${!m||vol(a.c,a.t)?`<a class="txt" href="#correu-${m?a.k:'env-'+a.k}">Mira el correu</a>`:'<small style="align-self:center">Només dins la web</small>'}</div></div>`;
+ return`<section class="sec">${l.length?`<div class="list">${l.map(a=>cap(a,1)).join('')}</div>${nous?'<button class="btn l" style="margin-top:14px" data-act="llegits">Marca-ho tot com a llegit</button>':''}`:'<p>Ara mateix no tens cap avís.</p>'}</section>
+ ${S.env.length?`<section class="sec"><h2>Enviats als teus clubs</h2><div class="list">${S.env.map(a=>cap(a,0)).join('')}</div></section>`:''}
+ <section class="side sec stack"><h2>Què t’arriba per correu</h2><p>Aquí dins ho veus tot. Per correu, només el que triïs.</p><a class="btn l w" href="#preferencies">Tria els correus</a><p class="s">Simulació: la maqueta no envia cap correu.</p></section>`};
+const deTrobada=id=>Object.keys(clubs()).find(c=>events(c).some(e=>e.id==id));
 const carta=k=>{if(k.startsWith('env-'))return S.env.find(a=>'env-'+a.k==k);const[t,c]=k.split('-');return(AV[t]||t=='vot')&&club(c)?avis(t,c):null};
 const orgBox=l=>`<h2 style="margin-top:32px">Clubs que organitzes</h2>`+(l.length?`<div class="list">${l.map(i=>`<div class="row"><span class="grow"><b>${esc(club(i).n)}</b></span><a class="btn l" href="#gestio-${i}" aria-label="Gestiona ${esc(club(i).n)}">Gestiona</a></div>`).join('')}</div>`
  :S.acc?'<p style="margin-bottom:12px">Amb aquest compte encara no n’organitzes cap. Crea’n un, o mira com ho veu qui organitza.</p><button class="btn l w" data-act="adm">Mira-ho com qui organitza</button>'
@@ -571,6 +587,7 @@ const route=()=>{const h=location.hash.slice(1),i=h.indexOf('-'),r=i<0?h:h.slice
  if(['club','agenda','vota'].includes(r)&&club(x))return[r,x,'clubs'];
  if(['gestio','membres','trobada','comentaris','trams'].includes(r)&&club(x))return[S.acc?org(x)?r:'tancat':'entra',x,'clubs'];
  if(h=='avisos'||h=='preferencies')return[S.acc?h:'entra','','inici'];
+ if(r=='resposta')return/-[01]$/.test(x)&&deTrobada(x.slice(0,-2))?[S.acc?r:'entra',x,'inici']:['avisos','','inici'];
  if(r=='correu')return S.acc?carta(x)?[r,x,'inici']:['avisos','','inici']:['entra','','inici'];
  if(r=='posa'&&Object.hasOwn(B,x))return[S.acc?r:'entra',x,'clubs'];
  if(r=='encarrec'&&Object.hasOwn(B,x))return[r,x,'cerca'];
@@ -582,6 +599,14 @@ const desk=window.matchMedia('(min-width:960px)');desk.addListener(()=>draw());
 const cols=(m,r)=>{const k=[...m.children].slice(1),b=document.createElement('div'),x=document.createElement('div'),y=document.createElement('div');x.className='a';y.className='b';
  k.forEach(e=>(e.classList.contains('side')?y:x).appendChild(e));b.appendChild(x);if(y.firstChild)b.appendChild(y);
  b.className='body'+(['cerca','clubs'].includes(r)?' wide':'')+(y.firstChild||['cerca','prestatges'].includes(r)?'':['membres','comentaris'].includes(r)?' mid':' one');m.appendChild(b)};
+// A l'ordinador, la campaneta obre els avisos en un panell a la dreta, sense canviar de pantalla
+let pan=0;
+const panell=nou=>{const e=$('#pan'),c=$('#pan .pcos'),y=c?c.scrollTop:0;
+ if(!pan){if(e.innerHTML)e.innerHTML='';['#main','#nav'].forEach(x=>$(x).removeAttribute('inert'));return}
+ const h=`<div class="pcap"><h2 id="pan-t" tabindex="-1">Avisos</h2><button class="tanca" data-act="pan" aria-label="Tanca els avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="pcos">${avisosHTML()}</div>`;
+ if(nou||!c)e.innerHTML=`<div class="vel" data-act="pan"></div><div class="plat" role="dialog" aria-modal="true" aria-labelledby="pan-t">${h}</div>`;else{$('#pan .plat').innerHTML=h;$('#pan .pcos').scrollTop=y}
+ ['#main','#nav'].forEach(x=>$(x).setAttribute('inert',''));$('#pan-t').focus({preventScroll:true})};
+const tancaPan=torna=>{if(!pan)return;pan=0;panell();if(torna){const b=$('#nav .bell');if(b)b.focus()}};
 let last='';
 function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location.hash!='#entra')pend={back:'clubs',why:WHY[location.hash.slice(1)]||'Entra per continuar.',jo:''};
  const m=$('#main'),y=m.scrollTop,key=r+x+(lg?.s||''),f=document.activeElement?.id,moved=last&&key!=last;
@@ -589,11 +614,12 @@ function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location
  if(r=='cerca')loadCat();
  if(desk.matches)cols(m,r);
  $('#nav').innerHTML=`<a class="brand" href="#inici">${mark}Punt de llibre</a>`+Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')+BELL()+TAG();
- m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true}
+ m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true;if(pan&&(moved||!desk.matches||!S.acc))pan=0;panell()}
 let tm;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
 const upd=t=>{save();draw();if(t)toast(t)};
 const flip=(o,k)=>{if(o[k])delete o[k];else o[k]=1};
 const A={
+pan:()=>tancaPan(1),
 wa:d=>{window.open('https://wa.me/'+tel(S.mw)+'?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
 mail:d=>{location.href='mailto:'+encodeURIComponent(S.mm).replace('%40','@')+'?subject='+encodeURIComponent('Reserva: '+raw(d.v).t)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
 copia:d=>{const t=document.getElementById('ms-'+d.v);t.focus();t.select();t.setSelectionRange(0,t.value.length);let k=false;try{k=document.execCommand('copy')}catch(e){}toast(k?'Missatge copiat':'Mantén premut el text per copiar-lo')},
@@ -601,6 +627,7 @@ nav:d=>{location.hash=d.v},gen:d=>{gen=d.v;draw()},shelf:d=>{shelf=d.v;draw()},
 st:d=>{keep(d.b);const same=S.st[d.b]==d.v;delete S.st[d.b];if(!same){S.st={[d.b]:d.v,...S.st}}upd(same?'Tret dels prestatges':'Desat a «'+NAME[d.v]+'»')},
 ra:d=>{keep(d.b);if(S.ra[d.b]==d.v)delete S.ra[d.b];else S.ra[d.b]=+d.v;upd()},
 jo:d=>{flip(S.jo,d.v);upd(S.jo[d.v]?'Ja ets al club':'Has sortit del club')},
+recorda:d=>{const e=events(d.c)[0],n=respostes(d.c,e).cap.filter(x=>x).length;S.rm[e.id]=1;avisa(d.c,'rec',`Hi aniràs a la trobada de «${club(d.c).n}»?`,`Encara no ens has dit res. Serà ${quan(e)}`,'agenda-'+d.c,'Mira la trobada',e.id,n);upd(`Ho recordaríem a ${plural(n,'persona','persones')}`)},
 rsp:d=>{const si=d.v=='1';delete S.go[d.e];delete S.np[d.e];(si?S.go:S.np)[d.e]=1;rebuts().forEach(a=>{if(a.ev==d.e)S.rd[a.k]=1});upd(si?'T’hi esperem':'Gràcies per avisar')},
 go:d=>{delete S.np[d.v];flip(S.go,d.v);upd(S.go[d.v]?'T’hi esperem':'Has anul·lat l’assistència')},
 vo:d=>{const m=S.vo[d.c];S.vo[d.c]=d.v;cv='';upd(!m?'Vot desat':m==d.v?'El vot queda igual':'Vot canviat')},cvo:d=>{cv=cv==d.v?'':d.v;draw()},li:d=>{flip(S.li,d.v);upd()},
@@ -646,7 +673,7 @@ en1:()=>{lg={s:2,nou:lg.nou,code:newCode(),err:''};draw()},
 en2:()=>{const c=val('en-c').replace(/\D/g,'');if(c!=lg.code.replace(' ','')){lg.err=c?'Aquest codi no és correcte. Torna-ho a provar.':'Escriu el codi de sis xifres.';draw();$('#en-c').focus();return}if(lg.nou){lg.s=3;lg.err='';draw()}else enter()},
 en3:()=>{lg.n=clean($('#en-n').value);lg.ok=$('#en-a').checked;lg.err=nameErr(lg.n);if(lg.err){draw();$('#en-n').focus();return}if(!lg.ok){toast('Confirma que tens 16 anys o més');return}enter(lg.n)},
 un:()=>{const n=clean($('#un-n').value);un={v:n,e:nameErr(n)};if(un.e){draw();$('#un-n').focus();return}un=null;S.me=n;return"Nom d'usuari canviat"},
-ed:d=>{const n={d:val('ed-d'),h:val('ed-h'),p:val('ed-p')},o={...events(d.c).find(e=>e.id==d.e)},m=o.d!=n.d||o.h!=n.h||o.p!=n.p;if(m){n.was=Math.max(o.was||0,(o.n||0)+(S.go[d.e]?1:0));n.n=0;delete S.go[d.e];delete S.np[d.e]}if(d.e==d.c+'0')S.ov[d.e]={...S.ov[d.e],...n};else Object.assign(S.ev[d.c].find(e=>e.id==d.e),n);return'Canvis desats'+(m?avisa(d.c,'canvi',`Canvis a la trobada de «${club(d.c).n}»`,`Abans era ${quan(o)} Ara serà ${quan(n)} Et va bé?`,'agenda-'+d.c,'Mira la trobada',d.e):'')},
+ed:d=>{const n={d:val('ed-d'),h:val('ed-h'),p:val('ed-p')},o={...events(d.c).find(e=>e.id==d.e)},m=o.d!=n.d||o.h!=n.h||o.p!=n.p;if(m){n.was=Math.max(o.was||0,(o.n||0)+(S.go[d.e]?1:0));n.n=0;n.no=0;delete S.rm[d.e];delete S.go[d.e];delete S.np[d.e]}if(d.e==d.c+'0')S.ov[d.e]={...S.ov[d.e],...n};else Object.assign(S.ev[d.c].find(e=>e.id==d.e),n);return'Canvis desats'+(m?avisa(d.c,'canvi',`Canvis a la trobada de «${club(d.c).n}»`,`Abans era ${quan(o)} Ara serà ${quan(n)} Et va bé?`,'agenda-'+d.c,'Mira la trobada',d.e):'')},
 tr:()=>{const l=ed.l.map(x=>({t:x.t.trim(),p:+x.p})).sort((a,b)=>a.p-b.p);
  if(l.some((x,i)=>i&&x.p==l[i-1].p)){toast('Hi ha dos trams amb el mateix percentatge');return}
  S.tr[ed.k]=l;location.hash='gestio-'+ed.k.split('/')[0];return'Trams desats'},
@@ -662,7 +689,11 @@ es:d=>{const w=val('es-w'),n=tel(w).length;if(w&&(n<10||n>15)){toast('Revisa el 
  S.ms=val('es-s');S.mm=val('es-m');S.mw=w;S.ml=val('es-l');location.hash=d.b?'llibre-'+d.b:'perfil';return'Desat'},
 me:()=>{S.shop=val('me-shop')||S.shop;S.lib=val('me-lib')||S.lib;return'Noms desats'}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
+document.addEventListener('keydown',e=>{if(!pan)return;if(e.key=='Escape'||e.key=='Esc'){tancaPan(1);return}
+ if(e.key=='Tab'){const l=[...document.querySelectorAll('#pan button,#pan a')],a=document.activeElement,i=l.indexOf(a);if(e.shiftKey?i<=0:i==l.length-1||!$('#pan').contains(a)){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}}});
+document.addEventListener('click',e=>{const k=e.target.closest('#nav .bell');if(k&&desk.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();pan=1;panell(1);return}
+ if(pan&&e.target.closest('#pan a,#pan [data-act=obre]'))setTimeout(()=>tancaPan(),0);
+ const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
  if(d.act=='why')ask(d.v);else if(!S.acc&&GATE.includes(d.act)){ask(d.act,d.v);location.hash='entra'}else A[d.act](d)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=F[f.dataset.form](f.dataset);if(!m)return;f.querySelectorAll('[id]').forEach(x=>delete S.dr[x.id]);upd(m)});
 document.addEventListener('input',e=>{const t=e.target;

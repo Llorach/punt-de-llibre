@@ -97,6 +97,13 @@ textarea{min-height:92px;resize:vertical;display:block}input::placeholder,textar
 .carta{border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:640px}.carta>*{padding:16px}.carta>*+*{border-top:1px solid var(--line)}.carta p+p{margin-top:10px}
 .resp{list-style:none;display:flex;flex-wrap:wrap;margin:10px 0 14px}.resp li{margin-right:20px}.resp b{font-size:20px}
 .respo{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--line)}
+#pan .vel{position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(42,10,23,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:surt .2s}
+#pan .plat{position:fixed;top:0;right:0;bottom:0;z-index:6;width:440px;max-width:100%;display:flex;flex-direction:column;background:var(--bg);box-shadow:-12px 0 40px rgba(42,10,23,.3);animation:entra .22s ease-out}
+.pcap{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 16px 14px 28px;border-bottom:1px solid var(--line)}.pcap h2{outline:0}
+.tanca{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:none}.tanca:hover{background:var(--pink)}.tanca svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#pan .pcos{flex:1 1 0%;overflow-y:auto;padding-bottom:28px}#pan .sec{padding:22px 28px 0}#toast{z-index:7}
+@keyframes entra{from{transform:translateX(100%)}to{transform:none}}@keyframes surt{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#pan .vel,#pan .plat{animation:none}}
 /* ordinador: menú a dalt i dues columnes */
 @media(min-width:960px){
 .desk{display:block}
@@ -128,6 +135,7 @@ a.tag{margin-left:auto;text-decoration:none;padding:9px 12px 7px}
 <div class="phone"><div id="app">
 <main id="main"><p style="padding:24px">S’està obrint la maqueta…</p></main>
 <nav id="nav" aria-label="Seccions"></nav>
+<div id="pan"></div>
 <div id="toast" role="status"></div>
 </div></div>
 </div>
@@ -428,11 +436,7 @@ posa(b){const l=meus(),T=B[b].t;
  +`<section class="sec">${l.length?`<div class="list">${l.map(i=>{const c=club(i),a=bookOf(i),hi=(c.v||[]).some(x=>x[0]==b),pr=(S.pv[i]||[]).includes(b);return`<div class="stack"><h2>${esc(c.n)}</h2>${a==b?`<p>Ja és la lectura d’ara.</p><a class="btn l" href="#club-${i}">Ves al club</a>`
   :pz==i?`<div class="pane"><p><b>Vols canviar la lectura?</b></p><p style="margin-top:6px">Ara llegiu «${B[a].t}». Els comentaris d’aquell llibre deixaran de sortir, però tornaran si hi torneu.</p><button class="btn w" id="pz-si" style="margin-top:12px" data-act="lecsi" data-c="${i}" data-b="${b}">Sí, canvia la lectura</button><button class="txt" style="display:block" data-act="lecno">No, deixa-ho com està</button></div>`
   :`<p>Ara llegiu «${B[a].t}».</p><div class="duo"><button class="btn" data-act="lec" data-c="${i}">Fes-lo lectura del mes</button>${hi?'<p class="s">Ja és a la votació.</p>':`<button class="btn l" id="pr-${i}" data-act="prop" data-c="${i}" data-b="${b}">${pr?'Treu-lo de la votació':'Proposa’l a la votació'}</button>`}</div>${hi||pr?`<a class="txt" style="display:inline-block" href="#vota-${i}">Mira la votació</a>`:''}`}</div>`}).join('')}</div>`:'<p style="margin-bottom:12px">Encara no organitzes cap club.</p><a class="btn w" href="#crea">Crea un club</a>'}</section>`},
-avisos(){const l=rebuts(),nous=l.some(a=>!S.rd[a.k]),cap=(a,m)=>`<div class="avis"><b class="${m&&!S.rd[a.k]?'nou':''}">${esc(a.h)}</b><p>${esc(a.p)}</p>${m&&a.ev?rsvp(a.ev):''}${m?'':`<small>${a.sols?`Arribaria només a qui no ha contestat (${plural(a.n,'persona','persones')}).`:`Arribaria a tot el club (${plural(a.n,'persona','persones')}), menys a qui ho tingui desactivat.`}</small>`}<div class="gls">${m?`<button class="txt" data-act="obre" data-v="${a.k}" data-go="${a.go}">${a.l}</button>`:''}${!m||vol(a.c,a.t)?`<a class="txt" href="#correu-${m?a.k:'env-'+a.k}">Mira el correu</a>`:'<small style="align-self:center">Només dins la web</small>'}</div></div>`;
- return top('Avisos','<p style="margin-top:6px">Les novetats dels teus clubs.</p>',['inici','Inici'])
- +`<section class="sec">${l.length?`<div class="list">${l.map(a=>cap(a,1)).join('')}</div>${nous?'<button class="btn l" style="margin-top:14px" data-act="llegits">Marca-ho tot com a llegit</button>':''}`:'<p>Ara mateix no tens cap avís.</p>'}</section>
- ${S.env.length?`<section class="sec"><h2>Enviats als teus clubs</h2><div class="list">${S.env.map(a=>cap(a,0)).join('')}</div></section>`:''}
- <section class="side sec stack"><h2>Què t’arriba per correu</h2><p>Aquí dins ho veus tot. Per correu, només el que triïs.</p><a class="btn l w" href="#preferencies">Tria els correus</a><p class="s">Simulació: la maqueta no envia cap correu.</p></section>`},
+avisos(){return top('Avisos','<p style="margin-top:6px">Les novetats dels teus clubs.</p>',['inici','Inici'])+avisosHTML()},
 preferencies(){const y=Object.keys(clubs()).filter(c=>S.jo[c]),x=y.includes('novella')?'novella':y[0];
  return top('Correus dels clubs','<p style="margin-top:6px">Tria què vols rebre de cada club.</p>',['avisos','Avisos'])
  +`<section class="sec"><label class="chk"><input type="checkbox" id="pfx" data-act="pfx"${S.pfx?'':' checked'}><b>Vull rebre correus</b></label>${S.pfx?'<p>No t’arribarà cap correu dels clubs. Ho veuràs tot a la campaneta.</p>':''}</section>`
@@ -464,6 +468,10 @@ perfil(){const f=Object.values(S.st).filter(x=>x=='fet').length;
  <section class="side sec desk"><h2>Guió per ensenyar-ho</h2>${GUIA}</section>
  <section class="side sec"><h2>Sobre aquest prototip</h2><p>El nom «Punt de llibre» és provisional. Els dotze llibres de mostra són reals i les seves cobertes són dibuixos propis. La cerca és de debò: si el llibre no és a la nostra llista, el text que hi escrius s'envia a Open Library i a Google Books. Les persones, els clubs, les ressenyes i les xifres són d'exemple, i cap entitat hi participa.</p><button class="txt" data-act="reset">Torna a començar la demostració</button></section>`}
 };
+const avisosHTML=()=>{const l=rebuts(),nous=l.some(a=>!S.rd[a.k]),cap=(a,m)=>`<div class="avis"><b class="${m&&!S.rd[a.k]?'nou':''}">${esc(a.h)}</b><p>${esc(a.p)}</p>${m&&a.ev?rsvp(a.ev):''}${m?'':`<small>${a.sols?`Arribaria només a qui no ha contestat (${plural(a.n,'persona','persones')}).`:`Arribaria a tot el club (${plural(a.n,'persona','persones')}), menys a qui ho tingui desactivat.`}</small>`}<div class="gls">${m?`<button class="txt" data-act="obre" data-v="${a.k}" data-go="${a.go}">${a.l}</button>`:''}${!m||vol(a.c,a.t)?`<a class="txt" href="#correu-${m?a.k:'env-'+a.k}">Mira el correu</a>`:'<small style="align-self:center">Només dins la web</small>'}</div></div>`;
+ return`<section class="sec">${l.length?`<div class="list">${l.map(a=>cap(a,1)).join('')}</div>${nous?'<button class="btn l" style="margin-top:14px" data-act="llegits">Marca-ho tot com a llegit</button>':''}`:'<p>Ara mateix no tens cap avís.</p>'}</section>
+ ${S.env.length?`<section class="sec"><h2>Enviats als teus clubs</h2><div class="list">${S.env.map(a=>cap(a,0)).join('')}</div></section>`:''}
+ <section class="side sec stack"><h2>Què t’arriba per correu</h2><p>Aquí dins ho veus tot. Per correu, només el que triïs.</p><a class="btn l w" href="#preferencies">Tria els correus</a><p class="s">Simulació: la maqueta no envia cap correu.</p></section>`};
 const deTrobada=id=>Object.keys(clubs()).find(c=>events(c).some(e=>e.id==id));
 const carta=k=>{if(k.startsWith('env-'))return S.env.find(a=>'env-'+a.k==k);const[t,c]=k.split('-');return(AV[t]||t=='vot')&&club(c)?avis(t,c):null};
 const orgBox=l=>`<h2 style="margin-top:32px">Clubs que organitzes</h2>`+(l.length?`<div class="list">${l.map(i=>`<div class="row"><span class="grow"><b>${esc(club(i).n)}</b></span><a class="btn l" href="#gestio-${i}" aria-label="Gestiona ${esc(club(i).n)}">Gestiona</a></div>`).join('')}</div>`
@@ -591,6 +599,14 @@ const desk=window.matchMedia('(min-width:960px)');desk.addListener(()=>draw());
 const cols=(m,r)=>{const k=[...m.children].slice(1),b=document.createElement('div'),x=document.createElement('div'),y=document.createElement('div');x.className='a';y.className='b';
  k.forEach(e=>(e.classList.contains('side')?y:x).appendChild(e));b.appendChild(x);if(y.firstChild)b.appendChild(y);
  b.className='body'+(['cerca','clubs'].includes(r)?' wide':'')+(y.firstChild||['cerca','prestatges'].includes(r)?'':['membres','comentaris'].includes(r)?' mid':' one');m.appendChild(b)};
+// A l'ordinador, la campaneta obre els avisos en un panell a la dreta, sense canviar de pantalla
+let pan=0;
+const panell=nou=>{const e=$('#pan'),c=$('#pan .pcos'),y=c?c.scrollTop:0;
+ if(!pan){if(e.innerHTML)e.innerHTML='';['#main','#nav'].forEach(x=>$(x).removeAttribute('inert'));return}
+ const h=`<div class="pcap"><h2 id="pan-t" tabindex="-1">Avisos</h2><button class="tanca" data-act="pan" aria-label="Tanca els avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="pcos">${avisosHTML()}</div>`;
+ if(nou||!c)e.innerHTML=`<div class="vel" data-act="pan"></div><div class="plat" role="dialog" aria-modal="true" aria-labelledby="pan-t">${h}</div>`;else{$('#pan .plat').innerHTML=h;$('#pan .pcos').scrollTop=y}
+ ['#main','#nav'].forEach(x=>$(x).setAttribute('inert',''));$('#pan-t').focus({preventScroll:true})};
+const tancaPan=torna=>{if(!pan)return;pan=0;panell();if(torna){const b=$('#nav .bell');if(b)b.focus()}};
 let last='';
 function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location.hash!='#entra')pend={back:'clubs',why:WHY[location.hash.slice(1)]||'Entra per continuar.',jo:''};
  const m=$('#main'),y=m.scrollTop,key=r+x+(lg?.s||''),f=document.activeElement?.id,moved=last&&key!=last;
@@ -598,11 +614,12 @@ function draw(){const[r,x,n]=route();if(r!='entra')lg=pend=null;else if(location
  if(r=='cerca')loadCat();
  if(desk.matches)cols(m,r);
  $('#nav').innerHTML=`<a class="brand" href="#inici">${mark}Punt de llibre</a>`+Object.entries(I).map(([k,[t,d]])=>`<a href="#${k}"${k==n?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t}</a>`).join('')+BELL()+TAG();
- m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true}
+ m.scrollTop=key==last?y:0;if(moved)$('h1',m)?.focus({preventScroll:true});else if(f)document.getElementById(f)?.focus({preventScroll:true});last=key;window.obert=true;if(pan&&(moved||!desk.matches||!S.acc))pan=0;panell()}
 let tm;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
 const upd=t=>{save();draw();if(t)toast(t)};
 const flip=(o,k)=>{if(o[k])delete o[k];else o[k]=1};
 const A={
+pan:()=>tancaPan(1),
 wa:d=>{window.open('https://wa.me/'+tel(S.mw)+'?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
 mail:d=>{location.href='mailto:'+encodeURIComponent(S.mm).replace('%40','@')+'?subject='+encodeURIComponent('Reserva: '+raw(d.v).t)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
 copia:d=>{const t=document.getElementById('ms-'+d.v);t.focus();t.select();t.setSelectionRange(0,t.value.length);let k=false;try{k=document.execCommand('copy')}catch(e){}toast(k?'Missatge copiat':'Mantén premut el text per copiar-lo')},
@@ -672,7 +689,11 @@ es:d=>{const w=val('es-w'),n=tel(w).length;if(w&&(n<10||n>15)){toast('Revisa el 
  S.ms=val('es-s');S.mm=val('es-m');S.mw=w;S.ml=val('es-l');location.hash=d.b?'llibre-'+d.b:'perfil';return'Desat'},
 me:()=>{S.shop=val('me-shop')||S.shop;S.lib=val('me-lib')||S.lib;return'Noms desats'}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
+document.addEventListener('keydown',e=>{if(!pan)return;if(e.key=='Escape'||e.key=='Esc'){tancaPan(1);return}
+ if(e.key=='Tab'){const l=[...document.querySelectorAll('#pan button,#pan a')],a=document.activeElement,i=l.indexOf(a);if(e.shiftKey?i<=0:i==l.length-1||!$('#pan').contains(a)){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}}});
+document.addEventListener('click',e=>{const k=e.target.closest('#nav .bell');if(k&&desk.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();pan=1;panell(1);return}
+ if(pan&&e.target.closest('#pan a,#pan [data-act=obre]'))setTimeout(()=>tancaPan(),0);
+ const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
  if(d.act=='why')ask(d.v);else if(!S.acc&&GATE.includes(d.act)){ask(d.act,d.v);location.hash='entra'}else A[d.act](d)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=F[f.dataset.form](f.dataset);if(!m)return;f.querySelectorAll('[id]').forEach(x=>delete S.dr[x.id]);upd(m)});
 document.addEventListener('input',e=>{const t=e.target;
