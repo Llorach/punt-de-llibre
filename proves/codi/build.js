@@ -29,6 +29,6 @@ h=h.replace(js,()=>b.replace(/<\/script/gi,'<\\/script'));
 h=h.replace('<html','<!-- Fitxer generat. Edita proves/codi/index.html i executa proves/codi/build.js -->\n<html');
 const out2=path.join(__dirname,'..','..',nuria?'maqueta':'proves');
 fs.writeFileSync(path.join(out2,'index.html'),h);
-if(nuria&&!arregla)fs.copyFileSync(path.join(__dirname,'..','cataleg.js'),path.join(out2,'cataleg.js')); // la llista de llibres del cercador
+if(nuria&&!arregla)['cataleg.js','llocs.js'].forEach(f=>fs.copyFileSync(path.join(__dirname,'..',f),path.join(out2,f))); // llistes de llibres i de llocs
 if(nuria)fs.writeFileSync(path.join(out2,'codi','index.html'),src); // còpia del codi que té la Núria
 console.log(path.basename(out2)+'/index.html',h.length);
