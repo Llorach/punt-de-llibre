@@ -208,10 +208,12 @@ const fresh=()=>({st:{solitud:'ara',muntanya:'ara',mirall:'vull',incerta:'vull',
 let S=fresh();
 const load=d=>{if(d&&typeof d=='object')S={...fresh(),...d};passaEspais(S);passaEspais(S.box);if(S.me=='Mar')S.me='Núria';if(d&&typeof d=='object'&&!d.v){S.v=2;S.jo.dietari=1;if(S.st.quadern=='fet'&&!S.pr.quadern){S.st.quadern='ara';S.pr.quadern=22}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let NOU=0;try{NOU=!localStorage.getItem(KEY)&&/^#convit-/.test(location.hash)}catch{} // qui arriba per primer cop amb una invitació hi entra sense compte
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // Compte simulat. En sortir, les coses de la persona es guarden a S.box i tornen quan torna a entrar.
 const MINE=['st','pr','ra','rv','jo','go','vo','li','re','po','made','cb','adm','me','dr','lli','bib','rp','np','pf','pfx','rd','env'];
 const EMPTY=()=>({st:{},pr:{},ra:{},rv:[],jo:{},go:{},vo:{},li:{},re:{},po:{},made:{},cb:{},adm:0,me:'',dr:{},...NOAV(),...NOESP()});
+if(NOU){Object.assign(S,EMPTY(),{acc:0,nou:0});save()}
 const leave=()=>{if(!S.nou){S.box={};MINE.forEach(k=>S.box[k]=S[k])}Object.assign(S,EMPTY(),{acc:0,nou:0})};
 let un=null; // nom que s'està canviant a Perfil
 let lg=null,pend=null; // lg: passos de l'entrada; pend: què volia fer qui no tenia sessió
@@ -390,7 +392,7 @@ club(id,tab='lectura'){
  if(tab=='agenda')h=`<section class="sec"><h2>Trobades</h2><div class="list">${events(id).map(e=>`<div class="row" style="align-items:flex-start">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}<br>${plural(e.n+(S.go[e.id]?1:0),'persona hi anirà','persones hi aniran')}</small><br><button class="btn ${S.go[e.id]?'l':''}" style="margin-top:10px" data-act="go" data-v="${e.id}">${S.go[e.id]?'Hi aniràs. Canvia-ho':'Hi aniré'}</button>${S.go[e.id]?'':S.np[e.id]?' <small>Has dit que no pots</small>':` <button class="btn l" style="margin-top:10px" data-act="rsp" data-e="${e.id}" data-v="0">No puc</button>`}${e.was?'<br><small>Ha canviat: cal tornar a confirmar.</small>':''}${cal(e,id)}</div></div>`).join('')||'<p>Encara no hi ha cap trobada convocada.</p>'}</div></section>`;
  if(tab=='vota'){const v=cands(id),my=v.some(x=>x[0]==S.vo[id])?S.vo[id]:'',tot=v.reduce((s,x)=>s+x[1],0)+(my?1:0);
   h=v.length?`<section class="sec stack"><h2>Què llegim després?</h2><p>${!my?'Un vot per persona. Veuràs el resultat quan hagis votat.':cv==id?'Tria un altre llibre. El vot que tenies es traurà.':`Ja has votat. De moment hi ha ${plural(tot,'vot','vots')}.`}</p>${v.map(([k,n])=>{const x=n+(my==k?1:0),pc=Math.round(x/tot*100);const fix=my&&cv!=id,tg=fix?'div':'button';return`<${tg} class="vote${fix&&my==k?' meu':''}"${fix?'':` data-act="vo" data-c="${id}" data-v="${k}" aria-pressed="${my==k}"`}><span>${cov(k)}<span class="grow"><b>${B[k].t}</b><br><small>${B[k].a}</small>${my==k?'<br><b class="s">✓ El teu vot</b>':''}${my?`<span class="bar2"><i style="width:${pc}%"></i></span><small>${plural(x,'vot','vots')}, ${pc} %</small>`:''}</span></span></${tg}>`}).join('')}${!my?'':`<button class="btn l" data-act="cvo" data-v="${id}">${cv==id?'Deixa el vot com està':'Canvia el meu vot'}</button>`}<p class="s">Amb el mateix sistema es podrien votar i comentar els finalistes d'un premi dels lectors.</p></section>`:'<section class="sec"><p>Aquest club encara no té cap votació oberta.</p></section>'}
- return top(esc(c.n),`<p style="margin-top:6px">${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${org(id)?'<span class="tag" style="display:inline-block;margin-top:10px">Organitzes aquest club</span>':''}<p class="s" style="margin-top:6px">${esc(c.d)}</p>${desk.matches&&org(id)?`<a class="btn y" style="margin-top:16px" href="#gestio-${id}">Gestiona el club</a>`:''}${j?'':`<button class="btn y" style="margin-top:14px" data-act="jo" data-v="${id}">Apunta't al club</button>`}`,['clubs','Clubs'])
+ return top(esc(c.n),`<p style="margin-top:6px">${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${org(id)?'<span class="tag" style="display:inline-block;margin-top:10px">Organitzes aquest club</span>':''}<p class="s" style="margin-top:6px">${esc(c.d)}</p>${desk.matches&&org(id)?`<a class="btn y" style="margin:16px 12px 0 0" href="#gestio-${id}">Gestiona el club</a>`:''}${j||S.acc&&org(id)?`<a class="btn ${desk.matches&&org(id)?'l':'y'}" style="margin-top:${desk.matches?16:14}px" href="#convida-${id}">Convida algú</a>`:''}${j?'':`<button class="btn y" style="margin-top:14px" data-act="jo" data-v="${id}">Apunta't al club</button>`}`,['clubs','Clubs'])
  +`<div class="sec" style="padding-top:16px"><div class="seg" role="group" aria-label="Apartats del club">${[['lectura','Lectura','club'],['agenda','Trobades','agenda'],['vota','Votació','vota']].map(([k,n,r])=>`<button data-act="nav" data-v="${r}-${id}" aria-pressed="${k==tab}">${n}</button>`).join('')}</div></div>${h}<section class="side sec">${org(id)?desk.matches?'':`<a class="btn l w" href="#gestio-${id}">Gestiona el club</a>`:desk.matches?`<div class="stack"><p>${S.acc?`L’organitza ${c.k?esc(place(c)):'un altre membre'}. Per això no tens el botó de gestionar-lo.`:'Si organitzes aquest club, entra per gestionar-lo.'}</p>${S.acc?'<button class="btn l w" data-act="adm">Mira’l com qui l’organitza</button>':'<a class="btn l w" href="#entra">Entra amb el teu compte</a>'}</div>`:''}${j&&!own(id)?`<button class="txt" data-act="jo" data-v="${id}">Surt del club</button>`:''}</section>`},
 gestio(id){const c=club(id),e=events(id)[0],b=bookOf(id),R=e&&respostes(id,e);
  return top('Gestiona el club',`<p style="margin-top:6px">${esc(c.n)} · ${esc(place(c))}</p><p class="s">Pantalla de qui organitza el club.</p>`,['club-'+id,'Torna al club'])
@@ -425,7 +427,7 @@ tancat(id){return top('Només per a qui organitza',`<p style="margin-top:6px">${
 entra(){
  const back=[pend?.back||'inici',S.acc?'Torna':'Ara no'],sim='<p class="s">Simulació: no s’envia cap correu ni es crea cap compte de debò.</p>';
  if(S.acc)return top('Ja has entrat',`<p style="margin-top:6px">Com a ${esc(S.me)}, amb ${mail()}</p>`,back)+`<section class="sec stack"><p>Per ensenyar com s'entra, surt del compte. Quan tornis a entrar ho trobaràs tot com estava.</p><button class="btn w" data-act="out" data-v="entra">Surt i prova l'entrada</button></section>`;
- lg=lg||{s:1,nou:0};
+ lg=lg||{s:1,nou:!S.box&&/^convit-/.test(pend?.back||'')?1:0};
  if(lg.s==1)return top('Entra',`<p style="margin-top:6px">${pend?.why||'Sense contrasenya: t’enviem un codi al correu.'}</p>`,back)
  +`<section class="sec"><form data-form="en1" class="stack"><div class="seg" role="group" aria-label="Tipus d'entrada">${[[0,'Ja tinc compte'],[1,'És el primer cop']].map(([k,t])=>`<button type="button" data-act="lgn" data-v="${k}" aria-pressed="${k==lg.nou}">${t}</button>`).join('')}</div><label for="en-m">Correu electrònic<input id="en-m" type="email" readonly value="${mail(lg.nou)}"></label><p class="s">És una adreça d'exemple. A la maqueta no cal posar-hi la teva.</p><button class="btn w">Envia'm un codi</button>${sim}</form></section>`;
  if(lg.s==2)return top('Mira el correu',`<p style="margin-top:6px">Hem enviat un codi de sis xifres a ${mail(lg.nou)}</p>`,back)
@@ -471,6 +473,16 @@ espais(b){const camp=(id,l,x)=>`<label for="${id}">${l}<input id="${id}" value="
  <section class="sec"><details${['es-s','es-v','es-m','es-w'].some(i=>S.dr[i])?' open':''}><summary class="btn l w obre">No hi és? Afegeix-la a mà</summary><form data-form="es" data-b="${b}" class="stack" style="margin-top:10px">${camp('es-s',L?'Nom de la llibreria':'Nom de la biblioteca','required maxlength="60"')}${camp('es-v','Poble (opcional)','maxlength="40"')}${L?camp('es-m','Correu (opcional)','type="email" maxlength="80"')+camp('es-w','WhatsApp (opcional)','type="tel" maxlength="20"'):''}<button class="btn w">Afegeix-la</button></form></details></section>
  <section class="sec"><h2>D’on surt la llista</h2><p class="s">Biblioteques públiques i llibreries acreditades: dades obertes de la Generalitat de Catalunya. Les altres llibreries del Penedès i el Garraf: webs de les mateixes llibreries, Ajuntaments de Vilafranca i de Vilanova, Consorci per a la Normalització Lingüística i directori de CEGAL. Consultat l’1 de gener de 2027.</p><p class="s" style="margin-top:8px">No hi són totes les llibreries. Sortir-hi no vol dir que col·laborin amb aquesta prova.</p><a class="txt" style="display:inline-block" href="#contacte" data-act="motiu" data-v="1">Falta la teva o hi ha un error? Escriu-nos</a></section>`},
 ressenyes(){return top('Les teves ressenyes','',['perfil','Perfil'])+`<section class="sec">${S.rv.length?`<div class="list">${S.rv.filter(r=>B[r.b]).map(r=>`<div class="row" style="align-items:flex-start"><a href="#llibre-${r.b}" aria-hidden="true" tabindex="-1">${cov(r.b)}</a><div class="grow"><a href="#llibre-${r.b}" style="color:inherit"><b>${B[r.b].t}</b></a><br><small>${B[r.b].a}</small>${r.r?'<br>'+st(r.r):''}<p style="margin-top:6px">${esc(r.t)}</p><button class="txt" data-act="delrv" data-v="${r.id}">Esborra</button></div></div>`).join('')}</div>`:'<p style="margin-bottom:12px">Encara no n’has escrit cap. Ho pots fer des de la fitxa de cada llibre.</p><a class="btn l w" href="#prestatges" data-act="shf" data-v="fet">Mira els llibres que has llegit</a>'}</section>`},
+convida(id){const c=club(id),v='inv-'+id,l=enllac(id);
+ return top('Convida algú',`<p style="margin-top:6px">${esc(c.n)}</p>`,['club-'+id,'Torna al club'])
+ +`<section class="sec stack"><label for="ms-${v}">El teu missatge<textarea id="ms-${v}" maxlength="900" style="min-height:250px">${dr('ms-'+v)||esc(invita(id))}</textarea></label><button class="btn w" data-act="iwa" data-v="${v}">Obre-ho a WhatsApp</button><button class="btn l w" data-act="imail" data-v="${v}" data-c="${id}">Obre-ho al correu</button><button class="btn l w" data-act="copia" data-v="${v}">Copia el missatge</button><p class="s">L’app no envia res: tries tu a qui ho envies. Si ho fas, el missatge arribarà de debò.</p></section>
+ <section class="side sec stack"><h2>Només l’enllaç</h2><label for="ms-lnk">Enllaç per apuntar-se<input id="ms-lnk" readonly value="${esc(l)}"></label><button class="btn l w" data-act="copia" data-v="lnk">Copia l’enllaç</button>${Object.hasOwn(S.made,id)?'<p class="s">Aquest club només existeix en aquest dispositiu. Qui obri l’enllaç en veurà el nom i la lectura, però encara no s’hi podrà apuntar.</p>':''}<a class="btn l w" href="#convit-${convit(id)}">Mira què veurà qui el rebi</a></section>`},
+convit(x){const[id,n,t]=x.split('~').map(desfa),c=club(id);
+ if(!c)return top(n?esc(n.slice(0,40)):'Invitació a un club','<p style="margin-top:6px">T’han convidat a aquest club de lectura.</p>')
+ +`<section class="sec stack">${t?`<p>Ara llegeixen «${esc(t.slice(0,160))}».</p>`:''}<div class="pane"><p><b>Encara no t’hi pots apuntar.</b></p><p style="margin-top:6px">Això és una maqueta, i els clubs nous només existeixen al dispositiu de qui els crea. Quan l’app funcioni de debò, t’hi podràs apuntar des d’aquí.</p></div><a class="btn w" href="#clubs">Mira els clubs d’exemple</a></section>`;
+ const b=bookOf(id),e=events(id)[0],j=S.jo[id];
+ return top(esc(c.n),`<p style="margin-top:6px">T’han convidat a aquest club de lectura.</p>${c.d?`<p class="s" style="margin-top:6px">${esc(c.d)}</p>`:''}`)
+ +`<section class="sec stack"><p>${esc(place(c))} · ${plural(count(id),'membre','membres')}</p>${j?`<div class="pane" role="status"><p><b>Ja ets al club.</b></p></div><a class="btn w" href="#club-${id}">Ves al club</a>`:`<button class="btn w" data-act="jo" data-v="${id}">Apunta-m’hi</button>${S.acc?'':'<p class="s">Si no tens compte, te’l pots crear en aquest moment.</p>'}<a class="btn l w" href="#club-${id}">Mira’l abans</a>`}</section><section class="sec"><h2>Ara llegeixen</h2>${line(b)}</section>${e?`<section class="sec"><h2>Propera trobada</h2><div class="row">${dbox(e.d)}<div class="grow"><h3>${esc(e.t)}</h3><small>${DI[day(e.d).getDay()]}, ${e.h} h<br>${esc(e.p)}</small></div></div></section>`:''}`},
 contacte(){const M=MOTIUS;if(ct)return top('Missatge de prova','',['perfil','Perfil'])
  +`<section class="sec stack"><div class="pane" role="status"><p><b>Aquest missatge no s’ha enviat a ningú.</b></p><p style="margin-top:6px">Ara és una demostració. Quan l’app funcioni de debò, ens arribaria i et respondríem a ${esc(ct.m)}.</p></div><p><b>${M[ct.k]}</b></p><p style="white-space:pre-wrap;overflow-wrap:break-word">${esc(ct.t)}</p><button class="btn l w" data-act="ctn">Escriu-ne un altre</button></section>`;
  return top('Contacte','<p style="margin-top:6px">Dubtes, errors o idees: explica’ns-ho.</p>',['perfil','Perfil'])
@@ -514,6 +526,11 @@ const llista=()=>{if(!LL)return LLe==2?'<p>No s’ha pogut carregar la llista. T
  const a=mine.filter(inC),b=T?mine.filter(x=>!inC(x)):[],o=T?l.filter(x=>x.k!=es.k):[],tot=a.length+b.length+o.length,sec=(t,l)=>{const g=l.length?grups(l):'';return g?`<h2 style="margin:30px 0 0">${t}</h2>`+g:''};
  if(!tot)return`<p>${T?`No hem trobat «${esc(es.q.trim())}» a la llista. Prova-ho amb el nom del poble, o afegeix-la a mà.`:'No n’hi ha cap a la llista.'}</p>`;
  return grups(a)+sec('En altres comarques',b)+sec(es.k=='L'?'Biblioteques':'Llibreries',o)+(tot>n?`<p class="s" style="margin-top:14px">N’hi ha ${tot-n} més. Escriu el poble o tria una comarca.</p>`:'')};
+// Invitació a un club. Els clubs creats només són al dispositiu de qui els crea: l'enllaç en porta el nom i la lectura, per poder-ho explicar a qui l'obri
+const desfa=t=>{try{return decodeURIComponent(t)}catch(e){return''}};
+const convit=id=>Object.hasOwn(S.made,id)?[id,club(id).n,raw(bookOf(id)).t].map(t=>encodeURIComponent(t).replace(/[~'()*!]/g,c=>'%'+c.charCodeAt(0).toString(16))).join('~'):id;
+const enllac=id=>location.href.split('#')[0].split('?')[0]+'#convit-'+convit(id);
+const invita=id=>{const b=raw(bookOf(id));return`Hola! Et convido a «${club(id).n}», un club de lectura. Ara llegim «${b.t}», de ${b.a}.\n\n${Object.hasOwn(S.made,id)?'Aquí tens la invitació':'T’hi pots apuntar aquí'}:\n${enllac(id)}\n\nL’app encara és una maqueta de prova.`};
 const tel=v=>{const d=v.replace(/\D/g,'').replace(/^00/,'');return d.length==9?'34'+d:d};
 function clubRow(i){const c=club(i),b=bookOf(i);return`<a class="row" href="#club-${i}">${cov(b)}<span class="grow"><h3>${esc(c.n)}</h3><small>${esc(place(c))}<br>Llegeixen ${B[b].t}${org(i)?'<br><b>Organitzes aquest club</b>':''}</small></span></a>`}
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f·]/g,'').toLowerCase();
@@ -628,6 +645,8 @@ const route=()=>{const h=location.hash.slice(1),i=h.indexOf('-'),r=i<0?h:h.slice
  if(r=='encarrec'&&Object.hasOwn(B,x))return[r,x,'cerca'];
  if(r=='espais')return Object.hasOwn(B,x)?[r,x,'cerca']:[r,'','perfil'];
  if(r=='ressenyes')return[S.acc?r:'entra','','perfil'];
+ if(r=='convit'&&x)return[r,x,'clubs'];
+ if(r=='convida'&&club(x))return[S.acc?S.jo[x]||org(x)?r:'club':'entra',x,'clubs'];
  if(r=='contacte')return[r,'','perfil'];
  if(r=='crea')return[S.acc?r:'entra','','clubs'];
  if(r=='entra')return[r,'','perfil'];
@@ -657,6 +676,8 @@ let tm;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on')
 const upd=t=>{save();draw();if(t)toast(t)};
 const flip=(o,k)=>{if(o[k])delete o[k];else o[k]=1};
 const A={
+iwa:d=>{window.open('https://wa.me/?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
+imail:d=>{location.href='mailto:?subject='+encodeURIComponent('Et convido a '+club(d.c).n)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
 rs:d=>{const a=rs;rs=d.v;if(!rs)delete S.dr['rp-'+a];draw();const e=document.getElementById(rs?'rp-'+rs:'rb-'+a);if(e)e.focus()},
 delrp:d=>{S.rp[d.c]=S.rp[d.c].filter(x=>x.id!=d.v);upd('Resposta esborrada')},
 qx:d=>{const e=document.getElementById(d.v);e.value='';if(d.v=='q')neta();e.dispatchEvent(new Event('input',{bubbles:true}));e.focus()},
@@ -670,7 +691,7 @@ etreu:d=>{S[d.k].splice(+d.v,1);qui=0;upd('Ja no la tens desada')},
 pan:()=>tancaPan(1),
 wa:d=>{window.open('https://wa.me/'+tel(llib().w||'')+'?text='+encodeURIComponent(val('ms-'+d.v)),'_blank','noopener')},
 mail:d=>{location.href='mailto:'+encodeURIComponent(llib().m||'').replace('%40','@')+'?subject='+encodeURIComponent('Reserva: '+raw(d.v).t)+'&body='+encodeURIComponent(val('ms-'+d.v).replace(/\n/g,'\r\n'))},
-copia:d=>{const t=document.getElementById('ms-'+d.v);t.focus();t.select();t.setSelectionRange(0,t.value.length);let k=false;try{k=document.execCommand('copy')}catch(e){}toast(k?'Missatge copiat':'Mantén premut el text per copiar-lo')},
+copia:d=>{const t=document.getElementById('ms-'+d.v);t.focus();t.select();t.setSelectionRange(0,t.value.length);let k=false;try{k=document.execCommand('copy')}catch(e){}toast(k?d.v=='lnk'?'Enllaç copiat':'Missatge copiat':'Mantén premut el text per copiar-lo')},
 nav:d=>{location.hash=d.v},gen:d=>{gen=d.v;draw()},shelf:d=>{shelf=d.v;draw()},
 st:d=>{keep(d.b);const same=S.st[d.b]==d.v;delete S.st[d.b];if(!same){S.st={[d.b]:d.v,...S.st}}upd(same?'Tret dels prestatges':'Desat a «'+NAME[d.v]+'»')},
 ra:d=>{keep(d.b);if(S.ra[d.b]==d.v)delete S.ra[d.b];else S.ra[d.b]=+d.v;upd()},
