@@ -28,6 +28,8 @@ const b=esbuild.buildSync({entryPoints:[f],bundle:true,format:'iife',target:'es5
 h=h.replace(js,()=>b.replace(/<\/script/gi,'<\\/script'));
 h=h.replace('<html','<!-- Fitxer generat. Edita proves/codi/index.html i executa proves/codi/build.js -->\n<html');
 const out2=path.join(__dirname,'..','..',nuria?'maqueta':'proves');
+const ara=new Date().toISOString().replace(/[-:]/g,'').replace('T','-').slice(0,13); // versió: AAAAMMDD-HHMM
+if(h.includes('__VERSIO__')){h=h.replace('__VERSIO__',ara);fs.writeFileSync(path.join(out2,'versio.txt'),ara+'\n')}
 fs.writeFileSync(path.join(out2,'index.html'),h);
 if(nuria&&!arregla)['cataleg.js','llocs.js'].forEach(f=>fs.copyFileSync(path.join(__dirname,'..',f),path.join(out2,f))); // llistes de llibres i de llocs
 if(nuria)fs.writeFileSync(path.join(out2,'codi','index.html'),src); // còpia del codi que té la Núria
